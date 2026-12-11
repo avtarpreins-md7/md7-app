@@ -141,6 +141,41 @@ app.get('/qr.png', async (req, res) => {
   }
 });
 
+app.get('/api/check-url', async (req, res) => {
+  const raw = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return res.status(400).json({ ok: false, status: 0, error: 'invalid_url' });
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol)) {
+    return res.status(400).json({ ok: false, status: 0, error: 'invalid_protocol' });
+  }
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const r = await fetch(parsed.toString(), { method: 'GET', redirect: 'follow', signal: ctrl.signal });
+    return res.json({ ok: r.status >= 200 && r.status < 400, status: r.status });
+  } catch {
+    return res.json({ ok: false, status: 0 });
+  } finally {
+    clearTimeout(to);
+  }
+});
+
+app.get('/manifest.webmanifest', (_req, res) => {
+  res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'));
+});
+
+app.get('/sw.js', (_req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'public', 'sw.js'));
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname, { index: 'index.html' }));
 
 app.get('*', (_req, res) => {

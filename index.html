@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MD Currency Exchange</title>
 <meta name="description" content="MD Currency Exchange — Smart Currency Converter, Profit & Loss Calculator, Transfer Offer Comparison & Live Currency Board">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3d98b'/%3E%3Cstop offset='55%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%238c6d12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%23fff6d6' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23111116' stroke='%23f3d98b' stroke-width='1.5' stroke-dasharray='2.5 2'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-size='21' font-weight='800' fill='%23f3d98b' font-family='Arial,sans-serif'%3EMD%3C/text%3E%3Ctext x='32' y='52' text-anchor='middle' font-size='13' font-weight='800' fill='%233ddc97' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#d4af37">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MD Currency">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,41 +28,45 @@
 html{scroll-behavior:smooth}
 body{margin:0;position:relative;background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(61,220,151,.07),transparent 60%),var(--bg);
   color:var(--white);font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;line-height:1.55}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ctext x='24' y='44' font-size='28' font-weight='800' fill='%23d4af37' fill-opacity='.06' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ctext x='80' y='98' font-size='24' font-weight='800' fill='%233ddc97' fill-opacity='.05' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ccircle cx='32' cy='35' r='20' fill='none' stroke='%23d4af37' stroke-opacity='.035' stroke-dasharray='3 3'/%3E%3Ccircle cx='88' cy='90' r='17' fill='none' stroke='%23c0c5ce' stroke-opacity='.03'/%3E%3C/svg%3E");
-  background-size:120px 120px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.92;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ctext x='24' y='44' font-size='28' font-weight='800' fill='%23d4af37' fill-opacity='.07' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ctext x='80' y='98' font-size='24' font-weight='800' fill='%233ddc97' fill-opacity='.06' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ccircle cx='32' cy='35' r='20' fill='none' stroke='%23d4af37' stroke-opacity='.04' stroke-dasharray='3 3'/%3E%3Ccircle cx='88' cy='90' r='17' fill='none' stroke='%23c0c5ce' stroke-opacity='.035'/%3E%3C/svg%3E");
+  background-size:120px 120px;animation:bgDrift 28s linear infinite}
 .app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px 14px 40px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 14px}
 .logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:0 0 54px;
-  background:conic-gradient(from 210deg,var(--gold2),var(--gold),var(--gold3),var(--gold2));box-shadow:0 0 24px rgba(212,175,55,.48), inset 0 0 0 2px rgba(255,255,255,.38);padding:3px}
+  background:conic-gradient(from 210deg,var(--gold2),var(--gold),var(--gold3),var(--gold2));box-shadow:0 0 24px rgba(212,175,55,.48), inset 0 0 0 2px rgba(255,255,255,.38);padding:3px;
+  animation:coinFloat 3.6s ease-in-out infinite, goldAura 2.8s ease-in-out infinite}
 .logo svg{width:100%;height:100%;display:block;border-radius:50%}
-.brand h1{margin:0;font-size:20px;letter-spacing:.3px;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand p{margin:0;color:var(--silver);font-size:13px}
+.brand h1{margin:0;font-size:20px;letter-spacing:.3px;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff6d6,var(--gold));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmerText 6s linear infinite}
+.brand p{margin:0;color:var(--silver);font-size:13px;animation:softPulse 4s ease-in-out infinite}
 .hdr-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--silver);padding:6px 11px;border-radius:999px;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--silver);padding:6px 11px;border-radius:999px;font-size:12.5px;transition:.2s}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--silver2)}
-.dot.live{background:var(--green);box-shadow:0 0 8px var(--green)}
-.dot.cached{background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.dot.err{background:var(--red)}
+.dot.live{background:var(--green);box-shadow:0 0 8px var(--green);animation:pulseGreen 1.8s ease-in-out infinite}
+.dot.cached{background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulseGoldDot 2.2s ease-in-out infinite}
+.dot.err{background:var(--red);animation:pulseRedDot 1.6s ease-in-out infinite}
 button{font-family:inherit}
-.btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);padding:9px 14px;border-radius:12px;font-size:14px;transition:.15s}
-.btn:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.2)}
-.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1b1405;border-color:transparent;font-weight:700}
+.btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);padding:9px 14px;border-radius:12px;font-size:14px;transition:transform .18s ease,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.25);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));background-size:180% 180%;color:#1b1405;border-color:transparent;font-weight:700;animation:goldBtnPulse 3s ease-in-out infinite}
 .btn.sm{padding:6px 10px;font-size:12.5px;border-radius:10px}
 .btn.danger:hover{border-color:var(--red);box-shadow:0 0 14px rgba(255,93,108,.25)}
-.banner{border:1px solid rgba(255,93,108,.5);background:rgba(255,93,108,.09);color:#ffd0d4;padding:10px 14px;border-radius:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;font-size:14px}
+.banner{border:1px solid rgba(255,93,108,.5);background:rgba(255,93,108,.09);color:#ffd0d4;padding:10px 14px;border-radius:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;font-size:14px;animation:softPulse 3s ease-in-out infinite}
 .banner.info{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.08);color:var(--gold2)}
 .banner button{margin-inline-start:auto}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,transparent)}
 .tabs::-webkit-scrollbar{display:none}
-.tab-btn{flex:0 0 auto;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--silver);padding:9px 16px;border-radius:999px;font-size:14.5px;white-space:nowrap}
-.tab-btn.active{color:#1b1405;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;font-weight:700;box-shadow:0 0 18px rgba(212,175,55,.3)}
-.tab{display:none}.tab.active{display:block}
+.tab-btn{flex:0 0 auto;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--silver);padding:9px 16px;border-radius:999px;font-size:14.5px;white-space:nowrap;transition:transform .18s ease,border-color .2s,box-shadow .2s}
+.tab-btn:hover{border-color:rgba(212,175,55,.55);transform:translateY(-1px)}
+.tab-btn.active{color:#1b1405;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;font-weight:700;box-shadow:0 0 18px rgba(212,175,55,.35);animation:goldBtnPulse 2.8s ease-in-out infinite}
+.tab{display:none}.tab.active{display:block;animation:tabFadeIn .28s ease}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:1.25fr 1fr}
 @media(max-width:860px){.g2{grid-template-columns:1fr}}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.card::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(135deg,rgba(212,175,55,.12),transparent 35%);}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:cardBreath 4.5s ease-in-out infinite;transition:transform .22s ease,border-color .25s ease}
+.card:hover{border-color:rgba(212,175,55,.45)}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(135deg,rgba(212,175,55,.14),transparent 38%);}
 .card h2{margin:0 0 12px;font-size:17px;color:var(--gold);display:flex;align-items:center;gap:8px}
 .card h3{margin:14px 0 8px;font-size:14px;color:var(--silver)}
 label{display:block;color:var(--silver);font-size:13px;margin-bottom:5px}
@@ -204,6 +215,84 @@ body.embed .app{padding-top:6px}
 .qr-stage svg{width:100%;max-width:420px;height:auto;display:block;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
 textarea.qr-ta{width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--white);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:62px}
 textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.qr-url-status{border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.02);color:var(--silver)}
+.qr-url-status.ok{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08);color:#c6f7e2}
+.qr-url-status.bad{border-color:rgba(255,93,108,.5);background:rgba(255,93,108,.1);color:#ffd0d4}
+.qr-url-status.checking{border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.07);color:var(--gold2)}
+.qr-apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:14px}
+.qr-app-card{cursor:pointer;text-align:start;background:#0a0a0e;border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--white);transition:.15s;display:flex;flex-direction:column;gap:6px;position:relative}
+.qr-app-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.qr-app-card.active{border-color:var(--gold);background:rgba(212,175,55,.1);box-shadow:0 0 16px rgba(212,175,55,.22)}
+.qr-app-top{display:flex;align-items:center;gap:8px}
+.qr-app-badge{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12px;flex:0 0 30px;border:1px solid rgba(255,255,255,.22)}
+.qr-app-nm{font-weight:800;font-size:13px;line-height:1.25}
+.qr-app-sub{font-size:11.5px;color:var(--silver2);line-height:1.35}
+.install-steps{display:grid;gap:10px;margin:12px 0}
+.install-step{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.025)}
+.install-step .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1405;flex:0 0 26px}
+.install-step b{display:block;font-size:13.5px;margin-bottom:2px;color:var(--gold2)}
+.install-step span{font-size:12.5px;color:var(--silver)}
+.hdr-qr-bar{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);max-width:100%;animation:cardBreath 5s ease-in-out infinite}
+.hdr-qr-btn{cursor:pointer;width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.2);background:rgba(10,10,14,.9);color:var(--white);font-size:10px;font-weight:800;line-height:1;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;position:relative;animation:qrFloat 2.8s ease-in-out infinite;flex:0 0 32px}
+.hdr-qr-btn:nth-child(2){animation-delay:.25s}.hdr-qr-btn:nth-child(3){animation-delay:.5s}.hdr-qr-btn:nth-child(4){animation-delay:.75s}.hdr-qr-btn:nth-child(5){animation-delay:1s}.hdr-qr-btn:nth-child(6){animation-delay:1.25s}.hdr-qr-btn:nth-child(7){animation-delay:1.5s}.hdr-qr-btn:nth-child(8){animation-delay:1.75s}
+.hdr-qr-btn:hover,.hdr-qr-btn.active{border-color:#fff;box-shadow:0 0 16px var(--plat-glow,rgba(212,175,55,.65));transform:translateY(-2px) scale(1.16);z-index:2}
+.hdr-qr-ring{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:9.5px;letter-spacing:-.2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.home-qr-top{margin-bottom:14px;padding:14px}
+.home-qr-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.home-qr-head h2{margin:0;flex:1;min-width:180px}
+.home-qr-live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.09);font-size:12px;color:var(--gold2);font-weight:700}
+.home-qr-body{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center}
+@media(max-width:680px){.home-qr-body{grid-template-columns:1fr}}
+.home-qr-link{display:block;text-decoration:none;border-radius:18px;position:relative;cursor:pointer;transition:transform .2s ease}
+.home-qr-link:hover{transform:scale(1.015)}
+.home-qr-link .qr-stage{padding:6px;border-color:rgba(212,175,55,.35)}
+.home-qr-link .qr-stage svg{max-width:230px;margin:0 auto}
+.home-qr-openhint{position:absolute;bottom:10px;inset-inline:12px;text-align:center;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(7,7,10,.82);border:1px solid rgba(212,175,55,.45);color:var(--gold2);pointer-events:none;backdrop-filter:blur(4px)}
+.home-qr-meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.home-qr-plat{display:flex;align-items:center;gap:10px}
+.home-qr-badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid var(--gold);flex:0 0 38px;box-shadow:0 0 14px rgba(212,175,55,.35)}
+.home-qr-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--silver);direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.install-consent{border:1px solid rgba(212,175,55,.55);background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(61,220,151,.07));border-radius:16px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;animation:goldAura 3.4s ease-in-out infinite}
+.install-consent-txt{flex:1;min-width:210px;font-size:13.5px;color:var(--gold2);font-weight:600}
+.install-consent-acts{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.plat-qr-stage{display:flex;justify-content:center;padding:8px;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin-bottom:10px}
+.plat-qr-stage svg{width:100%;max-width:300px;height:auto;display:block;border-radius:14px;animation:qrStageGlow 4s ease-in-out infinite}
+.cw-box{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:14px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(135deg,rgba(212,175,55,.09),rgba(17,17,22,.85));box-shadow:0 0 16px rgba(212,175,55,.14);animation:goldAura 4s ease-in-out infinite}
+.cw-clock{display:inline-flex;align-items:center;gap:6px;padding-inline-end:6px;border-inline-end:1px solid rgba(255,255,255,.12)}
+.cw-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulseGreen 1.5s ease-in-out infinite;flex:0 0 7px}
+.cw-time{font-weight:800;font-size:12.5px;color:var(--gold2);direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.3px;white-space:nowrap}
+.cw-sep{display:inline-block;animation:tickBeat 1s steps(2,start) infinite}
+.cw-date{font-size:10.5px;color:var(--silver);white-space:nowrap}
+.cw-weather{cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:var(--white);padding:2px 4px;border-radius:10px;font-size:12px;transition:.18s}
+.cw-weather:hover{background:rgba(255,255,255,.07)}
+.cw-wicon{font-size:15px;line-height:1;display:inline-block;animation:coinFloat 2.8s ease-in-out infinite}
+.cw-temp{font-weight:800;color:#fff6d6;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cw-wdesc{font-size:11px;color:var(--silver);max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result,.verdict,.tick,.rank.best{animation:cardBreath 4.2s ease-in-out infinite}
+.qr-stage svg{animation:qrStageGlow 4s ease-in-out infinite}
+.qr-app-card,.qr-preset,.fav,.offer{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;animation:subtleFloat 4.8s ease-in-out infinite}
+.swap{transition:transform .25s ease,background .2s;animation:goldAura 3.5s ease-in-out infinite}
+.swap:hover{transform:rotate(180deg) scale(1.06)}
+.curbtn{transition:transform .18s ease,box-shadow .22s ease;animation:cardBreath 5s ease-in-out infinite}
+.curbtn:hover{transform:translateY(-1px)}
+@keyframes bgDrift{0%{background-position:0 0}100%{background-position:120px 120px}}
+@keyframes coinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes subtleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes qrFloat{0%,100%{transform:translateY(0);box-shadow:0 0 0 rgba(212,175,55,0)}50%{transform:translateY(-2px);box-shadow:0 0 10px rgba(212,175,55,.22)}}
+@keyframes goldAura{0%,100%{box-shadow:0 0 14px rgba(212,175,55,.22)}50%{box-shadow:0 0 26px rgba(212,175,55,.46)}}
+@keyframes qrStageGlow{0%,100%{box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 12px rgba(212,175,55,.16)}50%{box-shadow:0 16px 40px rgba(0,0,0,.62),0 0 26px rgba(212,175,55,.35)}}
+@keyframes cardBreath{0%,100%{border-color:rgba(192,197,206,.22)}50%{border-color:rgba(212,175,55,.38)}}
+@keyframes goldBtnPulse{0%,100%{box-shadow:0 0 12px rgba(212,175,55,.28);background-position:0% 50%}50%{box-shadow:0 0 24px rgba(243,217,139,.52);background-position:100% 50%}}
+@keyframes pulseGreen{0%,100%{transform:scale(1);box-shadow:0 0 6px var(--green)}50%{transform:scale(1.32);box-shadow:0 0 14px var(--green)}}
+@keyframes pulseGoldDot{0%,100%{transform:scale(1);box-shadow:0 0 6px var(--gold)}50%{transform:scale(1.28);box-shadow:0 0 14px var(--gold)}}
+@keyframes pulseRedDot{0%,100%{transform:scale(1);box-shadow:0 0 6px var(--red)}50%{transform:scale(1.28);box-shadow:0 0 14px var(--red)}}
+@keyframes shimmerText{0%{background-position:0% center}100%{background-position:220% center}}
+@keyframes softPulse{0%,100%{opacity:.88}50%{opacity:1}}
+@keyframes tickBeat{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes tabFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  body::before,.logo,.brand h1,.brand p,.dot,.btn.gold,.tab-btn.active,.tab.active,.card,.hdr-qr-bar,.hdr-qr-btn,.install-consent,.plat-qr-stage svg,.cw-box,.cw-dot,.cw-sep,.cw-wicon,.result,.verdict,.tick,.rank.best,.qr-stage svg,.qr-app-card,.qr-preset,.fav,.offer,.swap,.curbtn,.banner{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -228,15 +317,38 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
       <h1>MD Currency Exchange</h1>
       <p data-i18n="tagline"></p>
     </div>
+    <div class="hdr-qr-bar" id="hdrQrBar" aria-label="Platform QR Codes"></div>
     <div class="hdr-actions">
+      <div class="cw-box" id="clockWeatherBox">
+        <div class="cw-clock">
+          <i class="cw-dot"></i>
+          <div>
+            <div class="cw-time" id="cwTime">--:--:--</div>
+            <div class="cw-date" id="cwDate"></div>
+          </div>
+        </div>
+        <button type="button" class="cw-weather" id="cwWeatherBtn" title="Refresh weather">
+          <span class="cw-wicon" id="cwIcon">🌤️</span>
+          <span class="cw-temp" id="cwTemp">—°C</span>
+          <span class="cw-wdesc" id="cwDesc">…</span>
+        </button>
+      </div>
       <span class="pill" id="platPill" hidden style="color:var(--gold2);border-color:var(--gold)">★ <b id="platName"></b></span>
       <span class="pill" id="statusPill"><i class="dot" id="statusDot"></i><span id="statusTxt"></span></span>
+      <button class="btn gold sm" id="installBtn" data-i18n="installApp"></button>
       <button class="btn sm" id="refreshBtn" data-i18n="refresh"></button>
       <button class="btn sm" id="qrQuickBtn" data-i18n="qrQuick"></button>
       <button class="btn sm" id="langBtn">EN</button>
     </div>
   </header>
 
+  <div class="install-consent" id="installConsentBar" hidden>
+    <span class="install-consent-txt" id="installConsentTxt" data-i18n="installConsentMsg"></span>
+    <div class="install-consent-acts">
+      <button class="btn gold sm" id="consentInstallYes" data-i18n="installConsentYes"></button>
+      <button class="btn sm" id="consentInstallNo">✕</button>
+    </div>
+  </div>
   <div class="banner" id="banner" hidden><span id="bannerTxt"></span><button class="btn sm" id="bannerClose">✕</button></div>
 
   <nav class="tabs" id="tabs">
@@ -250,6 +362,39 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
 
   <!-- HOME -->
   <section class="tab active" id="tab-home">
+    <div class="card home-qr-top" id="homeQrCard">
+      <div class="home-qr-head">
+        <h2>⊞ <span data-i18n="tabQr"></span></h2>
+        <span class="home-qr-live" id="homeQrLivePill"><i class="cw-dot"></i><span data-i18n="qrCycleLive"></span></span>
+        <button type="button" class="btn sm" id="homeQrCycleBtn">⏸</button>
+      </div>
+      <div class="home-qr-body">
+        <a class="home-qr-link" id="homeQrLink" href="/" target="_blank" rel="noopener noreferrer">
+          <div class="qr-stage" id="homeQrStage">
+            <div class="hint" data-i18n="qrLoading"></div>
+          </div>
+          <span class="home-qr-openhint" data-i18n="qrClickToOpen"></span>
+        </a>
+        <div class="home-qr-meta">
+          <div class="home-qr-plat">
+            <span class="home-qr-badge" id="homeQrPlatBadge">MD$</span>
+            <div>
+              <div style="font-weight:800;font-size:15px;color:var(--gold2)" id="homeQrPlatName">MD Currency Exchange</div>
+              <div style="font-size:12.5px;color:var(--silver)" id="homeQrPlatSub"></div>
+            </div>
+          </div>
+          <div class="home-qr-url" id="homeQrUrlTxt"></div>
+          <div class="toolbar" style="margin:2px 0 0">
+            <a class="btn gold sm" id="homeQrOpenBtn" href="/" target="_blank" rel="noopener noreferrer" style="text-decoration:none" data-i18n="platOpenBtn"></a>
+            <button class="btn sm" id="homeQrDl" data-i18n="qrDlPng"></button>
+            <button class="btn sm" id="homeQrCopy" data-i18n="qrCopy"></button>
+            <button class="btn sm" id="homeQrEdit" data-i18n="qrCustomize"></button>
+            <button class="btn sm" id="homeInstallBtn" data-i18n="installApp"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="grid g2">
       <div class="card">
         <h2>⇄ <span data-i18n="convTitle"></span></h2>
@@ -301,17 +446,6 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
         <div class="card">
           <h2>🕘 <span data-i18n="recentTitle"></span></h2>
           <div id="recentList"></div>
-        </div>
-        <div class="card" id="homeQrCard">
-          <h2>⊞ <span data-i18n="tabQr"></span></h2>
-          <div class="qr-stage" id="homeQrStage" style="padding:8px">
-            <div class="hint" data-i18n="qrLoading"></div>
-          </div>
-          <div class="toolbar" style="margin-bottom:0">
-            <button class="btn gold sm" id="homeQrDl" data-i18n="qrDlPng"></button>
-            <button class="btn sm" id="homeQrEdit" data-i18n="qrCustomize"></button>
-            <button class="btn sm" id="homeQrCopy" data-i18n="qrCopy"></button>
-          </div>
         </div>
       </div>
     </div>
@@ -438,11 +572,17 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
             <input class="num" id="qrUrl" autocomplete="off" dir="ltr">
           </div>
         </div>
-        <div class="toolbar" style="margin-top:-4px;margin-bottom:12px">
+        <div class="toolbar" style="margin-top:-4px;margin-bottom:8px">
           <button class="btn sm" id="qrUseAppUrl" data-i18n="qrUseApp"></button>
+          <button class="btn sm" id="qrUseSharedUrl" data-i18n="qrUseShared"></button>
           <button class="btn sm" id="qrUsePairUrl" data-i18n="qrUsePair"></button>
           <button class="btn sm" id="qrCopyUrl" data-i18n="qrCopy"></button>
         </div>
+        <div class="qr-url-status" id="qrUrlStatus" hidden></div>
+
+        <h3 data-i18n="qrAppsTitle"></h3>
+        <div class="hint" style="margin:-4px 0 8px" data-i18n="qrAppsSub"></div>
+        <div class="qr-apps-grid" id="qrAppTemplates"></div>
 
         <div class="row" style="grid-template-columns:1fr">
           <div>
@@ -507,6 +647,7 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
           <label class="qr-check"><input type="checkbox" id="qrShowEmblem" checked><span data-i18n="qrOptEmblem"></span></label>
           <label class="qr-check"><input type="checkbox" id="qrShowPair" checked><span data-i18n="qrOptPair"></span></label>
           <label class="qr-check"><input type="checkbox" id="qrShowPalette" checked><span data-i18n="qrOptPalette"></span></label>
+          <label class="qr-check"><input type="checkbox" id="qrShowAppsBar" checked><span data-i18n="qrOptAppsBar"></span></label>
         </div>
       </div>
 
@@ -523,6 +664,8 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
           <button class="btn" id="qrPrintBtn" data-i18n="qrPrint"></button>
         </div>
         <div class="hint" data-i18n="qrScanNote"></div>
+        <h3 style="margin-top:16px" data-i18n="qrShowcaseTitle"></h3>
+        <div class="qr-apps-grid" id="qrAppsShowcase"></div>
       </div>
     </div>
   </section>
@@ -538,6 +681,41 @@ textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,
   <div class="sheet">
     <div class="sheet-h"><input id="pkSearch" data-i18n-ph="pickSearch" autocomplete="off"><button class="btn sm" id="pkClose">✕</button></div>
     <div class="plist" id="pkList"></div>
+  </div>
+</div>
+<div class="modal" id="installModal" hidden>
+  <div class="sheet" style="max-width:520px">
+    <div class="sheet-h" style="justify-content:space-between">
+      <b style="color:var(--gold2);font-size:16px">⬇ <span data-i18n="installTitle"></span></b>
+      <button class="btn sm" id="installModalClose">✕</button>
+    </div>
+    <div id="installModalBody" style="overflow-y:auto"></div>
+  </div>
+</div>
+<div class="modal" id="platQrModal" hidden>
+  <div class="sheet" style="max-width:500px">
+    <div class="sheet-h" style="justify-content:space-between">
+      <b id="platQrModalTitle" style="color:var(--gold2);font-size:16px"></b>
+      <button class="btn sm" id="platQrModalClose">✕</button>
+    </div>
+    <div style="overflow-y:auto">
+      <div class="plat-qr-stage" id="platQrStage"></div>
+      <div style="margin-bottom:8px">
+        <label for="platQrUrl" data-i18n="platUrlLbl"></label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input class="num" id="platQrUrl" dir="ltr" autocomplete="off">
+          <button class="btn sm" id="platUrlReset" data-i18n="platUrlReset"></button>
+        </div>
+      </div>
+      <div class="qr-url-status" id="platUrlStatus" hidden style="margin-bottom:10px"></div>
+      <div class="toolbar" style="margin:6px 0">
+        <button class="btn gold" id="platSavePng" data-i18n="platSavePhone"></button>
+        <button class="btn" id="platSaveRaw" data-i18n="qrDlRaw"></button>
+        <a class="btn" id="platOpenApp" target="_blank" rel="noopener" data-i18n="platOpenBtn" style="text-decoration:none;display:inline-flex;align-items:center"></a>
+        <button class="btn sm" id="platEditStudio" data-i18n="platCustomize"></button>
+      </div>
+      <div class="hint" data-i18n="platInstallHint"></div>
+    </div>
   </div>
 </div>
 <div id="printArea"></div>
@@ -854,13 +1032,16 @@ function load(){
     const c=d.qr.colors;
     if(hx(c.bg)&&hx(c.plate)&&hx(c.dark)&&hx(c.accent)&&hx(c.frame)){
       S.qr={
+        template:txt(d.qr.template,32)||'md-currency',
         preset:txt(d.qr.preset,30)||'gold-obsidian',
         colors:{bg:c.bg,plate:c.plate,dark:c.dark,accent:c.accent,frame:c.frame},
         shape:['banknote','coin','bars','classic'].includes(d.qr.shape)?d.qr.shape:'banknote',
         eye:['seal','rounded','square'].includes(d.qr.eye)?d.qr.eye:'seal',
         emblem:d.qr.emblem!==false,
         showPair:d.qr.showPair!==false,
-        showPalette:d.qr.showPalette!==false
+        showPalette:d.qr.showPalette!==false,
+        showAppsBar:d.qr.showAppsBar!==false,
+        appUrls:(d.qr.appUrls&&typeof d.qr.appUrls==='object')?Object.fromEntries(Object.entries(d.qr.appUrls).filter(([k,v])=>typeof k==='string'&&typeof v==='string').map(([k,v])=>[k.slice(0,32),v.slice(0,500)])):{}
       };
     }
   }
@@ -936,7 +1117,35 @@ ar:{
  qrModDark:'ليلي فاخر (ذهب/أسود)',qrModDarkSub:'ذهبي لامع على خلفية داكنة',
  qrModCustom:'نموذج ألوان مخصص',
  qrFeat1:'⇄ تحويل فوري',qrFeat2:'⚖ أرباح وخسائر',qrFeat3:'☰ مقارنة العروض',qrFeat4:'📊 لوحة الأسعار',
- qrScanCallout:'امسح الكود لفتح التطبيق مباشرة',qrPaletteTag:'نموذج الألوان'
+ qrScanCallout:'امسح الكود لفتح التطبيق مباشرة',qrPaletteTag:'نموذج الألوان',
+ installApp:'⬇ تثبيت التطبيق',installTitle:'تثبيت التطبيق على جهازك',installedBadge:'✓ مثبّت',installOk:'تم تثبيت التطبيق بنجاح!',
+ installReady:'التطبيق جاهز للتثبيت مباشرة كتطبيق مستقل بدون شريط المتصفح.',
+ installBtnNow:'تثبيت التطبيق الآن',
+ installIframeNote:'ملاحظة: إذا كنت داخل نافذة المعاينة، افتح رابط التطبيق في متصفح Chrome أو Safari مباشرة ليظهر زر التثبيت التلقائي.',
+ installStepAndTitle:'على أندرويد (Chrome)',installStepAndDesc:'اضغط القائمة ⋮ أعلى المتصفح ثم اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».',
+ installStepIosTitle:'على آيفون وآيباد (Safari)',installStepIosDesc:'اضغط زر المشاركة ⬆ أسفل الشاشة ثم اختر «إضافة إلى الصفحة الرئيسية» (Add to Home Screen).',
+ installStepDeskTitle:'على الكمبيوتر (Chrome / Edge)',installStepDeskDesc:'اضغط أيقونة التثبيت ⊕ في شريط العنوان أعلى المتصفح.',
+ qrUseShared:'الرابط العام (Share)',qrUrlChecking:'جارٍ فحص جاهزية الرابط…',
+ qrUrlOk:'الرابط يعمل بنجاح (200) وجاهز للمسح الفوري.',
+ qrUrl404:'تحذير 404: هذا الرابط (ais-pre) غير منشور بعد وسيظهر خطأ «الصفحة غير موجودة» عند المسح! اضغط زر Share في AI Studio لنشره، أو استخدم «رابط التطبيق الحالي» مؤقتًا.',
+ qrUrlErr:'تعذّر التحقق من هذا الرابط حاليًا — تأكد من صحته قبل الطباعة.',
+ qrAppsTitle:'جرّب تطبيقاتنا المختلفة — قوالب MD7 Group',
+ qrAppsSub:'اختر قالبًا مستوحى من نماذج تطبيقاتنا لتطبيق ألوانه وتصميمه وشعاره وشارة «جرّب تطبيقاتنا المختلفة» فورًا.',
+ qrOptAppsBar:'عرض شريط «جرّب تطبيقاتنا المختلفة · MD7 Group» على البطاقة',
+ qrShowcaseTitle:'معرض تطبيقاتنا المختلفة (اضغط لمعاينة القالب)',
+ qrAppsBarHdr:'جرّب تطبيقاتنا المختلفة · MD7 GROUP',
+ installConsentMsg:'📲 وافق لتثبيت التطبيق تلقائيًا على هاتفك والوصول إليه مثل التطبيقات الأصلية:',
+ installConsentYes:'✓ موافق وتثبيت',
+ platUrlLbl:'رابط المنصة المشفّر داخل الكيو آر',
+ platUrlReset:'افتراضي',
+ platSavePhone:'📲 حفظ الصورة على الهاتف',
+ platOpenBtn:'🚀 فتح التطبيق',
+ platCustomize:'🎨 تعديل في الاستوديو',
+ platInstallHint:'عند حفظ الصورة ومسحها أو فتح الرابط، يظهر التثبيت التلقائي للمنصة فور موافقتك.',
+ platSavedToast:'تم تجهيز وحفظ صورة الكيو آر على جهازك',
+ wClear:'صافي',wPartly:'غائم جزئياً',wCloudy:'غائم',wFog:'ضباب',wRain:'أمطار',wStorm:'عواصف رعدية',wSnow:'ثلوج',
+ weatherLoad:'جارٍ تحديث الطقس…',weatherFail:'تعذّر جلب الطقس',weatherTip:'اضغط لتحديث الطقس والموقع الفعلي',
+ qrCycleLive:'يتبدل كل 1 ثانية',qrClickToOpen:'اضغط على الصورة لفتح رابط الكيو آر'
 },
 en:{
  tagline:'Currency, Profit & Loss Calculator',tabBoard:'Market board',eFeePct:'Fee percentage must be between 0 and 100%.',eOverflow:'Numbers are too large to calculate. Reduce them.',eFee2Big:'Re-conversion fee exceeds the amount being re-converted.',eSendFee:'Sending fee equals or exceeds the amount.',eSpread:'Buy/sell spread must be between 0 and 50%.',eUnexpected:'Unexpected error. Refresh the page and retry. Your saved data is unaffected.',offersReset:'Offer rates and fees were reset because the currency pair changed.',autoNote:'Auto-update: on open, hourly, and when you return to the page or reconnect. Free sources update daily.',fbUsed:'Primary source failed; the backup source (fawazahmed0) was used.',boardTitle:'Stock-style rates board',boardIntro:'Each favorite currency on its country flag: green when up, red when down, silver when unchanged. Price is the pair price (base / quote).',boardBase:'Base currency',boardNone:'Add favorite currencies to show them here.',boardNoChg:'No change data for this pair yet',srcEcb:'Daily change: European Central Bank',srcSnap:'Change since rate stored on',openConv:'Open in converter',refLink:'↗ Investing.com reference',boardNote:'Change uses real data only: ECB data for supported currencies, otherwise a comparison with the last rate stored on your device. Prices are not auto-pulled from Investing.com (no open API); use the “Investing.com reference” link to check a price, then enter it manually in the rate field.',flat:'Unchanged',refresh:'⟳ Refresh rates',
@@ -1002,7 +1211,35 @@ en:{
  qrModDark:'Obsidian Night Gold',qrModDarkSub:'Luminous gold modules on deep slate',
  qrModCustom:'Custom Color Model',
  qrFeat1:'⇄ Instant Convert',qrFeat2:'⚖ Profit & Loss',qrFeat3:'☰ Compare Offers',qrFeat4:'📊 Market Board',
- qrScanCallout:'Scan to launch MD Currency Exchange',qrPaletteTag:'Color Model'
+ qrScanCallout:'Scan to launch MD Currency Exchange',qrPaletteTag:'Color Model',
+ installApp:'⬇ Install App',installTitle:'Install App on Your Device',installedBadge:'✓ Installed',installOk:'App installed successfully!',
+ installReady:'This app is ready to install as a standalone app on your home screen or desktop.',
+ installBtnNow:'Install App Now',
+ installIframeNote:'Note: If viewing inside an embedded preview frame, open the app URL directly in Chrome or Safari to trigger the native browser install prompt.',
+ installStepAndTitle:'Android (Chrome)',installStepAndDesc:'Tap the ⋮ menu in the top-right corner, then choose “Install app” or “Add to Home screen”.',
+ installStepIosTitle:'iPhone & iPad (Safari)',installStepIosDesc:'Tap the Share button ⬆ at the bottom, then choose “Add to Home Screen”.',
+ installStepDeskTitle:'Desktop (Chrome / Edge)',installStepDeskDesc:'Click the Install icon ⊕ in the right side of the address bar.',
+ qrUseShared:'Public Share URL',qrUrlChecking:'Checking URL availability…',
+ qrUrlOk:'URL is reachable (200 OK) and ready to scan.',
+ qrUrl404:'404 Warning: This ais-pre link is not published yet and will show “Requested URL was not found” when scanned! Click Share in AI Studio first, or switch to “Current app URL”.',
+ qrUrlErr:'Could not verify this URL right now — double-check it before sharing.',
+ qrAppsTitle:'Try Our Different Apps — MD7 Group Templates',
+ qrAppsSub:'Pick any MD7 Group app template to apply its exact layout, center emblem, color palette, and ecosystem bar.',
+ qrOptAppsBar:'Show “Try Our Different Apps · MD7 Group” bar on the poster',
+ qrShowcaseTitle:'Our App Ecosystem (click to apply template)',
+ qrAppsBarHdr:'TRY OUR DIFFERENT APPS · MD7 GROUP',
+ installConsentMsg:'📲 Approve to auto-install this app on your phone as a standalone app:',
+ installConsentYes:'✓ Approve & Install',
+ platUrlLbl:'Platform URL encoded in QR',
+ platUrlReset:'Default',
+ platSavePhone:'📲 Save Image to Phone',
+ platOpenBtn:'🚀 Open App',
+ platCustomize:'🎨 Edit in Studio',
+ platInstallHint:'Saving & scanning this QR or opening the link triggers automatic app install upon user consent.',
+ platSavedToast:'QR image saved to your device',
+ wClear:'Clear',wPartly:'Partly cloudy',wCloudy:'Cloudy',wFog:'Foggy',wRain:'Rain',wStorm:'Thunderstorm',wSnow:'Snow',
+ weatherLoad:'Updating weather…',weatherFail:'Weather unavailable',weatherTip:'Click to refresh live weather & location',
+ qrCycleLive:'Auto-cycles every 1s',qrClickToOpen:'Tap poster image to open QR link'
 }};
 function t(k){return (T[S.lang]&&T[S.lang][k])||T.ar[k]||k;}
 const cname=c=>S.lang==='ar'?c.ar:c.en;
@@ -1436,8 +1673,9 @@ function applyLang(){
   $('langBtn').textContent=S.lang==='ar'?'EN':'عربي';
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
-  if($('qrCardDesc')&&!qrDescEdited) $('qrCardDesc').value=t('qrDefaultDesc');
   renderAll();
+  if(typeof updateClock==='function') updateClock();
+  if(typeof renderWeatherUI==='function') renderWeatherUI();
 }
 function renderAll(){
   setCurBtn('fromBtn',S.from);setCurBtn('toBtn',S.to);setCurBtn('paBtn',S.pa);setCurBtn('pbBtn',S.pb);
@@ -1446,18 +1684,169 @@ function renderAll(){
 function pick(key,after){ openPicker(code=>{S[key]=code;save();after&&after();}); }
 
 /* ================= استوديو كيو آر التطبيق ونموذج الألوان ================= */
-let qrDescEdited=false, qrMatrixCache={}, qrReqTok=0, qrRawSvgStr='', qrPosterSvgStr='';
+let qrDescEdited=false, qrTitleEdited=false, qrMatrixCache={}, qrReqTok=0, qrRawSvgStr='', qrPosterSvgStr='';
+const SHARED_APP_URL='https://ais-pre-ck3fiofgbngkwdkw267yqh-702092315107.europe-west2.run.app';
 function defaultAppUrl(){
-  if(/^ais-dev-/.test(location.hostname)){
-    return 'https://ais-pre-ck3fiofgbngkwdkw267yqh-702092315107.europe-west2.run.app';
-  }
   return location.origin + location.pathname;
 }
 function pairAppUrl(){
-  const u=new URL(defaultAppUrl());
-  u.searchParams.set('from',S.from);
-  u.searchParams.set('to',S.to);
-  return u.toString();
+  const base=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+  try{
+    const u=new URL(base);
+    u.searchParams.set('from',S.from);
+    u.searchParams.set('to',S.to);
+    return u.toString();
+  }catch(e){
+    const u=new URL(defaultAppUrl());
+    u.searchParams.set('from',S.from);
+    u.searchParams.set('to',S.to);
+    return u.toString();
+  }
+}
+const MD_APP_TEMPLATES=[
+  {
+    id:'md-currency',
+    nameAr:'MD Currency Exchange',
+    nameEn:'MD Currency Exchange',
+    subAr:'محول العملات والربح والخسارة',
+    subEn:'Currency, P&L & Market Board',
+    badge:'MD$',
+    emblemText:'MD',
+    emblemSub:'$',
+    calloutAr:'امسح الكود لفتح التطبيق مباشرة',
+    calloutEn:'Scan to launch MD Currency Exchange',
+    descAr:'محول عملات ذكي · حاسبة الأرباح والخسائر · مقارنة عروض التحويل ولوحة أسعار بألوان العملات',
+    descEn:'Smart Currency Converter · Profit & Loss Calculator · Transfer Comparison & Live Board',
+    colors:{bg:'#0b0b10',plate:'#faf6ea',dark:'#1b1405',accent:'#8c6d12',frame:'#d4af37'},
+    shape:'banknote',eye:'seal',preset:'gold-obsidian',
+    appsBarItems:['منصة 7','MD3','MD6','SOUQ MD','DLICOM','معرض الكتب']
+  },
+  {
+    id:'md7-platform',
+    nameAr:'MD7 GROUP — منصة 7',
+    nameEn:'MD7 GROUP — Platform 7',
+    subAr:'افتح منصة 7 في ثواني',
+    subEn:'Open Platform 7 in seconds',
+    badge:'7',
+    emblemText:'7',
+    emblemSub:'',
+    calloutAr:'افتح منصة 7 في ثواني',
+    calloutEn:'Open Platform 7 in seconds',
+    descAr:'MD7 GROUP — منصة 7',
+    descEn:'MD7 GROUP — Platform 7',
+    stepsAr:['اقرأ الكيو آر كود بالموبايل','اختر كرة من الكرات، هتفتح واجهتها مباشرة'],
+    stepsEn:['Scan the QR code with your phone','Pick any sphere to launch its app directly'],
+    colors:{bg:'#09090d',plate:'#faf3e0',dark:'#6b4700',accent:'#8a5c00',frame:'#d4af37'},
+    shape:'classic',eye:'square',preset:'custom'
+  },
+  {
+    id:'md3-sphere',
+    nameAr:'MD3 — Sphere Sound',
+    nameEn:'MD3 — Sphere Sound',
+    subAr:'منصة الموسيقى المضيئة',
+    subEn:'Luminous Music Platform',
+    badge:'♫',
+    emblemText:'♫',
+    emblemSub:'',
+    calloutAr:'منصة الموسيقى المضيئة',
+    calloutEn:'Sphere Sound · Music Platform',
+    descAr:'اكتشف · استمع · استمتع — امسح الكود وافتح المشغّل',
+    descEn:'Discover · Listen · Enjoy — Scan & open the player',
+    colors:{bg:'#15062b',plate:'#ffffff',dark:'#4c1d95',accent:'#7c3aed',frame:'#c084fc'},
+    shape:'classic',eye:'rounded',preset:'custom',
+    decor:'equalizer'
+  },
+  {
+    id:'md6-social',
+    nameAr:'MD6 Social',
+    nameEn:'MD6 Social',
+    subAr:'تواصل .. شارك .. انتمي',
+    subEn:'Connect · Share · Belong',
+    badge:'MD6',
+    emblemText:'MD6',
+    emblemSub:'',
+    calloutAr:'تواصل .. شارك .. انتمي',
+    calloutEn:'Connect · Share · Belong',
+    descAr:'امسح الكود وانضم الآن · منصة التواصل الاجتماعي من MD7 Group',
+    descEn:'Scan & join now · Social platform by MD7 Group',
+    colors:{bg:'#043829',plate:'#ffffff',dark:'#065f46',accent:'#047857',frame:'#e5c158'},
+    shape:'classic',eye:'square',preset:'custom',
+    decor:'crown'
+  },
+  {
+    id:'book-fair',
+    nameAr:'معرض الكتب',
+    nameEn:'Digital Book Fair',
+    subAr:'انشر · اقرأ · حمّل',
+    subEn:'Publish · Read · Download',
+    badge:'📖',
+    emblemText:'📖',
+    emblemSub:'',
+    calloutAr:'منصة القراءة والنشر الرقمي',
+    calloutEn:'Read · Publish · Download Books',
+    descAr:'امسح الكود وادخل المعرض',
+    descEn:'Scan the code & enter the Book Fair',
+    pillsAr:['انشر','اقرأ','حمّل'],
+    pillsEn:['Publish','Read','Download'],
+    colors:{bg:'#071b22',plate:'#ffffff',dark:'#0d4c59',accent:'#0f766e',frame:'#2dd4bf'},
+    shape:'classic',eye:'rounded',preset:'custom',
+    decor:'pills'
+  },
+  {
+    id:'souq-md',
+    nameAr:'SOUQ MD',
+    nameEn:'SOUQ MD',
+    subAr:'افتح الكاميرا وادخل السوق',
+    subEn:'Open camera & enter the market',
+    badge:'MD',
+    emblemText:'MD',
+    emblemSub:'',
+    calloutAr:'افتح الكاميرا وادخل السوق',
+    calloutEn:'Scan to enter SOUQ MD',
+    descAr:'امسح الكود فوق ودخول سريع للسوق',
+    descEn:'Scan the luminous QR plate to enter SOUQ MD',
+    colors:{bg:'#070b14',plate:'#00c4ff',plate2:'#0088ff',dark:'#091120',accent:'#0c1830',frame:'#00d2ff'},
+    shape:'classic',eye:'square',preset:'custom',
+    decor:'souq'
+  },
+  {
+    id:'dlicom-steps',
+    nameAr:'DLICOM',
+    nameEn:'DLICOM',
+    subAr:'أصدقاء · مجتمع · مكافآت',
+    subEn:'Friends · Community · Rewards',
+    badge:'DL',
+    emblemText:'DL',
+    emblemSub:'★',
+    calloutAr:'انضم إلى مجتمع DLICOM',
+    calloutEn:'Friends · Community · Rewards',
+    descAr:'شارك مع الأصدقاء واكسب المكافآت في 3 خطوات بسيطة',
+    descEn:'Share with friends & earn rewards in 3 simple steps',
+    stepsAr:['حمّل التطبيق عبر الكود','سجّل حسابك وفعّل الدعوة','تابع md7group وابدأ'],
+    stepsEn:['Scan to open & install app','Register your account','Follow md7group & start'],
+    colors:{bg:'#0a1633',plate:'#fcfaf2',dark:'#0c1d45',accent:'#1e3a8a',frame:'#e5c158'},
+    shape:'banknote',eye:'rounded',preset:'custom'
+  },
+  {
+    id:'clean-teal',
+    nameAr:'واجهة MD الزمردية',
+    nameEn:'MD Clean Teal Portal',
+    subAr:'افتح الكاميرا وادخل على الموقع',
+    subEn:'Open camera & visit the site',
+    badge:'◈',
+    emblemText:'◈',
+    emblemSub:'MD',
+    calloutAr:'افتح الكاميرا وادخل على الموقع',
+    calloutEn:'Open camera & enter the portal',
+    descAr:'بوابة موحدة سريعة المسح لتطبيقات وخدمات MD7 Group',
+    descEn:'Fast minimalist portal for MD7 Group web & mobile apps',
+    colors:{bg:'#0d1520',plate:'#ffffff',dark:'#0d525e',accent:'#0f766e',frame:'#14b8a6'},
+    shape:'classic',eye:'square',preset:'custom'
+  }
+];
+function getActiveTemplate(){
+  ensureQrState();
+  return MD_APP_TEMPLATES.find(x=>x.id===S.qr.template)||MD_APP_TEMPLATES[0];
 }
 function lum(hex){
   const [r,g,b]=hex2rgb(hex).map(v=>{const s=v/255;return s<=0.03928?s/12.92:Math.pow((s+0.055)/1.055,2.4);});
@@ -1488,18 +1877,95 @@ function getQrPresets(){
     {id:'obsidian-gold-dark',nameKey:'qrModDark',subKey:'qrModDarkSub',colors:{bg:'#07070a',plate:'#111118',dark:'#f3d98b',accent:'#d4af37',frame:'#d4af37'}}
   ];
 }
+function getPlatformUrl(tpl){
+  ensureQrState();
+  const saved=S.qr.appUrls&&S.qr.appUrls[tpl.id];
+  if(saved&&/^https?:\/\//i.test(saved)) return saved;
+  if(tpl.id==='md-currency') return defaultAppUrl();
+  const u=new URL(defaultAppUrl());
+  u.searchParams.set('p',tpl.badge==='📖'?'BookFair':tpl.badge==='♫'?'MD3':tpl.badge==='◈'?'MD-Portal':tpl.badge);
+  u.searchParams.set('tpl',tpl.id);
+  u.searchParams.set('install','1');
+  return u.toString();
+}
+function buildMiniQrFallbackSvg(tpl){
+  const c=tpl.colors, p2=c.plate2||c.plate;
+  return `<svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="28" rx="5" fill="${p2}"/><rect x="3" y="3" width="8" height="8" rx="1.5" fill="${c.dark}"/><rect x="5" y="5" width="4" height="4" fill="${p2}"/><rect x="6" y="6" width="2" height="2" fill="${c.dark}"/><rect x="17" y="3" width="8" height="8" rx="1.5" fill="${c.dark}"/><rect x="19" y="5" width="4" height="4" fill="${p2}"/><rect x="20" y="6" width="2" height="2" fill="${c.dark}"/><rect x="3" y="17" width="8" height="8" rx="1.5" fill="${c.dark}"/><rect x="5" y="19" width="4" height="4" fill="${p2}"/><rect x="6" y="20" width="2" height="2" fill="${c.dark}"/><rect x="14" y="14" width="4" height="4" fill="${c.accent}"/><rect x="20" y="16" width="5" height="5" fill="${c.dark}"/><rect x="14" y="21" width="4" height="4" fill="${c.dark}"/></svg>`;
+}
+function buildMiniQrRealSvg(matrix,tpl){
+  const n=matrix.size, data=matrix.data, qz=2, total=n+qz*2, box=28, m=box/total;
+  const c=tpl.colors, bg=c.plate2||c.plate;
+  let rects='';
+  for(let r=0;r<n;r++){
+    for(let col=0;col<n;col++){
+      if(!data[r*n+col]) continue;
+      rects+=`<rect x="${((col+qz)*m).toFixed(2)}" y="${((r+qz)*m).toFixed(2)}" width="${(m+0.08).toFixed(2)}" height="${(m+0.08).toFixed(2)}"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${box} ${box}" xmlns="http://www.w3.org/2000/svg"><rect width="${box}" height="${box}" rx="4" fill="${bg}"/><g fill="${c.dark}">${rects}</g></svg>`;
+}
+function renderHeaderQrIcons(){
+  const bar=$('hdrQrBar'); if(!bar) return;
+  ensureQrState();
+  const activeId=typeof homeCarouselPaused!=='undefined'&&!homeCarouselPaused&&MD_APP_TEMPLATES[homeCarouselIdx]?MD_APP_TEMPLATES[homeCarouselIdx].id:S.qr.template;
+  bar.innerHTML=MD_APP_TEMPLATES.map(tpl=>{
+    const active=activeId===tpl.id?'active':'';
+    const c=tpl.colors;
+    const nm=S.lang==='ar'?tpl.nameAr:tpl.nameEn;
+    const glyph=tpl.badge==='📖'?'📖':tpl.id==='md-currency'?'MD$':tpl.id==='md7-platform'?'7':tpl.id==='md3-sphere'?'♫':tpl.id==='md6-social'?'MD6':tpl.id==='souq-md'?'MD':tpl.id==='dlicom-steps'?'DL':'◈';
+    return `<button type="button" class="hdr-qr-btn ${active}" data-hdrqr="${tpl.id}" title="${esc(nm)}" style="border-color:${c.frame};--plat-glow:${c.frame}99">
+      <span class="hdr-qr-ring" style="background:radial-gradient(circle at 30% 30%,${c.accent},${c.bg});color:${c.frame}">${esc(glyph)}</span>
+    </button>`;
+  }).join('');
+  MD_APP_TEMPLATES.forEach(tpl=>{
+    const url=getPlatformUrl(tpl);
+    if(!qrMatrixCache['H:'+url]){
+      fetchQrMatrix(url).catch(()=>{});
+    }
+  });
+}
 function ensureQrState(){
   if(!S.qr){
     S.qr={
+      template:'md-currency',
       preset:'gold-obsidian',
       colors:{bg:'#0b0b10',plate:'#faf6ea',dark:'#1b1405',accent:'#8c6d12',frame:'#d4af37'},
       shape:'banknote',
       eye:'seal',
       emblem:true,
       showPair:true,
-      showPalette:true
+      showPalette:true,
+      showAppsBar:true,
+      appUrls:{}
     };
   }
+  if(!S.qr.template) S.qr.template='md-currency';
+  if(S.qr.showAppsBar===undefined) S.qr.showAppsBar=true;
+  if(!S.qr.appUrls||typeof S.qr.appUrls!=='object') S.qr.appUrls={};
+}
+function applyAppTemplate(id,keepUrl){
+  ensureQrState();
+  const tpl=MD_APP_TEMPLATES.find(x=>x.id===id); if(!tpl) return;
+  S.qr.template=tpl.id;
+  S.qr.preset=tpl.preset||'custom';
+  S.qr.colors=Object.assign({},tpl.colors);
+  if(tpl.shape) S.qr.shape=tpl.shape;
+  if(tpl.eye) S.qr.eye=tpl.eye;
+  S.qr.emblem=true;
+  if(!keepUrl&&$('qrUrl')) $('qrUrl').value=getPlatformUrl(tpl);
+  if($('qrCardTitle')&&!qrTitleEdited){
+    $('qrCardTitle').value=S.lang==='ar'?tpl.nameAr:tpl.nameEn;
+  }
+  if($('qrCardDesc')&&!qrDescEdited){
+    $('qrCardDesc').value=S.lang==='ar'?tpl.descAr:tpl.descEn;
+  }
+  save();
+  renderHeaderQrIcons();
+  renderAppTemplates();
+  renderQrPresets();
+  syncQrInputs();
+  renderQrSpecs();
+  renderQrPreview();
 }
 function applyQrPreset(id){
   ensureQrState();
@@ -1519,6 +1985,24 @@ function syncQrInputs(){
   if($('qrShowEmblem')) $('qrShowEmblem').checked=S.qr.emblem;
   if($('qrShowPair')) $('qrShowPair').checked=S.qr.showPair;
   if($('qrShowPalette')) $('qrShowPalette').checked=S.qr.showPalette;
+  if($('qrShowAppsBar')) $('qrShowAppsBar').checked=S.qr.showAppsBar!==false;
+}
+function renderAppTemplates(){
+  ensureQrState();
+  const html=MD_APP_TEMPLATES.map(tpl=>{
+    const active=S.qr.template===tpl.id?'active':'';
+    const nm=S.lang==='ar'?tpl.nameAr:tpl.nameEn;
+    const sub=S.lang==='ar'?tpl.subAr:tpl.subEn;
+    return `<button type="button" class="qr-app-card ${active}" data-qrtpl="${tpl.id}">
+      <div class="qr-app-top">
+        <span class="qr-app-badge" style="background:${tpl.colors.bg};color:${tpl.colors.frame};border-color:${tpl.colors.frame}">${esc(tpl.badge)}</span>
+        <span class="qr-app-nm">${esc(nm)}</span>
+      </div>
+      <div class="qr-app-sub">${esc(sub)}</div>
+    </button>`;
+  }).join('');
+  if($('qrAppTemplates')) $('qrAppTemplates').innerHTML=html;
+  if($('qrAppsShowcase')) $('qrAppsShowcase').innerHTML=html;
 }
 function renderQrPresets(){
   ensureQrState();
@@ -1569,6 +2053,8 @@ function drawEyeSvg(ox,oy,m,style,dark,plate,frame){
 function buildQrMatrixSvg(matrix,opts){
   const n=matrix.size, data=matrix.data, qz=opts.quiet||4, total=n+qz*2, boxSize=opts.boxSize||280, m=boxSize/total;
   const {dark,accent,plate,frame}=opts.colors;
+  const plate2=opts.plate2||null;
+  const tpl=opts.tpl||null;
   const cx=boxSize/2, cy=boxSize/2, holeR=opts.emblem?n*0.125*m:0;
   let paths='';
   for(let r=0;r<n;r++){
@@ -1590,24 +2076,42 @@ function buildQrMatrixSvg(matrix,opts){
       }
     }
   }
+  const pgid=opts.plateGradId||'qrp';
+  const plateFill=plate2?`url(#${pgid})`:plate;
+  const plateEyeFill=plate2?mix(plate,plate2,0.5):plate;
   const eyes=
-    drawEyeSvg(qz*m,qz*m,m,opts.eye,dark,plate,frame)+
-    drawEyeSvg((qz+n-7)*m,qz*m,m,opts.eye,dark,plate,frame)+
-    drawEyeSvg(qz*m,(qz+n-7)*m,m,opts.eye,dark,plate,frame);
+    drawEyeSvg(qz*m,qz*m,m,opts.eye,dark,plateEyeFill,frame)+
+    drawEyeSvg((qz+n-7)*m,qz*m,m,opts.eye,dark,plateEyeFill,frame)+
+    drawEyeSvg(qz*m,(qz+n-7)*m,m,opts.eye,dark,plateEyeFill,frame);
   let emblem='';
   if(opts.emblem){
     const er=holeR;
-    emblem=`<circle cx="${cx}" cy="${cy}" r="${(er+m*0.42).toFixed(2)}" fill="${plate}" stroke="${frame}" stroke-width="${(m*0.48).toFixed(2)}"/>
-      <circle cx="${cx}" cy="${cy}" r="${(er-m*0.14).toFixed(2)}" fill="${opts.colors.bg}"/>
-      <circle cx="${cx}" cy="${cy}" r="${(er-m*0.45).toFixed(2)}" fill="none" stroke="${frame}" stroke-opacity=".55" stroke-dasharray="2 2" stroke-width="${(m*0.18).toFixed(2)}"/>
-      <text x="${cx}" y="${(cy-er*0.04).toFixed(2)}" text-anchor="middle" font-size="${(er*0.68).toFixed(2)}" font-weight="800" fill="${frame}" font-family="Arial,Tahoma,sans-serif">MD</text>
-      <circle cx="${cx}" cy="${(cy+er*0.56).toFixed(2)}" r="${(er*0.32).toFixed(2)}" fill="${frame}"/>
-      <text x="${cx}" y="${(cy+er*0.7).toFixed(2)}" text-anchor="middle" font-size="${(er*0.44).toFixed(2)}" font-weight="800" fill="#140f03" font-family="Arial,Tahoma,sans-serif">$</text>`;
+    const eTxt=(tpl&&tpl.emblemText)||'MD';
+    const eSub=(tpl&&tpl.emblemSub!==undefined)?tpl.emblemSub:'$';
+    const isSq=tpl&&tpl.decor==='souq';
+    if(isSq){
+      const s=er*2.05;
+      emblem=`<rect x="${(cx-s/2).toFixed(2)}" y="${(cy-s/2).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${(s*0.24).toFixed(2)}" fill="${opts.colors.bg}" stroke="${frame}" stroke-width="${(m*0.42).toFixed(2)}"/>
+        <text x="${cx}" y="${(cy+er*0.26).toFixed(2)}" text-anchor="middle" font-size="${(er*0.76).toFixed(2)}" font-weight="800" fill="${frame}" font-family="Arial,Tahoma,sans-serif">${esc(eTxt)}</text>`;
+    }else if(eSub){
+      emblem=`<circle cx="${cx}" cy="${cy}" r="${(er+m*0.42).toFixed(2)}" fill="${plateEyeFill}" stroke="${frame}" stroke-width="${(m*0.48).toFixed(2)}"/>
+        <circle cx="${cx}" cy="${cy}" r="${(er-m*0.14).toFixed(2)}" fill="${opts.colors.bg}"/>
+        <circle cx="${cx}" cy="${cy}" r="${(er-m*0.45).toFixed(2)}" fill="none" stroke="${frame}" stroke-opacity=".55" stroke-dasharray="2 2" stroke-width="${(m*0.18).toFixed(2)}"/>
+        <text x="${cx}" y="${(cy-er*0.04).toFixed(2)}" text-anchor="middle" font-size="${(er*0.68).toFixed(2)}" font-weight="800" fill="${frame}" font-family="Arial,Tahoma,sans-serif">${esc(eTxt)}</text>
+        <circle cx="${cx}" cy="${(cy+er*0.56).toFixed(2)}" r="${(er*0.32).toFixed(2)}" fill="${frame}"/>
+        <text x="${cx}" y="${(cy+er*0.7).toFixed(2)}" text-anchor="middle" font-size="${(er*0.44).toFixed(2)}" font-weight="800" fill="#140f03" font-family="Arial,Tahoma,sans-serif">${esc(eSub)}</text>`;
+    }else{
+      const fsz=eTxt.length>=3?er*0.58:er*0.86;
+      emblem=`<circle cx="${cx}" cy="${cy}" r="${(er+m*0.42).toFixed(2)}" fill="${plateEyeFill}" stroke="${frame}" stroke-width="${(m*0.48).toFixed(2)}"/>
+        <circle cx="${cx}" cy="${cy}" r="${(er-m*0.14).toFixed(2)}" fill="${opts.colors.bg}"/>
+        <text x="${cx}" y="${(cy+fsz*0.34).toFixed(2)}" text-anchor="middle" font-size="${fsz.toFixed(2)}" font-weight="800" fill="${frame}" font-family="Arial,Tahoma,sans-serif">${esc(eTxt)}</text>`;
+    }
   }
   const gid=opts.gradId||'qrg';
   return {
-    defs:`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${dark}"/><stop offset="100%" stop-color="${accent}"/></linearGradient>`,
-    inner:`<rect width="${boxSize}" height="${boxSize}" rx="${opts.plateRx||18}" fill="${plate}"/>
+    defs:`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${dark}"/><stop offset="100%" stop-color="${accent}"/></linearGradient>`+
+      (plate2?`<linearGradient id="${pgid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${plate}"/><stop offset="100%" stop-color="${plate2}"/></linearGradient>`:''),
+    inner:`<rect width="${boxSize}" height="${boxSize}" rx="${opts.plateRx||18}" fill="${plateFill}"/>
       <g fill="url(#${gid})">${paths}</g>${eyes}${emblem}`
   };
 }
@@ -1621,17 +2125,19 @@ function wrapTextLines(str,maxCh,maxLines){
   if(cur) lines.push(cur);
   return lines.slice(0,maxLines||3);
 }
-function buildPosterSvg(matrix){
-  ensureQrState();
-  const c=S.qr.colors, url=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
-  const title=($('qrCardTitle')&&$('qrCardTitle').value.trim())||'MD Currency Exchange';
-  const desc=($('qrCardDesc')&&$('qrCardDesc').value.trim())||t('qrDefaultDesc');
+function buildPosterForContext(matrix,ctx){
+  const c=ctx.colors, tpl=ctx.tpl;
+  const plate2=tpl.colors&&tpl.colors.plate2&&c.plate.toLowerCase()===tpl.colors.plate.toLowerCase()?tpl.colors.plate2:null;
+  const url=ctx.url||defaultAppUrl();
+  const title=ctx.title||(S.lang==='ar'?tpl.nameAr:tpl.nameEn);
+  const desc=ctx.desc||(S.lang==='ar'?tpl.descAr:tpl.descEn);
   const isAr=S.lang==='ar';
-  const W=480, H=630;
-  const qrSize=276, qrX=(W-qrSize)/2, qrY=S.qr.showPair?118:96;
-  const rawPart=buildQrMatrixSvg(matrix,{colors:c,shape:S.qr.shape,eye:S.qr.eye,emblem:S.qr.emblem,boxSize:qrSize,quiet:4,plateRx:18,gradId:'qrMainGrad'});
-  const rawOnlyPart=buildQrMatrixSvg(matrix,{colors:c,shape:S.qr.shape,eye:S.qr.eye,emblem:S.qr.emblem,boxSize:512,quiet:4,plateRx:28,gradId:'qrRawGrad'});
-  qrRawSvgStr=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" direction="ltr"><defs>${rawOnlyPart.defs}</defs>${rawOnlyPart.inner}</svg>`;
+  const W=480, H=660;
+  const qrSize=272, qrX=(W-qrSize)/2, qrY=ctx.showPair?116:94;
+  const pfx=ctx.idPrefix||'qr';
+  const rawPart=buildQrMatrixSvg(matrix,{colors:c,plate2,tpl,shape:ctx.shape,eye:ctx.eye,emblem:ctx.emblem,boxSize:qrSize,quiet:4,plateRx:18,gradId:pfx+'MainGrad',plateGradId:pfx+'PlateGrad'});
+  const rawOnlyPart=buildQrMatrixSvg(matrix,{colors:c,plate2,tpl,shape:ctx.shape,eye:ctx.eye,emblem:ctx.emblem,boxSize:512,quiet:4,plateRx:28,gradId:pfx+'RawGrad',plateGradId:pfx+'RawPlateGrad'});
+  const rawSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" direction="ltr"><defs>${rawOnlyPart.defs}</defs>${rawOnlyPart.inner}</svg>`;
 
   const bgDk=mix(c.bg,'#000000',0.32), bgLt=mix(c.bg,'#ffffff',0.08);
   const fc=CUR[S.from], tc=CUR[S.to], mkt=cross(S.from,S.to);
@@ -1640,14 +2146,20 @@ function buildPosterSvg(matrix){
     guilloche+=`<path d="M${i} 0 L${i+120} ${H}" stroke="${c.frame}" stroke-opacity=".045" stroke-width="1"/>`;
   }
   let moneyBg='';
+  const bgGlyph=tpl.id==='md3-sphere'?'♫':tpl.id==='book-fair'?'★':tpl.id==='md7-platform'?'7':'$';
   for(let y=38;y<H;y+=92){
     for(let x=(y%184===38?26:68);x<W;x+=92){
-      moneyBg+=`<text x="${x}" y="${y}" font-size="22" font-weight="800" fill="${c.frame}" fill-opacity=".075" font-family="Arial,sans-serif">$</text>`;
+      moneyBg+=`<text x="${x}" y="${y}" font-size="22" font-weight="800" fill="${c.frame}" fill-opacity=".07" font-family="Arial,sans-serif">${bgGlyph}</text>`;
     }
   }
-  const logoCx=isAr?W-58:58, hdrTx=isAr?W-90:90, hdrAnchor=isAr?'end':'start', hdrDir=isAr?'rtl':'ltr';
+  const logoCx=isAr?W-54:54, hdrTx=isAr?212:268, hdrAnchor='middle', hdrDir=isAr?'rtl':'ltr';
+  const calloutTxt=isAr?tpl.calloutAr:tpl.calloutEn;
+  let crownSvg='';
+  if(tpl.decor==='crown'){
+    crownSvg=`<path d="M${logoCx-11} 23 L${logoCx-7} 15 L${logoCx} 20 L${logoCx+7} 15 L${logoCx+11} 23 Z" fill="${c.frame}"/>`;
+  }
   let pairHeader='';
-  if(S.qr.showPair){
+  if(ctx.showPair){
     const pairLabel=`${S.from} ⇄ ${S.to}`;
     const rateTxt=mkt?`1 ${S.from} = ${fmtRate(mkt)} ${S.to}`:`${fc.sym} ⇄ ${tc.sym}`;
     pairHeader=`<g>
@@ -1657,54 +2169,93 @@ function buildPosterSvg(matrix){
     </g>`;
   }
   const descLines=wrapTextLines(desc,48,2);
-  const descY0=qrY+qrSize+28;
-  const descSvg=descLines.map((ln,i)=>`<text x="${W/2}" y="${descY0+i*19}" text-anchor="middle" direction="${hdrDir}" font-size="13" font-weight="500" fill="#e5e7eb" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(ln)}</text>`).join('');
+  const descY0=qrY+qrSize+26;
+  const descSvg=descLines.map((ln,i)=>`<text x="${W/2}" y="${descY0+i*19}" text-anchor="middle" direction="${hdrDir}" font-size="13" font-weight="600" fill="#e5e7eb" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(ln)}</text>`).join('');
 
-  const feats=[t('qrFeat1'),t('qrFeat2'),t('qrFeat3'),t('qrFeat4')];
-  const featY=descY0+(descLines.length>1?44:28);
-  const featW=(W-68)/2;
-  const featSvg=feats.map((f,i)=>{
-    const col=i%2, row=Math.floor(i/2);
-    const fx=34+col*featW+(col?4:0), fy=featY+row*26;
-    return `<rect x="${fx}" y="${fy}" width="${featW-4}" height="21" rx="6" fill="#ffffff" fill-opacity=".04" stroke="${c.frame}" stroke-opacity=".22"/>
-      <text x="${fx+(featW-4)/2}" y="${fy+14}" text-anchor="middle" direction="${hdrDir}" font-size="10.5" font-weight="700" fill="#f3f4f6" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(f)}</text>`;
-  }).join('');
+  let midSection='';
+  const midY=descY0+(descLines.length>1?42:26);
+  const stepsList=isAr?tpl.stepsAr:tpl.stepsEn;
+  const pillsList=isAr?tpl.pillsAr:tpl.pillsEn;
+  if(stepsList&&stepsList.length){
+    midSection=stepsList.slice(0,3).map((st,i)=>{
+      const sy=midY+i*24;
+      const numX=isAr?W-52:52, txtX=isAr?W-72:72;
+      return `<circle cx="${numX}" cy="${sy+8}" r="9.5" fill="${c.frame}"/><text x="${numX}" y="${sy+12}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#140f03" font-family="Arial,sans-serif">${i+1}</text>
+        <text x="${txtX}" y="${sy+12}" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="11.5" font-weight="600" fill="#f3f4f6" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(st)}</text>`;
+    }).join('');
+  }else if(pillsList&&pillsList.length){
+    const pw=116, gap=12, sx0=(W-(pillsList.length*pw+(pillsList.length-1)*gap))/2;
+    midSection=pillsList.map((pl,i)=>{
+      const px=sx0+i*(pw+gap);
+      return `<rect x="${px}" y="${midY+4}" width="${pw}" height="28" rx="14" fill="${c.frame}" fill-opacity=".14" stroke="${c.frame}" stroke-opacity=".75"/>
+        <text x="${px+pw/2}" y="${midY+22}" text-anchor="middle" direction="${hdrDir}" font-size="12" font-weight="800" fill="${c.frame}" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(pl)}</text>`;
+    }).join('');
+  }else if(tpl.decor==='equalizer'){
+    const bars=[16,28,42,24,48,34,20,44,30,18,38,26,46,22,34,16];
+    const bw=16, gap=8, sx0=(W-(bars.length*bw+(bars.length-1)*gap))/2;
+    midSection=bars.map((bh,i)=>{
+      const bx=sx0+i*(bw+gap);
+      return `<rect x="${bx}" y="${midY+50-bh}" width="${bw}" height="${bh}" rx="6" fill="${c.frame}" fill-opacity="${(0.45+(i%3)*0.18).toFixed(2)}"/>`;
+    }).join('');
+  }else{
+    const feats=[t('qrFeat1'),t('qrFeat2'),t('qrFeat3'),t('qrFeat4')];
+    const featW=(W-68)/2;
+    midSection=feats.map((f,i)=>{
+      const col=i%2, row=Math.floor(i/2);
+      const fx=34+col*featW+(col?4:0), fy=midY+row*25;
+      return `<rect x="${fx}" y="${fy}" width="${featW-4}" height="20" rx="6" fill="#ffffff" fill-opacity=".04" stroke="${c.frame}" stroke-opacity=".22"/>
+        <text x="${fx+(featW-4)/2}" y="${fy+13.5}" text-anchor="middle" direction="${hdrDir}" font-size="10.5" font-weight="700" fill="#f3f4f6" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(f)}</text>`;
+    }).join('');
+  }
+
+  let appsBarSvg='';
+  const appsBarY=midY+58;
+  if(ctx.showAppsBar!==false){
+    const barApps=['منصة 7','MD3','MD6','SOUQ MD','DLICOM','معرض الكتب'];
+    const chipW=64, gap=5, startX=(W-(barApps.length*chipW+(barApps.length-1)*gap))/2;
+    appsBarSvg=`<text x="${W/2}" y="${appsBarY}" text-anchor="middle" direction="${hdrDir}" font-size="9.5" font-weight="700" fill="${c.frame}" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(t('qrAppsBarHdr'))}</text>`+
+      barApps.map((nm,i)=>{
+        const ax=startX+i*(chipW+gap);
+        return `<rect x="${ax}" y="${appsBarY+5}" width="${chipW}" height="17" rx="8.5" fill="${c.frame}" fill-opacity=".1" stroke="${c.frame}" stroke-opacity=".35"/>
+          <text x="${ax+chipW/2}" y="${appsBarY+16.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e5e7eb" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(nm)}</text>`;
+      }).join('');
+  }
 
   let paletteSvg='';
-  const palY=featY+62;
-  if(S.qr.showPalette){
+  const palY=ctx.showAppsBar!==false?appsBarY+36:midY+60;
+  if(ctx.showPalette){
     const swatches=[c.bg,c.plate,c.dark,c.accent,c.frame];
-    const mod=getQrPresets().find(x=>x.id===S.qr.preset);
-    const modLabel=mod?t(mod.nameKey):t('qrModCustom');
+    const mod=getQrPresets().find(x=>x.id===ctx.preset);
+    const modLabel=mod?t(mod.nameKey):(S.lang==='ar'?tpl.nameAr:tpl.nameEn);
     const swW=76, startX=(W-swatches.length*swW)/2;
     paletteSvg=`<text x="${W/2}" y="${palY}" text-anchor="middle" direction="${hdrDir}" font-size="10" fill="${c.frame}" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(t('qrPaletteTag'))}: ${esc(modLabel)}</text>`+
       swatches.map((hx,i)=>{
         const sx=startX+i*swW+4;
-        return `<rect x="${sx}" y="${palY+7}" width="${swW-8}" height="18" rx="5" fill="${hx}" stroke="#ffffff" stroke-opacity=".28"/>
-          <text x="${sx+(swW-8)/2}" y="${palY+36}" text-anchor="middle" font-size="9" fill="#cbd5e1" font-family="monospace">${hx.toUpperCase()}</text>`;
+        return `<rect x="${sx}" y="${palY+6}" width="${swW-8}" height="16" rx="5" fill="${hx}" stroke="#ffffff" stroke-opacity=".28"/>
+          <text x="${sx+(swW-8)/2}" y="${palY+33}" text-anchor="middle" font-size="8.5" fill="#cbd5e1" font-family="monospace">${hx.toUpperCase()}</text>`;
       }).join('');
   }
   let cleanUrl=url.replace(/^https?:\/\//,'');
   if(cleanUrl.length>48) cleanUrl=cleanUrl.slice(0,45)+'…';
 
-  qrPosterSvgStr=`<svg id="qrPreviewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">
+  const posterSvg=`<svg id="${pfx}PreviewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">
     <defs>
-      <linearGradient id="qrBgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgLt}"/><stop offset="55%" stop-color="${c.bg}"/><stop offset="100%" stop-color="${bgDk}"/></linearGradient>
+      <linearGradient id="${pfx}BgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgLt}"/><stop offset="55%" stop-color="${c.bg}"/><stop offset="100%" stop-color="${bgDk}"/></linearGradient>
       ${rawPart.defs}
     </defs>
-    <rect width="${W}" height="${H}" rx="24" fill="url(#qrBgGrad)"/>
+    <rect width="${W}" height="${H}" rx="24" fill="url(#${pfx}BgGrad)"/>
     ${guilloche}${moneyBg}
     <rect x="12" y="12" width="${W-24}" height="${H-24}" rx="18" fill="none" stroke="${c.frame}" stroke-opacity=".85" stroke-width="1.8"/>
     <rect x="19" y="19" width="${W-38}" height="${H-38}" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 4"/>
     <path d="M26 36L36 26M${W-26} 36L${W-36} 26M26 ${H-36}L36 ${H-26}M${W-26} ${H-36}L${W-36} ${H-26}" stroke="${c.frame}" stroke-width="2" stroke-linecap="round"/>
 
+    ${crownSvg}
     <circle cx="${logoCx}" cy="48" r="21" fill="${c.frame}" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.5"/>
     <circle cx="${logoCx}" cy="48" r="17.5" fill="${c.bg}" stroke="#fff6d6" stroke-opacity=".55" stroke-width="1"/>
-    <text x="${logoCx}" y="49.5" text-anchor="middle" font-size="13" font-weight="800" fill="${c.frame}" font-family="Arial,sans-serif">MD</text>
-    <circle cx="${logoCx}" cy="60.5" r="5" fill="${c.frame}"/>
-    <text x="${logoCx}" y="63" text-anchor="middle" font-size="7.5" font-weight="800" fill="#120e03" font-family="Arial,sans-serif">$</text>
+    <text x="${logoCx}" y="${tpl.emblemSub?'49.5':'53'}" text-anchor="middle" font-size="${tpl.badge.length>2?'11.5':'14'}" font-weight="800" fill="${c.frame}" font-family="Arial,sans-serif">${esc(tpl.emblemText)}</text>
+    ${tpl.emblemSub?`<circle cx="${logoCx}" cy="60.5" r="5" fill="${c.frame}"/><text x="${logoCx}" y="63" text-anchor="middle" font-size="7.5" font-weight="800" fill="#120e03" font-family="Arial,sans-serif">${esc(tpl.emblemSub)}</text>`:''}
     <text x="${hdrTx}" y="45" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="18" font-weight="800" fill="${c.frame}" font-family="Tajawal,Arial,sans-serif">${esc(title)}</text>
-    <text x="${hdrTx}" y="62" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="10.5" fill="#cbd5e1" font-family="Tajawal,Arial,sans-serif">${esc(t('qrScanCallout'))}</text>
+    <text x="${hdrTx}" y="62" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="10.5" fill="#cbd5e1" font-family="Tajawal,Arial,sans-serif">${esc(calloutTxt)}</text>
 
     ${pairHeader}
 
@@ -1714,19 +2265,131 @@ function buildPosterSvg(matrix){
     </g>
 
     ${descSvg}
-    ${featSvg}
+    ${midSection}
+    ${appsBarSvg}
     ${paletteSvg}
 
-    <text x="${W/2}" y="${H-22}" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="monospace" direction="ltr">${esc(cleanUrl)}</text>
+    <text x="${W/2}" y="${H-18}" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="monospace" direction="ltr">${esc(cleanUrl)}</text>
   </svg>`;
+  return {posterSvg, rawSvg};
+}
+function buildPosterSvg(matrix){
+  ensureQrState();
+  const tpl=getActiveTemplate();
+  const url=($('qrUrl')&&$('qrUrl').value.trim())||getPlatformUrl(tpl);
+  const title=($('qrCardTitle')&&$('qrCardTitle').value.trim())||(S.lang==='ar'?tpl.nameAr:tpl.nameEn);
+  const desc=($('qrCardDesc')&&$('qrCardDesc').value.trim())||(S.lang==='ar'?tpl.descAr:tpl.descEn);
+  const res=buildPosterForContext(matrix,{
+    tpl,colors:S.qr.colors,url,title,desc,
+    shape:S.qr.shape,eye:S.qr.eye,emblem:S.qr.emblem,
+    showPair:S.qr.showPair,showPalette:S.qr.showPalette,showAppsBar:S.qr.showAppsBar,
+    preset:S.qr.preset,idPrefix:'qr'
+  });
+  qrPosterSvgStr=res.posterSvg;
+  qrRawSvgStr=res.rawSvg;
 
   $('qrStage').innerHTML=qrPosterSvgStr;
-  if($('homeQrStage')){
-    $('homeQrStage').innerHTML=qrPosterSvgStr
-      .replace(/id="qrPreviewSvg"/,'id="homeQrPreviewSvg"')
-      .replace(/id="qr(Bg|Main)Grad"/g,'id="homeQr$1Grad"')
-      .replace(/url\(#qr(Bg|Main)Grad\)/g,'url(#homeQr$1Grad)');
+}
+let homeCarouselIdx=0, homeCarouselPaused=false, homeCarouselHover=false, homeQrPosterSvgStr='', homeQrCurrentUrl='', homeQrTok=0;
+async function renderHomeShowcaseCard(){
+  const stage=$('homeQrStage'); if(!stage) return;
+  const tpl=MD_APP_TEMPLATES[homeCarouselIdx%MD_APP_TEMPLATES.length]||MD_APP_TEMPLATES[0];
+  const url=getPlatformUrl(tpl);
+  homeQrCurrentUrl=url;
+  const tok=++homeQrTok;
+  const title=S.lang==='ar'?tpl.nameAr:tpl.nameEn;
+  const sub=S.lang==='ar'?tpl.subAr:tpl.subEn;
+  const desc=S.lang==='ar'?tpl.descAr:tpl.descEn;
+  if($('homeQrLink')) $('homeQrLink').href=url;
+  if($('homeQrOpenBtn')) $('homeQrOpenBtn').href=url;
+  if($('homeQrUrlTxt')) $('homeQrUrlTxt').textContent=url;
+  if($('homeQrPlatName')) $('homeQrPlatName').textContent=title;
+  if($('homeQrPlatSub')) $('homeQrPlatSub').textContent=sub;
+  if($('homeQrPlatBadge')){
+    $('homeQrPlatBadge').textContent=tpl.badge;
+    $('homeQrPlatBadge').style.background=tpl.colors.bg;
+    $('homeQrPlatBadge').style.color=tpl.colors.frame;
+    $('homeQrPlatBadge').style.borderColor=tpl.colors.frame;
   }
+  document.querySelectorAll('#hdrQrBar .hdr-qr-btn').forEach(b=>b.classList.toggle('active',b.dataset.hdrqr===tpl.id));
+  try{
+    const matrix=await fetchQrMatrix(url);
+    if(tok!==homeQrTok) return;
+    const res=buildPosterForContext(matrix,{
+      tpl,colors:tpl.colors,url,title,desc,
+      shape:tpl.shape||'banknote',eye:tpl.eye||'seal',emblem:true,
+      showPair:tpl.id==='md-currency',showPalette:false,showAppsBar:false,
+      preset:tpl.preset||'custom',idPrefix:'homeQr'
+    });
+    homeQrPosterSvgStr=res.posterSvg;
+    stage.innerHTML=homeQrPosterSvgStr;
+  }catch(e){}
+}
+let urlCheckTok=0;
+async function checkQrTargetUrl(url,targetEl){
+  const box=targetEl||$('qrUrlStatus'); if(!box) return;
+  const tok=++urlCheckTok;
+  box.hidden=false;
+  box.className='qr-url-status checking';
+  box.textContent=t('qrUrlChecking');
+  try{
+    const r=await fetch('/api/check-url?url='+encodeURIComponent(url));
+    if(tok!==urlCheckTok) return;
+    const j=await r.json();
+    if(j&&j.ok){
+      box.className='qr-url-status ok';
+      box.textContent='✓ '+t('qrUrlOk')+' ('+j.status+')';
+    }else if(j&&j.status===404){
+      box.className='qr-url-status bad';
+      box.textContent='⚠ '+t('qrUrl404');
+    }else{
+      box.className='qr-url-status bad';
+      box.textContent='⚠ '+t('qrUrlErr')+(j&&j.status?' ('+j.status+')':'');
+    }
+  }catch(e){
+    if(tok===urlCheckTok){
+      box.className='qr-url-status bad';
+      box.textContent='⚠ '+t('qrUrlErr');
+    }
+  }
+}
+let activePlatModalId=null, activePlatPosterSvg='', activePlatRawSvg='', platReqTok=0;
+async function renderPlatModalPreview(){
+  const tpl=MD_APP_TEMPLATES.find(x=>x.id===activePlatModalId)||MD_APP_TEMPLATES[0];
+  const url=($('platQrUrl')&&$('platQrUrl').value.trim())||getPlatformUrl(tpl);
+  const openEl=$('platOpenApp');
+  if(openEl) openEl.href=url;
+  checkQrTargetUrl(url,$('platUrlStatus'));
+  const tok=++platReqTok;
+  const stage=$('platQrStage');
+  if(stage&&!stage.innerHTML) stage.innerHTML=`<div class="hint">${t('qrLoading')}</div>`;
+  try{
+    const matrix=await fetchQrMatrix(url);
+    if(tok!==platReqTok) return;
+    const res=buildPosterForContext(matrix,{
+      tpl,colors:tpl.colors,url,
+      title:S.lang==='ar'?tpl.nameAr:tpl.nameEn,
+      desc:S.lang==='ar'?tpl.descAr:tpl.descEn,
+      shape:tpl.shape||'banknote',eye:tpl.eye||'seal',emblem:true,
+      showPair:tpl.id==='md-currency',showPalette:false,showAppsBar:true,
+      preset:tpl.preset||'custom',idPrefix:'platQr'
+    });
+    activePlatPosterSvg=res.posterSvg;
+    activePlatRawSvg=res.rawSvg;
+    if(stage) stage.innerHTML=activePlatPosterSvg;
+  }catch(e){
+    if(tok===platReqTok&&stage) stage.innerHTML=`<div class="warn">${t('eUnexpected')}</div>`;
+  }
+}
+function openPlatformQrModal(id){
+  ensureQrState();
+  const tpl=MD_APP_TEMPLATES.find(x=>x.id===id)||MD_APP_TEMPLATES[0];
+  activePlatModalId=tpl.id;
+  if($('platQrModalTitle')) $('platQrModalTitle').textContent=(S.lang==='ar'?tpl.nameAr:tpl.nameEn)+' — QR';
+  if($('platQrUrl')) $('platQrUrl').value=getPlatformUrl(tpl);
+  if($('platQrStage')) $('platQrStage').innerHTML='';
+  $('platQrModal').hidden=false;
+  renderPlatModalPreview();
 }
 async function fetchQrMatrix(text){
   const key='H:'+text;
@@ -1744,8 +2407,10 @@ function renderQrPreviewSoon(){
 }
 async function renderQrPreview(){
   const stage=$('qrStage'); if(!stage) return;
-  const url=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+  const tpl=getActiveTemplate();
+  const url=($('qrUrl')&&$('qrUrl').value.trim())||getPlatformUrl(tpl);
   const tok=++qrReqTok;
+  checkQrTargetUrl(url,$('qrUrlStatus'));
   try{
     const matrix=await fetchQrMatrix(url);
     if(tok!==qrReqTok) return;
@@ -1756,18 +2421,23 @@ async function renderQrPreview(){
 }
 function renderQrTab(){
   ensureQrState();
-  if($('qrUrl')&&!$('qrUrl').value) $('qrUrl').value=defaultAppUrl();
-  if($('qrCardDesc')&&!qrDescEdited&&!$('qrCardDesc').value) $('qrCardDesc').value=t('qrDefaultDesc');
+  const tpl=getActiveTemplate();
+  if($('qrUrl')&&!$('qrUrl').value) $('qrUrl').value=getPlatformUrl(tpl);
+  if($('qrCardTitle')&&!qrTitleEdited) $('qrCardTitle').value=S.lang==='ar'?tpl.nameAr:tpl.nameEn;
+  if($('qrCardDesc')&&!qrDescEdited) $('qrCardDesc').value=S.lang==='ar'?tpl.descAr:tpl.descEn;
   if(S.qr.preset==='currency-pair'){
     const fc=CUR[S.from], tc=CUR[S.to];
     S.qr.colors={bg:'#0a0d12',plate:'#ffffff',dark:mix(fc.color,'#07070a',0.52),accent:mix(tc.color,'#07070a',0.32),frame:fc.color};
   }
+  renderHeaderQrIcons();
+  renderAppTemplates();
   renderQrPresets();
   syncQrInputs();
   renderQrSpecs();
   renderQrPreview();
+  renderHomeShowcaseCard();
 }
-function svgToPngDownload(svgStr,w,h,filename){
+function svgToPngDownload(svgStr,w,h,filename,allowShare){
   const blob=new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const img=new Image();
@@ -1776,13 +2446,22 @@ function svgToPngDownload(svgStr,w,h,filename){
     const ctx=cv.getContext('2d');
     ctx.drawImage(img,0,0,w,h);
     URL.revokeObjectURL(url);
-    cv.toBlob(png=>{
+    cv.toBlob(async png=>{
       if(!png) return;
       const a=document.createElement('a');
       a.href=URL.createObjectURL(png);
       a.download=filename;
       document.body.appendChild(a); a.click();
       setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+      if(allowShare&&navigator.canShare&&typeof File==='function'){
+        try{
+          const file=new File([png],filename,{type:'image/png'});
+          if(navigator.canShare({files:[file]})){
+            await navigator.share({files:[file],title:filename});
+          }
+        }catch(e){}
+      }
+      toast(t('platSavedToast'));
     },'image/png');
   };
   img.onerror=()=>URL.revokeObjectURL(url);
@@ -1858,30 +2537,157 @@ function init(){
   $('pkSearch').addEventListener('input',()=>renderPicker());
   $('pkClose').onclick=closePicker;
   $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closePicker();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closePicker();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)closePicker();if($('installModal')&&!$('installModal').hidden)$('installModal').hidden=true;if($('platQrModal')&&!$('platQrModal').hidden)$('platQrModal').hidden=true;}});
   $('pkList').addEventListener('click',e=>{
     const st=e.target.closest('[data-star]'); if(st){toggleFav(st.dataset.star);renderPicker(true);return;}
     const row=e.target.closest('.prow'); if(row&&pickCb){const cb=pickCb;closePicker();cb(row.dataset.code);}
   });
-  // استوديو كيو آر التطبيق
+  // استوديو كيو آر التطبيق وتثبيت التطبيق (PWA)
+  let deferredInstallPrompt=null;
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  let consentDismissed=false;
+  function updateInstallButtons(){
+    const st=isStandalone();
+    if($('installBtn')){
+      $('installBtn').hidden=st;
+      $('installBtn').textContent=t('installApp');
+    }
+    if($('homeInstallBtn')){
+      $('homeInstallBtn').hidden=st;
+      $('homeInstallBtn').textContent=t('installApp');
+    }
+    if($('installConsentBar')){
+      const wantInstall=QS.get('install')==='1'||!!PLAT||!!deferredInstallPrompt;
+      $('installConsentBar').hidden=st||consentDismissed||!wantInstall;
+    }
+  }
+  function openInstallModal(){
+    const body=$('installModalBody'); if(!body) return;
+    const inFrame=window.self!==window.top;
+    body.innerHTML=`<p style="margin:0 0 10px;font-size:13.5px;color:var(--silver)">${esc(t('installReady'))}</p>`+
+      (deferredInstallPrompt?`<div class="toolbar" style="margin-top:0"><button class="btn gold" id="installModalTrigger">${esc(t('installBtnNow'))}</button></div>`:'')+
+      (inFrame?`<div class="banner info" style="margin:8px 0"><span>${esc(t('installIframeNote'))}</span></div>`:'')+
+      `<div class="install-steps">
+        <div class="install-step"><div class="num">1</div><div><b>${esc(t('installStepAndTitle'))}</b><span>${esc(t('installStepAndDesc'))}</span></div></div>
+        <div class="install-step"><div class="num">2</div><div><b>${esc(t('installStepIosTitle'))}</b><span>${esc(t('installStepIosDesc'))}</span></div></div>
+        <div class="install-step"><div class="num">3</div><div><b>${esc(t('installStepDeskTitle'))}</b><span>${esc(t('installStepDeskDesc'))}</span></div></div>
+      </div>`;
+    $('installModal').hidden=false;
+    const trg=$('installModalTrigger');
+    if(trg){
+      trg.onclick=async()=>{
+        if(!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const ch=await deferredInstallPrompt.userChoice.catch(()=>null);
+        if(ch&&ch.outcome==='accepted'){$('installModal').hidden=true;toast(t('installOk'));}
+        deferredInstallPrompt=null;
+        updateInstallButtons();
+      };
+    }
+  }
+  async function handleInstallClick(){
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      const ch=await deferredInstallPrompt.userChoice.catch(()=>null);
+      if(ch&&ch.outcome==='accepted'){toast(t('installOk'));deferredInstallPrompt=null;updateInstallButtons();return;}
+      deferredInstallPrompt=null;
+    }
+    openInstallModal();
+  }
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstallPrompt=e;
+    updateInstallButtons();
+  });
+  window.addEventListener('appinstalled',()=>{
+    deferredInstallPrompt=null;
+    updateInstallButtons();
+    if($('installModal')) $('installModal').hidden=true;
+    toast(t('installOk'));
+  });
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  }
+  if($('installBtn')) $('installBtn').onclick=handleInstallClick;
+  if($('homeInstallBtn')) $('homeInstallBtn').onclick=handleInstallClick;
+  if($('consentInstallYes')) $('consentInstallYes').onclick=handleInstallClick;
+  if($('consentInstallNo')) $('consentInstallNo').onclick=()=>{consentDismissed=true;updateInstallButtons();};
+  if($('installModalClose')) $('installModalClose').onclick=()=>{$('installModal').hidden=true;};
+  if($('installModal')) $('installModal').addEventListener('click',e=>{if(e.target.id==='installModal')$('installModal').hidden=true;});
+  if($('hdrQrBar')) $('hdrQrBar').addEventListener('click',e=>{const b=e.target.closest('[data-hdrqr]');if(!b)return;const idx=MD_APP_TEMPLATES.findIndex(x=>x.id===b.dataset.hdrqr);if(idx>=0){homeCarouselIdx=idx;renderHomeShowcaseCard();}openPlatformQrModal(b.dataset.hdrqr);});
+  if($('platQrModalClose')) $('platQrModalClose').onclick=()=>{$('platQrModal').hidden=true;};
+  if($('platQrModal')) $('platQrModal').addEventListener('click',e=>{if(e.target.id==='platQrModal')$('platQrModal').hidden=true;});
+  let platUrlTimer;
+  if($('platQrUrl')) $('platQrUrl').addEventListener('input',()=>{
+    ensureQrState();
+    const v=$('platQrUrl').value.trim();
+    if(activePlatModalId&&/^https?:\/\//i.test(v)){S.qr.appUrls[activePlatModalId]=v;save();renderHeaderQrIcons();}
+    clearTimeout(platUrlTimer);
+    platUrlTimer=setTimeout(renderPlatModalPreview,180);
+  });
+  if($('platUrlReset')) $('platUrlReset').onclick=()=>{
+    ensureQrState();
+    if(activePlatModalId&&S.qr.appUrls) delete S.qr.appUrls[activePlatModalId];
+    save();
+    const tpl=MD_APP_TEMPLATES.find(x=>x.id===activePlatModalId)||MD_APP_TEMPLATES[0];
+    if($('platQrUrl')) $('platQrUrl').value=getPlatformUrl(tpl);
+    renderHeaderQrIcons();
+    renderPlatModalPreview();
+  };
+  if($('platSavePng')) $('platSavePng').onclick=()=>{
+    if(activePlatPosterSvg) svgToPngDownload(activePlatPosterSvg,1200,1650,(activePlatModalId||'MD-App')+'-QR.png',true);
+  };
+  if($('platSaveRaw')) $('platSaveRaw').onclick=()=>{
+    if(activePlatRawSvg) svgToPngDownload(activePlatRawSvg,1024,1024,(activePlatModalId||'MD-App')+'-QR-Only.png',true);
+  };
+  if($('platEditStudio')) $('platEditStudio').onclick=()=>{
+    const id=activePlatModalId;
+    $('platQrModal').hidden=true;
+    if(id){qrTitleEdited=false;qrDescEdited=false;applyAppTemplate(id);}
+    showTab('qr');
+  };
+  updateInstallButtons();
+
   $('qrQuickBtn').onclick=()=>showTab('qr');
-  $('homeQrDl').onclick=()=>{if(qrPosterSvgStr)svgToPngDownload(qrPosterSvgStr,1200,1575,'MD-Currency-Exchange-QR.png');};
-  $('homeQrEdit').onclick=()=>showTab('qr');
+  $('homeQrDl').onclick=()=>{const svg=homeQrPosterSvgStr||qrPosterSvgStr; if(svg)svgToPngDownload(svg,1200,1650,'MD-App-QR.png',true);};
+  $('homeQrEdit').onclick=()=>{const tpl=MD_APP_TEMPLATES[homeCarouselIdx%MD_APP_TEMPLATES.length]; if(tpl){qrTitleEdited=false;qrDescEdited=false;applyAppTemplate(tpl.id);} showTab('qr');};
   $('homeQrCopy').onclick=()=>{
-    const u=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+    const u=homeQrCurrentUrl||($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(()=>toast(t('qrCopied'))).catch(()=>toast(u));
     else toast(u);
   };
+  if($('homeQrCycleBtn')) $('homeQrCycleBtn').onclick=()=>{
+    homeCarouselPaused=!homeCarouselPaused;
+    $('homeQrCycleBtn').textContent=homeCarouselPaused?'▶':'⏸';
+  };
+  if($('homeQrLink')){
+    $('homeQrLink').addEventListener('mouseenter',()=>{homeCarouselHover=true;});
+    $('homeQrLink').addEventListener('mouseleave',()=>{homeCarouselHover=false;});
+  }
+  setInterval(()=>{
+    const homeTab=$('tab-home');
+    if(homeCarouselPaused||homeCarouselHover||document.hidden||!homeTab||!homeTab.classList.contains('active')) return;
+    homeCarouselIdx=(homeCarouselIdx+1)%MD_APP_TEMPLATES.length;
+    renderHomeShowcaseCard();
+  },1000);
   $('qrUseAppUrl').onclick=()=>{$('qrUrl').value=defaultAppUrl();renderQrPreview();};
+  if($('qrUseSharedUrl')) $('qrUseSharedUrl').onclick=()=>{$('qrUrl').value=SHARED_APP_URL;renderQrPreview();};
   $('qrUsePairUrl').onclick=()=>{$('qrUrl').value=pairAppUrl();renderQrPreview();};
   $('qrCopyUrl').onclick=()=>{
     const u=$('qrUrl').value.trim()||defaultAppUrl();
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(()=>toast(t('qrCopied'))).catch(()=>toast(u));
     else toast(u);
   };
-  $('qrUrl').addEventListener('input',renderQrPreviewSoon);
-  $('qrCardTitle').addEventListener('input',renderQrPreviewSoon);
+  $('qrUrl').addEventListener('input',()=>{
+    ensureQrState();
+    const v=$('qrUrl').value.trim();
+    if(S.qr.template&&/^https?:\/\//i.test(v)){S.qr.appUrls[S.qr.template]=v;save();renderHeaderQrIcons();}
+    renderQrPreviewSoon();
+  });
+  $('qrCardTitle').addEventListener('input',()=>{qrTitleEdited=true;renderQrPreviewSoon();});
   $('qrCardDesc').addEventListener('input',()=>{qrDescEdited=true;renderQrPreviewSoon();});
+  if($('qrAppTemplates')) $('qrAppTemplates').addEventListener('click',e=>{const b=e.target.closest('[data-qrtpl]');if(b){qrTitleEdited=false;qrDescEdited=false;applyAppTemplate(b.dataset.qrtpl);}});
+  if($('qrAppsShowcase')) $('qrAppsShowcase').addEventListener('click',e=>{const b=e.target.closest('[data-qrtpl]');if(b)openPlatformQrModal(b.dataset.qrtpl);});
   $('qrPresets').addEventListener('click',e=>{const b=e.target.closest('[data-qrmod]');if(!b)return;applyQrPreset(b.dataset.qrmod);save();renderQrPresets();renderQrSpecs();});
   [['qrColBg','bg'],['qrColPlate','plate'],['qrColDark','dark'],['qrColAccent','accent'],['qrColFrame','frame']].forEach(([id,key])=>{
     $(id).addEventListener('input',e=>{
@@ -1896,8 +2702,9 @@ function init(){
   $('qrShowEmblem').addEventListener('change',e=>{ensureQrState();S.qr.emblem=e.target.checked;save();renderQrPreview();});
   $('qrShowPair').addEventListener('change',e=>{ensureQrState();S.qr.showPair=e.target.checked;save();renderQrPreview();});
   $('qrShowPalette').addEventListener('change',e=>{ensureQrState();S.qr.showPalette=e.target.checked;save();renderQrPreview();});
-  $('qrDownloadPng').onclick=()=>{if(qrPosterSvgStr)svgToPngDownload(qrPosterSvgStr,1200,1575,'MD-Currency-Exchange-QR.png');};
-  $('qrDownloadRawPng').onclick=()=>{if(qrRawSvgStr)svgToPngDownload(qrRawSvgStr,1024,1024,'MD-Currency-QR-Only.png');};
+  if($('qrShowAppsBar')) $('qrShowAppsBar').addEventListener('change',e=>{ensureQrState();S.qr.showAppsBar=e.target.checked;save();renderQrPreview();});
+  $('qrDownloadPng').onclick=()=>{if(qrPosterSvgStr)svgToPngDownload(qrPosterSvgStr,1200,1650,'MD-Currency-Exchange-QR.png',true);};
+  $('qrDownloadRawPng').onclick=()=>{if(qrRawSvgStr)svgToPngDownload(qrRawSvgStr,1024,1024,'MD-Currency-QR-Only.png',true);};
   $('qrDownloadSvg').onclick=()=>{
     if(!qrPosterSvgStr) return;
     const a=document.createElement('a');
@@ -1914,13 +2721,22 @@ function init(){
     setTimeout(()=>{window.print();pa.className='';},100);
   };
 
-  // تطبيق معاملات الرابط إن وُجدت (مثل مسح كيو آر لزوج محدد)
-  const qFrom=(QS.get('from')||'').toUpperCase(), qTo=(QS.get('to')||'').toUpperCase(), qTab=QS.get('tab');
+  // تطبيق معاملات الرابط إن وُجدت (مثل مسح كيو آر لزوج محدد أو منصة)
+  const qFrom=(QS.get('from')||'').toUpperCase(), qTo=(QS.get('to')||'').toUpperCase(), qTab=QS.get('tab'), qTpl=QS.get('tpl');
+  if(qTpl&&MD_APP_TEMPLATES.some(x=>x.id===qTpl)){ensureQrState();const tpl=MD_APP_TEMPLATES.find(x=>x.id===qTpl);S.qr.template=tpl.id;S.qr.colors=Object.assign({},tpl.colors);S.qr.shape=tpl.shape||'banknote';S.qr.eye=tpl.eye||'seal';}
   if(CUR[qFrom]) S.from=qFrom;
   if(CUR[qTo]&&qTo!==S.from) S.to=qTo;
   if(S.from===S.to) S.to=S.from==='USD'?'EUR':'USD';
 
+  // الساعة الحية والطقس الفعلي
+  if($('cwWeatherBtn')) $('cwWeatherBtn').onclick=()=>fetchLiveWeather(true);
+  updateClock();
+  setInterval(updateClock,1000);
+  fetchLiveWeather(false);
+  setInterval(()=>fetchLiveWeather(false),15*6e4);
+
   applyLang();
+  updateInstallButtons();
   pnlAutoRates(false);
   if(qTab&&document.getElementById('tab-'+qTab)) showTab(qTab);
   if(!S.rates) showBanner(t('stNone'),true);
@@ -1928,7 +2744,97 @@ function init(){
   if(age>=30*6e4) fetchRates(true);
   setInterval(()=>fetchRates(true),60*6e4);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!S.meta||Date.now()-S.meta.fetched>60*6e4))fetchRates(true);});
-  window.addEventListener('online',()=>fetchRates(true));
+  window.addEventListener('online',()=>{fetchRates(true);fetchLiveWeather(false);});
+}
+let weatherState={ok:false,temp:null,code:null,isDay:1,city:'',loading:false};
+function pad2(n){return n<10?'0'+n:String(n);}
+function updateClock(){
+  const timeEl=$('cwTime'), dateEl=$('cwDate');
+  if(!timeEl||!dateEl) return;
+  const now=new Date();
+  const h=pad2(now.getHours()), m=pad2(now.getMinutes()), s=pad2(now.getSeconds());
+  timeEl.innerHTML=`${h}<span class="cw-sep">:</span>${m}<span class="cw-sep">:</span>${s}`;
+  dateEl.textContent=now.toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+}
+function wmoMeta(code,isDay){
+  if(code===0||code===1) return {ico:isDay?'☀️':'🌙',key:'wClear'};
+  if(code===2) return {ico:isDay?'⛅':'☁️',key:'wPartly'};
+  if(code===3) return {ico:'☁️',key:'wCloudy'};
+  if(code===45||code===48) return {ico:'🌫️',key:'wFog'};
+  if(code>=95) return {ico:'⛈️',key:'wStorm'};
+  if((code>=71&&code<=77)||code===85||code===86) return {ico:'❄️',key:'wSnow'};
+  if(code>=51&&code<=82) return {ico:'🌧️',key:'wRain'};
+  return {ico:isDay?'🌤️':'🌙',key:'wPartly'};
+}
+function renderWeatherUI(){
+  const icoEl=$('cwIcon'), tmpEl=$('cwTemp'), dscEl=$('cwDesc'), btnEl=$('cwWeatherBtn');
+  if(!icoEl||!tmpEl||!dscEl) return;
+  if(btnEl) btnEl.title=t('weatherTip');
+  if(weatherState.loading&&!weatherState.ok){
+    tmpEl.textContent='—°C';
+    dscEl.textContent=t('weatherLoad');
+    return;
+  }
+  if(!weatherState.ok||!isFinite(weatherState.temp)){
+    icoEl.textContent='🌡️';
+    tmpEl.textContent='—°C';
+    dscEl.textContent=t('weatherFail');
+    return;
+  }
+  const meta=wmoMeta(weatherState.code,weatherState.isDay);
+  icoEl.textContent=meta.ico;
+  tmpEl.textContent=Math.round(weatherState.temp)+'°C';
+  dscEl.textContent=(weatherState.city?weatherState.city+' · ':'')+t(meta.key);
+}
+async function resolveLocation(useBrowserGeo){
+  if(useBrowserGeo&&navigator.geolocation){
+    const pos=await new Promise(res=>{
+      let done=false;
+      const timer=setTimeout(()=>{if(!done){done=true;res(null);}},4500);
+      navigator.geolocation.getCurrentPosition(
+        p=>{if(!done){done=true;clearTimeout(timer);res(p);}},
+        ()=>{if(!done){done=true;clearTimeout(timer);res(null);}},
+        {timeout:4200,maximumAge:600000}
+      );
+    });
+    if(pos&&pos.coords){
+      let city='';
+      try{
+        const g=await getJSON('https://get.geojs.io/v1/ip/geo.json',4000);
+        if(g&&g.city) city=String(g.city);
+      }catch(e){}
+      return {lat:pos.coords.latitude,lon:pos.coords.longitude,city};
+    }
+  }
+  try{
+    const g=await getJSON('https://get.geojs.io/v1/ip/geo.json',5500);
+    const lat=parseFloat(g.latitude), lon=parseFloat(g.longitude);
+    if(isFinite(lat)&&isFinite(lon)) return {lat,lon,city:g.city||g.country||''};
+  }catch(e){}
+  try{
+    const g2=await getJSON('https://ipapi.co/json/',5500);
+    const lat=parseFloat(g2.latitude), lon=parseFloat(g2.longitude);
+    if(isFinite(lat)&&isFinite(lon)) return {lat,lon,city:g2.city||g2.country_name||''};
+  }catch(e){}
+  return null;
+}
+async function fetchLiveWeather(useBrowserGeo){
+  if(weatherState.loading) return;
+  weatherState.loading=true;
+  renderWeatherUI();
+  try{
+    const loc=await resolveLocation(useBrowserGeo);
+    if(!loc) throw new Error('no-loc');
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+    const w=await getJSON(url,7000);
+    const cur=w&&w.current;
+    if(!cur||!isFinite(cur.temperature_2m)) throw new Error('bad-weather');
+    weatherState={ok:true,temp:Number(cur.temperature_2m),code:Number(cur.weather_code),isDay:cur.is_day===0?0:1,city:loc.city||'',loading:false};
+  }catch(e){
+    weatherState.loading=false;
+    if(!weatherState.ok) weatherState.ok=false;
+  }
+  renderWeatherUI();
 }
 init();
 </script>
