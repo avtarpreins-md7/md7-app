@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MD Currency Exchange</title>
+<meta name="description" content="MD Currency Exchange — Smart Currency Converter, Profit & Loss Calculator, Transfer Offer Comparison & Live Currency Board">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3d98b'/%3E%3Cstop offset='55%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%238c6d12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)' stroke='%23fff6d6' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23111116' stroke='%23f3d98b' stroke-width='1.5' stroke-dasharray='2.5 2'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-size='21' font-weight='800' fill='%23f3d98b' font-family='Arial,sans-serif'%3EMD%3C/text%3E%3Ctext x='32' y='52' text-anchor='middle' font-size='13' font-weight='800' fill='%233ddc97' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -17,12 +19,16 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.14),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(192,197,206,.07),transparent 60%),var(--bg);
+body{margin:0;position:relative;background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(61,220,151,.07),transparent 60%),var(--bg);
   color:var(--white);font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;line-height:1.55}
-.app{max-width:1100px;margin:0 auto;padding:14px 14px 40px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ctext x='24' y='44' font-size='28' font-weight='800' fill='%23d4af37' fill-opacity='.06' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ctext x='80' y='98' font-size='24' font-weight='800' fill='%233ddc97' fill-opacity='.05' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ccircle cx='32' cy='35' r='20' fill='none' stroke='%23d4af37' stroke-opacity='.035' stroke-dasharray='3 3'/%3E%3Ccircle cx='88' cy='90' r='17' fill='none' stroke='%23c0c5ce' stroke-opacity='.03'/%3E%3C/svg%3E");
+  background-size:120px 120px}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px 14px 40px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 14px}
-.logo{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#1a1405;
-  background:conic-gradient(from 210deg,var(--gold2),var(--gold),var(--gold3),var(--gold2));box-shadow:0 0 22px rgba(212,175,55,.45), inset 0 0 0 2px rgba(255,255,255,.35)}
+.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:0 0 54px;
+  background:conic-gradient(from 210deg,var(--gold2),var(--gold),var(--gold3),var(--gold2));box-shadow:0 0 24px rgba(212,175,55,.48), inset 0 0 0 2px rgba(255,255,255,.38);padding:3px}
+.logo svg{width:100%;height:100%;display:block;border-radius:50%}
 .brand h1{margin:0;font-size:20px;letter-spacing:.3px;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand p{margin:0;color:var(--silver);font-size:13px}
 .hdr-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -170,13 +176,54 @@ body.embed .app{padding-top:6px}
   #printArea th{background:#f1e7c3;color:#000;position:static}
   #printArea th,#printArea td{border:1px solid #999;padding:4px 6px;white-space:normal}
   #printArea .pos{color:#0a7a3c}#printArea .neg{color:#b00020}
+  #printArea.qr-print{text-align:center}
+  #printArea.qr-print svg{max-width:540px;width:100%;height:auto;margin:0 auto;display:block}
 }
+.qr-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin-bottom:12px}
+.qr-preset{cursor:pointer;text-align:start;background:#0a0a0e;border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--white);transition:.15s;display:flex;flex-direction:column;gap:6px}
+.qr-preset:hover{border-color:var(--gold)}
+.qr-preset.active{border-color:var(--gold);background:rgba(212,175,55,.09);box-shadow:0 0 16px rgba(212,175,55,.18)}
+.qr-swatches{display:flex;gap:5px;align-items:center}
+.qr-swatches i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.qr-preset-nm{font-weight:700;font-size:13.5px;line-height:1.3}
+.qr-preset-sub{font-size:11.5px;color:var(--silver2)}
+.qr-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.qr-cbox{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:8px}
+.qr-cbox label{font-size:11.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr-cinput{display:flex;align-items:center;gap:8px}
+.qr-cinput input[type=color]{width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;flex:0 0 34px}
+.qr-cinput span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--silver);direction:ltr}
+.qr-specs{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:12.5px;margin-bottom:12px}
+.qr-spec-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);align-items:center}
+.qr-spec-row:last-child{border-bottom:0}
+.qr-spec-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--silver);direction:ltr;text-align:end;font-variant-numeric:tabular-nums}
+.qr-checks{display:grid;gap:6px;margin-top:10px}
+.qr-check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;color:var(--silver);margin:0}
+.qr-check input{width:18px;height:18px;accent-color:var(--gold);flex:0 0 18px;margin:0}
+.qr-stage{display:flex;justify-content:center;align-items:center;padding:10px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.qr-stage svg{width:100%;max-width:420px;height:auto;display:block;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+textarea.qr-ta{width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--white);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:62px}
+textarea.qr-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="logo" id="logoEl">MD</div>
+    <div class="logo" id="logoEl" aria-label="MD Currency Exchange">
+      <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mdCoinBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b1b24"/>
+            <stop offset="100%" stop-color="#09090d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="28" cy="28" r="25" fill="url(#mdCoinBg)" stroke="#f3d98b" stroke-width="1.4"/>
+        <circle cx="28" cy="28" r="21.5" fill="none" stroke="#d4af37" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="2 2"/>
+        <text x="28" y="30.5" text-anchor="middle" font-size="18.5" font-weight="800" fill="#f3d98b" font-family="Arial,sans-serif" letter-spacing=".5">MD</text>
+        <circle cx="28" cy="44" r="6.8" fill="#d4af37"/>
+        <text x="28" y="47.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#120e03" font-family="Arial,sans-serif">$</text>
+      </svg>
+    </div>
     <div class="brand">
       <h1>MD Currency Exchange</h1>
       <p data-i18n="tagline"></p>
@@ -185,6 +232,7 @@ body.embed .app{padding-top:6px}
       <span class="pill" id="platPill" hidden style="color:var(--gold2);border-color:var(--gold)">★ <b id="platName"></b></span>
       <span class="pill" id="statusPill"><i class="dot" id="statusDot"></i><span id="statusTxt"></span></span>
       <button class="btn sm" id="refreshBtn" data-i18n="refresh"></button>
+      <button class="btn sm" id="qrQuickBtn" data-i18n="qrQuick"></button>
       <button class="btn sm" id="langBtn">EN</button>
     </div>
   </header>
@@ -197,6 +245,7 @@ body.embed .app{padding-top:6px}
     <button class="tab-btn" data-tab="pnl" data-i18n="tabPnl"></button>
     <button class="tab-btn" data-tab="cmp" data-i18n="tabCmp"></button>
     <button class="tab-btn" data-tab="hist" data-i18n="tabHist"></button>
+    <button class="tab-btn" data-tab="qr" data-i18n="tabQr"></button>
   </nav>
 
   <!-- HOME -->
@@ -252,6 +301,17 @@ body.embed .app{padding-top:6px}
         <div class="card">
           <h2>🕘 <span data-i18n="recentTitle"></span></h2>
           <div id="recentList"></div>
+        </div>
+        <div class="card" id="homeQrCard">
+          <h2>⊞ <span data-i18n="tabQr"></span></h2>
+          <div class="qr-stage" id="homeQrStage" style="padding:8px">
+            <div class="hint" data-i18n="qrLoading"></div>
+          </div>
+          <div class="toolbar" style="margin-bottom:0">
+            <button class="btn gold sm" id="homeQrDl" data-i18n="qrDlPng"></button>
+            <button class="btn sm" id="homeQrEdit" data-i18n="qrCustomize"></button>
+            <button class="btn sm" id="homeQrCopy" data-i18n="qrCopy"></button>
+          </div>
         </div>
       </div>
     </div>
@@ -362,6 +422,108 @@ body.embed .app{padding-top:6px}
       </div>
       <div class="tablewrap"><table><thead id="hHead"></thead><tbody id="hBody"></tbody></table></div>
       <div class="hint" id="hCount"></div>
+    </div>
+  </section>
+
+  <!-- QR STUDIO -->
+  <section class="tab" id="tab-qr">
+    <div class="grid g2">
+      <div class="card">
+        <h2>⊞ <span data-i18n="qrTitle"></span></h2>
+        <div class="hint" style="margin:-6px 0 12px" data-i18n="qrIntro"></div>
+
+        <div class="row" style="grid-template-columns:1fr">
+          <div>
+            <label for="qrUrl" data-i18n="qrUrlLbl"></label>
+            <input class="num" id="qrUrl" autocomplete="off" dir="ltr">
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:-4px;margin-bottom:12px">
+          <button class="btn sm" id="qrUseAppUrl" data-i18n="qrUseApp"></button>
+          <button class="btn sm" id="qrUsePairUrl" data-i18n="qrUsePair"></button>
+          <button class="btn sm" id="qrCopyUrl" data-i18n="qrCopy"></button>
+        </div>
+
+        <div class="row" style="grid-template-columns:1fr">
+          <div>
+            <label for="qrCardTitle" data-i18n="qrTitleLbl"></label>
+            <input id="qrCardTitle" autocomplete="off" value="MD Currency Exchange">
+          </div>
+          <div>
+            <label for="qrCardDesc" data-i18n="qrDescLbl"></label>
+            <textarea class="qr-ta" id="qrCardDesc" rows="2"></textarea>
+          </div>
+        </div>
+
+        <h3 data-i18n="qrModelTitle"></h3>
+        <div class="qr-presets" id="qrPresets"></div>
+
+        <div class="qr-colors">
+          <div class="qr-cbox">
+            <label for="qrColBg" data-i18n="qrColBg"></label>
+            <div class="qr-cinput"><input type="color" id="qrColBg"><span id="qrHexBg"></span></div>
+          </div>
+          <div class="qr-cbox">
+            <label for="qrColPlate" data-i18n="qrColPlate"></label>
+            <div class="qr-cinput"><input type="color" id="qrColPlate"><span id="qrHexPlate"></span></div>
+          </div>
+          <div class="qr-cbox">
+            <label for="qrColDark" data-i18n="qrColDark"></label>
+            <div class="qr-cinput"><input type="color" id="qrColDark"><span id="qrHexDark"></span></div>
+          </div>
+          <div class="qr-cbox">
+            <label for="qrColAccent" data-i18n="qrColAccent"></label>
+            <div class="qr-cinput"><input type="color" id="qrColAccent"><span id="qrHexAccent"></span></div>
+          </div>
+          <div class="qr-cbox">
+            <label for="qrColFrame" data-i18n="qrColFrame"></label>
+            <div class="qr-cinput"><input type="color" id="qrColFrame"><span id="qrHexFrame"></span></div>
+          </div>
+        </div>
+
+        <div class="qr-specs" id="qrColorSpecs"></div>
+
+        <div class="row">
+          <div>
+            <label for="qrShape" data-i18n="qrShapeLbl"></label>
+            <select id="qrShape">
+              <option value="banknote" data-i18n="qrShBanknote"></option>
+              <option value="coin" data-i18n="qrShCoin"></option>
+              <option value="bars" data-i18n="qrShBars"></option>
+              <option value="classic" data-i18n="qrShClassic"></option>
+            </select>
+          </div>
+          <div>
+            <label for="qrEyeStyle" data-i18n="qrEyeLbl"></label>
+            <select id="qrEyeStyle">
+              <option value="seal" data-i18n="qrEyeSeal"></option>
+              <option value="rounded" data-i18n="qrEyeRound"></option>
+              <option value="square" data-i18n="qrEyeSq"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class="qr-checks">
+          <label class="qr-check"><input type="checkbox" id="qrShowEmblem" checked><span data-i18n="qrOptEmblem"></span></label>
+          <label class="qr-check"><input type="checkbox" id="qrShowPair" checked><span data-i18n="qrOptPair"></span></label>
+          <label class="qr-check"><input type="checkbox" id="qrShowPalette" checked><span data-i18n="qrOptPalette"></span></label>
+        </div>
+      </div>
+
+      <div class="card" style="align-self:start">
+        <h2>✦ <span data-i18n="qrPreviewTitle"></span></h2>
+        <div class="qr-stage" id="qrStage">
+          <div class="hint" data-i18n="qrLoading"></div>
+        </div>
+        <div class="warn" id="qrWarn"></div>
+        <div class="toolbar">
+          <button class="btn gold" id="qrDownloadPng" data-i18n="qrDlPng"></button>
+          <button class="btn" id="qrDownloadRawPng" data-i18n="qrDlRaw"></button>
+          <button class="btn" id="qrDownloadSvg" data-i18n="qrDlSvg"></button>
+          <button class="btn" id="qrPrintBtn" data-i18n="qrPrint"></button>
+        </div>
+        <div class="hint" data-i18n="qrScanNote"></div>
+      </div>
     </div>
   </section>
 
@@ -634,7 +796,7 @@ const EMBED=QS.get('embed')==='1';
 const LS='mdx_currency_v1'+(PLAT?'_'+PLAT.toLowerCase().replace(/\s+/g,''):'');
 const SCHEMA=2;
 let S={srcMap:{},mb:'USD',prev:null,lang:'ar',from:'LYD',to:'USD',pa:'LYD',pb:'USD',cf:'LYD',ct:'USD',favs:['USD','EUR','EGP','SAR'],history:[],offers:null,rates:null,meta:null,
-       manual:false, fetchState:'idle', fetchErr:''};
+       manual:false, fetchState:'idle', fetchErr:'', qr:null};
 const OFFER_KEYS=['offer1','offer2','offer3','offer4','offer5'];
 function newOffer(key){return {key:key||'offerCustom',name:'',rate:'',sf:'0',rf:'0',ex:'0',time:''};}
 /* تنظيف أي بيانات مخزنة (قديمة أو تالفة أو معدّلة يدويًا) قبل استخدامها */
@@ -687,9 +849,24 @@ function load(){
   const pv=d.prev&&typeof d.prev==='object'?cleanRates(d.prev.rates,1):null;
   S.prev=pv?{rates:pv,time:fin(d.prev.time)||0}:null;
   S.srcMap={}; if(d.srcMap&&typeof d.srcMap==='object') Object.keys(d.srcMap).forEach(k=>{if(CUR[k]&&d.srcMap[k]==='fw')S.srcMap[k]='fw';});
+  if(d.qr&&typeof d.qr==='object'&&d.qr.colors&&typeof d.qr.colors==='object'){
+    const hx=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:null;
+    const c=d.qr.colors;
+    if(hx(c.bg)&&hx(c.plate)&&hx(c.dark)&&hx(c.accent)&&hx(c.frame)){
+      S.qr={
+        preset:txt(d.qr.preset,30)||'gold-obsidian',
+        colors:{bg:c.bg,plate:c.plate,dark:c.dark,accent:c.accent,frame:c.frame},
+        shape:['banknote','coin','bars','classic'].includes(d.qr.shape)?d.qr.shape:'banknote',
+        eye:['seal','rounded','square'].includes(d.qr.eye)?d.qr.eye:'seal',
+        emblem:d.qr.emblem!==false,
+        showPair:d.qr.showPair!==false,
+        showPalette:d.qr.showPalette!==false
+      };
+    }
+  }
 }
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify({v:SCHEMA,lang:S.lang,from:S.from,to:S.to,pa:S.pa,pb:S.pb,cf:S.cf,ct:S.ct,favs:S.favs,history:S.history,offers:S.offers,rates:S.rates,meta:S.meta,mb:S.mb,prev:S.prev,srcMap:S.srcMap}));}
+  try{localStorage.setItem(LS,JSON.stringify({v:SCHEMA,lang:S.lang,from:S.from,to:S.to,pa:S.pa,pb:S.pb,cf:S.cf,ct:S.ct,favs:S.favs,history:S.history,offers:S.offers,rates:S.rates,meta:S.meta,mb:S.mb,prev:S.prev,srcMap:S.srcMap,qr:S.qr}));}
   catch(e){toast(t('storeErr'));}
 }
 
@@ -697,7 +874,7 @@ function save(){
 const T={
 ar:{
  tagline:'حاسبة العملات والأرباح والخسائر',tabBoard:'لوحة السوق',eFeePct:'نسبة الرسوم يجب أن تكون بين 0 و100%.',eOverflow:'الأرقام كبيرة جدًا للحساب. قلّلها.',eFee2Big:'رسوم إعادة التحويل أكبر من المبلغ المُعاد تحويله.',eSendFee:'رسوم الإرسال تساوي المبلغ أو تتجاوزه.',eSpread:'هامش الشراء/البيع يجب أن يكون بين 0 و50%.',eUnexpected:'حدث خطأ غير متوقع. حدّث الصفحة وأعد المحاولة. بياناتك المحفوظة لم تتأثر.',offersReset:'تم تصفير أسعار ورسوم العروض لأن زوج العملات تغيّر.',autoNote:'تحديث تلقائي: عند الفتح وكل ساعة وعند العودة للصفحة أو عودة الإنترنت. مصادر البيانات مجانية وتتحدث يوميًا.',fbUsed:'تعذّر المصدر الأساسي، تم استخدام المصدر الاحتياطي (fawazahmed0).',boardTitle:'لوحة الأسعار على غرار الأسهم',boardIntro:'كل عملة مفضلة بخلفية علم دولتها: أخضر عند الارتفاع، أحمر عند الانخفاض، فضي عند عدم التغيّر. السعر هو سعر الزوج (العملة الأساسية / العملة المقابلة).',boardBase:'العملة الأساسية',boardNone:'أضف عملات مفضلة لعرضها هنا.',boardNoChg:'لا يتوفر تغيّر لهذا الزوج بعد',srcEcb:'التغيّر اليومي: البنك المركزي الأوروبي',srcSnap:'التغيّر منذ السعر المخزن في',openConv:'فتح في المحول',refLink:'↗ مرجع Investing.com',boardNote:'التغيّر محسوب من بيانات فعلية فقط: بيانات البنك المركزي الأوروبي للعملات المدعومة، وإلا مقارنة بآخر سعر مخزن على جهازك. لا تُسحب الأسعار تلقائيًا من Investing.com (لا يوفر واجهة مفتوحة)؛ استخدم زر «مرجع Investing.com» لمطابقة السعر ثم أدخله يدويًا في حقل سعر الصرف.',flat:'لا تغيّر',refresh:'⟳ تحديث الأسعار',
- tabHome:'المحول',tabPnl:'الربح والخسارة',tabCmp:'مقارنة التحويل',tabHist:'السجل',
+ tabHome:'المحول',tabPnl:'الربح والخسارة',tabCmp:'مقارنة التحويل',tabHist:'السجل',tabQr:'كيو آر التطبيق',qrQuick:'⊞ كيو آر',
  convTitle:'محول العملات',amount:'المبلغ الأصلي',fromCur:'من عملة',toCur:'إلى عملة',
  rateLbl:'سعر الصرف المستخدم (كم وحدة من عملة الاستلام مقابل 1 من الأصلية)',useMarket:'السعر المرجعي',
  feeType:'نوع رسوم التحويل',feeNone:'بدون رسوم',feePct:'نسبة مئوية %',feeFix:'مبلغ ثابت',feeVal:'قيمة الرسوم',spread:'هامش الشراء/البيع %',
@@ -734,11 +911,36 @@ ar:{
  errFetch:'تعذّر تحديث الأسعار المباشرة. يمكنك الاستمرار بالأسعار اليدوية أو المخزنة.',errFetchCached:'(يُستخدم آخر سعر مخزن، وقد يكون قديمًا)',
  okFetch:'تم تحديث الأسعار',eAmt:'أدخل مبلغًا صحيحًا أكبر من صفر.',eRateH:'أدخل سعر صرف صحيحًا أكبر من صفر.',eFeeH:'قيمة الرسوم غير صحيحة.',eFeeBig:'الرسوم تساوي أو تتجاوز المبلغ المحوَّل.',
  feeUnitPct:'(%)',storeErr:'تعذّر الحفظ في المتصفح',footDisc:'أداة حسابية للاسترشاد فقط، وليست نصيحة مالية. الرسوم والأسعار الفعلية يحددها مقدم الخدمة. الرسومات التوضيحية للأوراق النقدية تصاميم رمزية أصلية وليست نسخًا من النقود الحقيقية.',footApi:'مصادر البيانات:',
- toFrom:'من',toTo:'إلى',remove:'حذف',own:'الأصلية',mid:'المحوَّلة',per:'لكل 1',rateBy:'سعر الصرف',oneOf:'1'
+ toFrom:'من',toTo:'إلى',remove:'حذف',own:'الأصلية',mid:'المحوَّلة',per:'لكل 1',rateBy:'سعر الصرف',oneOf:'1',
+ qrTitle:'بطاقة كيو آر التطبيق ونموذج الألوان',
+ qrIntro:'صمّم رمز استجابة سريعة (QR Code) لرابط التطبيق مستوحى من الأوراق النقدية والسبائك، يصف فكرة التطبيق بوضوح ويعتمد نموذج ألوان متناسق وقابل للمسح الفوري.',
+ qrUrlLbl:'رابط التطبيق المراد ترميزه',qrUseApp:'رابط التطبيق الحالي',qrUsePair:'تضمين الزوج الحالي',qrCopy:'نسخ الرابط',qrCopied:'تم نسخ رابط التطبيق',
+ qrTitleLbl:'عنوان البطاقة',qrDescLbl:'وصف فكرة التطبيق على البطاقة',
+ qrDefaultDesc:'محول عملات ذكي · حاسبة الأرباح والخسائر · مقارنة عروض التحويل ولوحة أسعار بألوان العملات',
+ qrModelTitle:'نماذج الألوان المستوحاة (Color Models)',
+ qrColBg:'خلفية البطاقة',qrColPlate:'لوح المسح',qrColDark:'الكود الأساسي',qrColAccent:'تدرج الكود',qrColFrame:'إطار العملة والذهب',
+ qrShapeLbl:'شكل وحدات الكيو آر',qrShBanknote:'معينات بنكنوت (Guilloché)',qrShCoin:'نقاط عملات معدنية',qrShBars:'سبائك متصلة',qrShClassic:'مربعات دقيقة',
+ qrEyeLbl:'تصميم زوايا المسح',qrEyeSeal:'ختم عملة دائري',qrEyeRound:'سبيكة مستديرة',qrEyeSq:'كلاسيكي حاد',
+ qrOptEmblem:'شعار الصرف المالي (MD ⇄) في المركز — تصحيح أخطاء H',
+ qrOptPair:'تضمين زوج العملات الحالي والسعر المرجعي على البطاقة',
+ qrOptPalette:'عرض شريط نموذج الألوان (HEX) أسفل البطاقة',
+ qrPreviewTitle:'معاينة ملصق الكيو آر',qrLoading:'جارٍ توليد رمز الكيو آر…',
+ qrDlPng:'تحميل الملصق PNG',qrDlRaw:'تحميل الكيو آر فقط',qrDlSvg:'تحميل SVG',qrPrint:'طباعة',qrCustomize:'تخصيص الألوان',
+ qrScanNote:'تصحيح الأخطاء بمستوى H (30%) لضمان سرعة المسح بكاميرا الهاتف حتى مع الشعار المركزي.',
+ qrContrastLbl:'تباين المسح (الكود / اللوح)',qrContrastGood:'ممتاز للمسح الفوري',qrContrastWarn:'تباين منخفض — يُنصح برفع التباين لسهولة المسح بكاميرا الهاتف.',
+ qrModelRoleBg:'الخلفية',qrModelRolePlate:'لوح المسح',qrModelRoleDark:'الأساسي',qrModelRoleAcc:'التدرج',qrModelRoleFrame:'الإطار',
+ qrModGold:'ذهب السبائك والرخام',qrModGoldSub:'هوية التطبيق الرسمية · تباين عالٍ',
+ qrModPair:'نموذج ألوان العملات',qrModPairSub:'مشتق تلقائيًا من ألوان الزوج النشط',
+ qrModEmerald:'السوق والأرباح',qrModEmeraldSub:'زمردي وفضي مستوحى من لوحة السوق',
+ qrModRoyal:'البنكنوت الملكي',qrModRoyalSub:'ياقوتي أزرق مع تفاصيل ذهبية',
+ qrModDark:'ليلي فاخر (ذهب/أسود)',qrModDarkSub:'ذهبي لامع على خلفية داكنة',
+ qrModCustom:'نموذج ألوان مخصص',
+ qrFeat1:'⇄ تحويل فوري',qrFeat2:'⚖ أرباح وخسائر',qrFeat3:'☰ مقارنة العروض',qrFeat4:'📊 لوحة الأسعار',
+ qrScanCallout:'امسح الكود لفتح التطبيق مباشرة',qrPaletteTag:'نموذج الألوان'
 },
 en:{
  tagline:'Currency, Profit & Loss Calculator',tabBoard:'Market board',eFeePct:'Fee percentage must be between 0 and 100%.',eOverflow:'Numbers are too large to calculate. Reduce them.',eFee2Big:'Re-conversion fee exceeds the amount being re-converted.',eSendFee:'Sending fee equals or exceeds the amount.',eSpread:'Buy/sell spread must be between 0 and 50%.',eUnexpected:'Unexpected error. Refresh the page and retry. Your saved data is unaffected.',offersReset:'Offer rates and fees were reset because the currency pair changed.',autoNote:'Auto-update: on open, hourly, and when you return to the page or reconnect. Free sources update daily.',fbUsed:'Primary source failed; the backup source (fawazahmed0) was used.',boardTitle:'Stock-style rates board',boardIntro:'Each favorite currency on its country flag: green when up, red when down, silver when unchanged. Price is the pair price (base / quote).',boardBase:'Base currency',boardNone:'Add favorite currencies to show them here.',boardNoChg:'No change data for this pair yet',srcEcb:'Daily change: European Central Bank',srcSnap:'Change since rate stored on',openConv:'Open in converter',refLink:'↗ Investing.com reference',boardNote:'Change uses real data only: ECB data for supported currencies, otherwise a comparison with the last rate stored on your device. Prices are not auto-pulled from Investing.com (no open API); use the “Investing.com reference” link to check a price, then enter it manually in the rate field.',flat:'Unchanged',refresh:'⟳ Refresh rates',
- tabHome:'Converter',tabPnl:'Profit & Loss',tabCmp:'Compare transfers',tabHist:'History',
+ tabHome:'Converter',tabPnl:'Profit & Loss',tabCmp:'Compare transfers',tabHist:'History',tabQr:'App QR',qrQuick:'⊞ QR',
  convTitle:'Currency converter',amount:'Original amount',fromCur:'From currency',toCur:'To currency',
  rateLbl:'Exchange rate used (units of target currency per 1 of source)',useMarket:'Market rate',
  feeType:'Transfer fee type',feeNone:'No fee',feePct:'Percentage %',feeFix:'Fixed amount',feeVal:'Fee value',spread:'Buy/sell spread %',
@@ -775,7 +977,32 @@ en:{
  errFetch:'Could not update live rates. You can continue with manual or stored rates.',errFetchCached:'(last stored rates are used and may be outdated)',
  okFetch:'Rates updated',eAmt:'Enter a valid amount greater than zero.',eRateH:'Enter a valid exchange rate greater than zero.',eFeeH:'Invalid fee value.',eFeeBig:'Fee equals or exceeds the converted amount.',
  feeUnitPct:'(%)',storeErr:'Could not save in browser',footDisc:'A calculation aid for guidance only, not financial advice. Actual fees and rates are set by your provider. Banknote drawings are original symbolic designs, not copies of real currency.',footApi:'Data sources:',
- toFrom:'From',toTo:'To',remove:'Remove',own:'source',mid:'converted',per:'per 1',rateBy:'Rate',oneOf:'1'
+ toFrom:'From',toTo:'To',remove:'Remove',own:'source',mid:'converted',per:'per 1',rateBy:'Rate',oneOf:'1',
+ qrTitle:'App QR Card & Color Model Studio',
+ qrIntro:'Generate a scannable QR code for the app link inspired by banknotes and bullion, describing the app’s purpose with an explicit color model.',
+ qrUrlLbl:'App URL to encode',qrUseApp:'Current app URL',qrUsePair:'Include active pair',qrCopy:'Copy link',qrCopied:'App link copied',
+ qrTitleLbl:'Card headline',qrDescLbl:'App idea description on card',
+ qrDefaultDesc:'Smart Currency Converter · Profit & Loss Calculator · Transfer Offer Comparison & Live Currency Board',
+ qrModelTitle:'Curated Color Models',
+ qrColBg:'Card Background',qrColPlate:'Scan Plate',qrColDark:'Primary Code',qrColAccent:'Gradient Accent',qrColFrame:'Currency Frame',
+ qrShapeLbl:'QR module motif',qrShBanknote:'Banknote Diamonds',qrShCoin:'Currency Coins',qrShBars:'Bullion Bars',qrShClassic:'Precision Squares',
+ qrEyeLbl:'Finder corner style',qrEyeSeal:'Currency Seal',qrEyeRound:'Rounded Bullion',qrEyeSq:'Sharp Classic',
+ qrOptEmblem:'Center exchange emblem (MD ⇄) — High error correction',
+ qrOptPair:'Show active currency pair & market rate on the card',
+ qrOptPalette:'Display color model swatch strip (HEX) on the card',
+ qrPreviewTitle:'QR Poster Preview',qrLoading:'Generating QR matrix…',
+ qrDlPng:'Download Poster PNG',qrDlRaw:'QR Only PNG',qrDlSvg:'Download SVG',qrPrint:'Print',qrCustomize:'Customize Colors',
+ qrScanNote:'Uses Level H (30%) error correction so smartphone cameras scan instantaneously even with the center emblem.',
+ qrContrastLbl:'Scan Contrast (Code / Plate)',qrContrastGood:'Excellent scan legibility',qrContrastWarn:'Low contrast — increase contrast between code and plate for reliable camera scanning.',
+ qrModelRoleBg:'Background',qrModelRolePlate:'Scan Plate',qrModelRoleDark:'Primary',qrModelRoleAcc:'Accent',qrModelRoleFrame:'Frame',
+ qrModGold:'Gold & Obsidian',qrModGoldSub:'Signature bullion identity · High contrast',
+ qrModPair:'Currency Pair Palette',qrModPairSub:'Derived live from active pair banknotes',
+ qrModEmerald:'Market Emerald & Silver',qrModEmeraldSub:'Inspired by live ticker & profit cues',
+ qrModRoyal:'Royal Banknote',qrModRoyalSub:'Sapphire ink with gilded framing',
+ qrModDark:'Obsidian Night Gold',qrModDarkSub:'Luminous gold modules on deep slate',
+ qrModCustom:'Custom Color Model',
+ qrFeat1:'⇄ Instant Convert',qrFeat2:'⚖ Profit & Loss',qrFeat3:'☰ Compare Offers',qrFeat4:'📊 Market Board',
+ qrScanCallout:'Scan to launch MD Currency Exchange',qrPaletteTag:'Color Model'
 }};
 function t(k){return (T[S.lang]&&T[S.lang][k])||T.ar[k]||k;}
 const cname=c=>S.lang==='ar'?c.ar:c.en;
@@ -1202,20 +1429,365 @@ function renderBoard(){
 function showTab(n){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+n));
   document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab===n));
-  if(n==='home') loadChartSoon(); if(n==='board') loadBoard(); window.scrollTo({top:0,behavior:'smooth'});
+  if(n==='home') loadChartSoon(); if(n==='board') loadBoard(); if(n==='qr') renderQrTab(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function applyLang(){
   document.documentElement.lang=S.lang; document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
   $('langBtn').textContent=S.lang==='ar'?'EN':'عربي';
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  if($('qrCardDesc')&&!qrDescEdited) $('qrCardDesc').value=t('qrDefaultDesc');
   renderAll();
 }
 function renderAll(){
   setCurBtn('fromBtn',S.from);setCurBtn('toBtn',S.to);setCurBtn('paBtn',S.pa);setCurBtn('pbBtn',S.pb);
-  renderStatus();renderFavs();renderBoard();renderRecent();renderOffers();renderCmp();renderHistory();syncRate();calcPnlUI();
+  renderStatus();renderFavs();renderBoard();renderRecent();renderOffers();renderCmp();renderHistory();syncRate();calcPnlUI();renderQrTab();
 }
 function pick(key,after){ openPicker(code=>{S[key]=code;save();after&&after();}); }
+
+/* ================= استوديو كيو آر التطبيق ونموذج الألوان ================= */
+let qrDescEdited=false, qrMatrixCache={}, qrReqTok=0, qrRawSvgStr='', qrPosterSvgStr='';
+function defaultAppUrl(){
+  if(/^ais-dev-/.test(location.hostname)){
+    return 'https://ais-pre-ck3fiofgbngkwdkw267yqh-702092315107.europe-west2.run.app';
+  }
+  return location.origin + location.pathname;
+}
+function pairAppUrl(){
+  const u=new URL(defaultAppUrl());
+  u.searchParams.set('from',S.from);
+  u.searchParams.set('to',S.to);
+  return u.toString();
+}
+function lum(hex){
+  const [r,g,b]=hex2rgb(hex).map(v=>{const s=v/255;return s<=0.03928?s/12.92:Math.pow((s+0.055)/1.055,2.4);});
+  return 0.2126*r+0.7152*g+0.0722*b;
+}
+function contrastRatio(a,b){
+  const l1=lum(a), l2=lum(b);
+  return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+}
+function rgbStr(hex){const [r,g,b]=hex2rgb(hex);return `rgb(${r}, ${g}, ${b})`;}
+function hslStr(hex){
+  let [r,g,b]=hex2rgb(hex).map(v=>v/255);
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    switch(mx){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}
+    h/=6;}
+  return `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+}
+function getQrPresets(){
+  const fc=CUR[S.from], tc=CUR[S.to];
+  const pairDark=mix(fc.color,'#07070a',0.52);
+  const pairAcc=mix(tc.color,'#07070a',0.32);
+  return [
+    {id:'gold-obsidian',nameKey:'qrModGold',subKey:'qrModGoldSub',colors:{bg:'#0b0b10',plate:'#faf6ea',dark:'#1b1405',accent:'#8c6d12',frame:'#d4af37'}},
+    {id:'currency-pair',nameKey:'qrModPair',subKey:'qrModPairSub',pairTag:`${S.from} × ${S.to}`,colors:{bg:'#0a0d12',plate:'#ffffff',dark:pairDark,accent:pairAcc,frame:fc.color}},
+    {id:'emerald-market',nameKey:'qrModEmerald',subKey:'qrModEmeraldSub',colors:{bg:'#07130e',plate:'#f4fbf7',dark:'#064e3b',accent:'#0e9f6e',frame:'#3ddc97'}},
+    {id:'royal-banknote',nameKey:'qrModRoyal',subKey:'qrModRoyalSub',colors:{bg:'#091024',plate:'#f7f9fc',dark:'#0f172a',accent:'#1d4ed8',frame:'#d4af37'}},
+    {id:'obsidian-gold-dark',nameKey:'qrModDark',subKey:'qrModDarkSub',colors:{bg:'#07070a',plate:'#111118',dark:'#f3d98b',accent:'#d4af37',frame:'#d4af37'}}
+  ];
+}
+function ensureQrState(){
+  if(!S.qr){
+    S.qr={
+      preset:'gold-obsidian',
+      colors:{bg:'#0b0b10',plate:'#faf6ea',dark:'#1b1405',accent:'#8c6d12',frame:'#d4af37'},
+      shape:'banknote',
+      eye:'seal',
+      emblem:true,
+      showPair:true,
+      showPalette:true
+    };
+  }
+}
+function applyQrPreset(id){
+  ensureQrState();
+  const p=getQrPresets().find(x=>x.id===id); if(!p) return;
+  S.qr.preset=id;
+  S.qr.colors=Object.assign({},p.colors);
+  syncQrInputs();
+  renderQrPreview();
+}
+function syncQrInputs(){
+  ensureQrState();
+  const c=S.qr.colors;
+  [['qrColBg','qrHexBg',c.bg],['qrColPlate','qrHexPlate',c.plate],['qrColDark','qrHexDark',c.dark],['qrColAccent','qrHexAccent',c.accent],['qrColFrame','qrHexFrame',c.frame]]
+    .forEach(([inp,hx,val])=>{if($(inp))$(inp).value=val;if($(hx))$(hx).textContent=val.toUpperCase();});
+  if($('qrShape')) $('qrShape').value=S.qr.shape;
+  if($('qrEyeStyle')) $('qrEyeStyle').value=S.qr.eye;
+  if($('qrShowEmblem')) $('qrShowEmblem').checked=S.qr.emblem;
+  if($('qrShowPair')) $('qrShowPair').checked=S.qr.showPair;
+  if($('qrShowPalette')) $('qrShowPalette').checked=S.qr.showPalette;
+}
+function renderQrPresets(){
+  ensureQrState();
+  const box=$('qrPresets'); if(!box) return;
+  const presets=getQrPresets();
+  box.innerHTML=presets.map(p=>{
+    const c=p.colors, active=S.qr.preset===p.id?'active':'';
+    return `<button type="button" class="qr-preset ${active}" data-qrmod="${p.id}">
+      <div class="qr-swatches"><i style="background:${c.bg}"></i><i style="background:${c.plate}"></i><i style="background:${c.dark}"></i><i style="background:${c.accent}"></i><i style="background:${c.frame}"></i></div>
+      <div class="qr-preset-nm">${esc(t(p.nameKey))}${p.pairTag?` (${esc(p.pairTag)})`:''}</div>
+      <div class="qr-preset-sub">${esc(t(p.subKey))}</div>
+    </button>`;
+  }).join('');
+}
+function renderQrSpecs(){
+  ensureQrState();
+  const box=$('qrColorSpecs'); if(!box) return;
+  const c=S.qr.colors;
+  const cr=contrastRatio(c.dark,c.plate), ok=cr>=4.5;
+  const roles=[
+    [t('qrModelRoleBg'),c.bg],
+    [t('qrModelRolePlate'),c.plate],
+    [t('qrModelRoleDark'),c.dark],
+    [t('qrModelRoleAcc'),c.accent],
+    [t('qrModelRoleFrame'),c.frame]
+  ];
+  box.innerHTML=`<div class="qr-spec-row"><span>${t('qrContrastLbl')}</span><b class="${ok?'pos':'neg'}" style="direction:ltr">${cr.toFixed(1)}:1 · ${ok?t('qrContrastGood'):'⚠'}</b></div>`+
+    roles.map(([lbl,hx])=>`<div class="qr-spec-row"><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;display:inline-block;background:${hx};border:1px solid rgba(255,255,255,.25)"></i>${esc(lbl)}</span><span class="qr-spec-code">${hx.toUpperCase()} · ${rgbStr(hx)} · ${hslStr(hx)}</span></div>`).join('');
+  $('qrWarn').textContent=ok?'':t('qrContrastWarn');
+}
+function isFinder(r,c,n){
+  return (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);
+}
+function drawEyeSvg(ox,oy,m,style,dark,plate,frame){
+  const s7=7*m, s5=5*m, s3=3*m;
+  if(style==='seal'){
+    const cx=ox+3.5*m, cy=oy+3.5*m;
+    return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(3.45*m).toFixed(2)}" fill="${dark}"/>
+      <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(2.45*m).toFixed(2)}" fill="${plate}"/>
+      <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(1.5*m).toFixed(2)}" fill="${dark}"/>
+      <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(2.95*m).toFixed(2)}" fill="none" stroke="${frame}" stroke-opacity=".55" stroke-width="${(m*0.18).toFixed(2)}"/>`;
+  }
+  const rOut=style==='rounded'?m*1.6:0, rMid=style==='rounded'?m*1.0:0, rIn=style==='rounded'?m*0.65:0;
+  return `<rect x="${ox.toFixed(2)}" y="${oy.toFixed(2)}" width="${s7.toFixed(2)}" height="${s7.toFixed(2)}" rx="${rOut.toFixed(2)}" fill="${dark}"/>
+    <rect x="${(ox+m).toFixed(2)}" y="${(oy+m).toFixed(2)}" width="${s5.toFixed(2)}" height="${s5.toFixed(2)}" rx="${rMid.toFixed(2)}" fill="${plate}"/>
+    <rect x="${(ox+2*m).toFixed(2)}" y="${(oy+2*m).toFixed(2)}" width="${s3.toFixed(2)}" height="${s3.toFixed(2)}" rx="${rIn.toFixed(2)}" fill="${dark}"/>`;
+}
+function buildQrMatrixSvg(matrix,opts){
+  const n=matrix.size, data=matrix.data, qz=opts.quiet||4, total=n+qz*2, boxSize=opts.boxSize||280, m=boxSize/total;
+  const {dark,accent,plate,frame}=opts.colors;
+  const cx=boxSize/2, cy=boxSize/2, holeR=opts.emblem?n*0.125*m:0;
+  let paths='';
+  for(let r=0;r<n;r++){
+    for(let c=0;c<n;c++){
+      if(!data[r*n+c]||isFinder(r,c,n)) continue;
+      const x=(c+qz)*m, y=(r+qz)*m, mx=x+m/2, my=y+m/2;
+      if(holeR && Math.hypot(mx-cx,my-cy)<holeR+m*0.55) continue;
+      if(opts.shape==='coin'){
+        paths+=`<circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="${(m*0.43).toFixed(2)}"/>`;
+      }else if(opts.shape==='banknote'){
+        const d=m*0.47;
+        paths+=`<path d="M${mx.toFixed(2)} ${(my-d).toFixed(2)}L${(mx+d).toFixed(2)} ${my.toFixed(2)}L${mx.toFixed(2)} ${(my+d).toFixed(2)}L${(mx-d).toFixed(2)} ${my.toFixed(2)}Z"/>`;
+      }else if(opts.shape==='bars'){
+        const hasR=(c+1<n&&data[r*n+c+1]&&!isFinder(r,c+1,n));
+        const w=hasR?m*1.08:m*0.86, h=m*0.82;
+        paths+=`<rect x="${(x+(m-w)/2+(hasR?m*0.08:0)).toFixed(2)}" y="${(y+(m-h)/2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(m*0.28).toFixed(2)}"/>`;
+      }else{
+        paths+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(m+0.15).toFixed(2)}" height="${(m+0.15).toFixed(2)}"/>`;
+      }
+    }
+  }
+  const eyes=
+    drawEyeSvg(qz*m,qz*m,m,opts.eye,dark,plate,frame)+
+    drawEyeSvg((qz+n-7)*m,qz*m,m,opts.eye,dark,plate,frame)+
+    drawEyeSvg(qz*m,(qz+n-7)*m,m,opts.eye,dark,plate,frame);
+  let emblem='';
+  if(opts.emblem){
+    const er=holeR;
+    emblem=`<circle cx="${cx}" cy="${cy}" r="${(er+m*0.42).toFixed(2)}" fill="${plate}" stroke="${frame}" stroke-width="${(m*0.48).toFixed(2)}"/>
+      <circle cx="${cx}" cy="${cy}" r="${(er-m*0.14).toFixed(2)}" fill="${opts.colors.bg}"/>
+      <circle cx="${cx}" cy="${cy}" r="${(er-m*0.45).toFixed(2)}" fill="none" stroke="${frame}" stroke-opacity=".55" stroke-dasharray="2 2" stroke-width="${(m*0.18).toFixed(2)}"/>
+      <text x="${cx}" y="${(cy-er*0.04).toFixed(2)}" text-anchor="middle" font-size="${(er*0.68).toFixed(2)}" font-weight="800" fill="${frame}" font-family="Arial,Tahoma,sans-serif">MD</text>
+      <circle cx="${cx}" cy="${(cy+er*0.56).toFixed(2)}" r="${(er*0.32).toFixed(2)}" fill="${frame}"/>
+      <text x="${cx}" y="${(cy+er*0.7).toFixed(2)}" text-anchor="middle" font-size="${(er*0.44).toFixed(2)}" font-weight="800" fill="#140f03" font-family="Arial,Tahoma,sans-serif">$</text>`;
+  }
+  const gid=opts.gradId||'qrg';
+  return {
+    defs:`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${dark}"/><stop offset="100%" stop-color="${accent}"/></linearGradient>`,
+    inner:`<rect width="${boxSize}" height="${boxSize}" rx="${opts.plateRx||18}" fill="${plate}"/>
+      <g fill="url(#${gid})">${paths}</g>${eyes}${emblem}`
+  };
+}
+function wrapTextLines(str,maxCh,maxLines){
+  const words=String(str||'').trim().split(/\s+/).filter(Boolean);
+  const lines=[]; let cur='';
+  words.forEach(w=>{
+    const nxt=cur?(cur+' '+w):w;
+    if(nxt.length>maxCh && cur){lines.push(cur);cur=w;} else cur=nxt;
+  });
+  if(cur) lines.push(cur);
+  return lines.slice(0,maxLines||3);
+}
+function buildPosterSvg(matrix){
+  ensureQrState();
+  const c=S.qr.colors, url=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+  const title=($('qrCardTitle')&&$('qrCardTitle').value.trim())||'MD Currency Exchange';
+  const desc=($('qrCardDesc')&&$('qrCardDesc').value.trim())||t('qrDefaultDesc');
+  const isAr=S.lang==='ar';
+  const W=480, H=630;
+  const qrSize=276, qrX=(W-qrSize)/2, qrY=S.qr.showPair?118:96;
+  const rawPart=buildQrMatrixSvg(matrix,{colors:c,shape:S.qr.shape,eye:S.qr.eye,emblem:S.qr.emblem,boxSize:qrSize,quiet:4,plateRx:18,gradId:'qrMainGrad'});
+  const rawOnlyPart=buildQrMatrixSvg(matrix,{colors:c,shape:S.qr.shape,eye:S.qr.eye,emblem:S.qr.emblem,boxSize:512,quiet:4,plateRx:28,gradId:'qrRawGrad'});
+  qrRawSvgStr=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" direction="ltr"><defs>${rawOnlyPart.defs}</defs>${rawOnlyPart.inner}</svg>`;
+
+  const bgDk=mix(c.bg,'#000000',0.32), bgLt=mix(c.bg,'#ffffff',0.08);
+  const fc=CUR[S.from], tc=CUR[S.to], mkt=cross(S.from,S.to);
+  let guilloche='';
+  for(let i=-40;i<=W+40;i+=24){
+    guilloche+=`<path d="M${i} 0 L${i+120} ${H}" stroke="${c.frame}" stroke-opacity=".045" stroke-width="1"/>`;
+  }
+  let moneyBg='';
+  for(let y=38;y<H;y+=92){
+    for(let x=(y%184===38?26:68);x<W;x+=92){
+      moneyBg+=`<text x="${x}" y="${y}" font-size="22" font-weight="800" fill="${c.frame}" fill-opacity=".075" font-family="Arial,sans-serif">$</text>`;
+    }
+  }
+  const logoCx=isAr?W-58:58, hdrTx=isAr?W-90:90, hdrAnchor=isAr?'end':'start', hdrDir=isAr?'rtl':'ltr';
+  let pairHeader='';
+  if(S.qr.showPair){
+    const pairLabel=`${S.from} ⇄ ${S.to}`;
+    const rateTxt=mkt?`1 ${S.from} = ${fmtRate(mkt)} ${S.to}`:`${fc.sym} ⇄ ${tc.sym}`;
+    pairHeader=`<g>
+      <rect x="34" y="76" width="${W-68}" height="28" rx="14" fill="${c.frame}" fill-opacity=".11" stroke="${c.frame}" stroke-opacity=".4"/>
+      <text x="50" y="94" font-size="12" font-weight="800" fill="${c.frame}" font-family="Arial,Tahoma,sans-serif" direction="ltr">${esc(pairLabel)}</text>
+      <text x="${W-50}" y="94" text-anchor="end" font-size="11.5" font-weight="700" fill="#e5e7eb" font-family="Arial,Tahoma,sans-serif" direction="ltr">${esc(rateTxt)}</text>
+    </g>`;
+  }
+  const descLines=wrapTextLines(desc,48,2);
+  const descY0=qrY+qrSize+28;
+  const descSvg=descLines.map((ln,i)=>`<text x="${W/2}" y="${descY0+i*19}" text-anchor="middle" direction="${hdrDir}" font-size="13" font-weight="500" fill="#e5e7eb" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(ln)}</text>`).join('');
+
+  const feats=[t('qrFeat1'),t('qrFeat2'),t('qrFeat3'),t('qrFeat4')];
+  const featY=descY0+(descLines.length>1?44:28);
+  const featW=(W-68)/2;
+  const featSvg=feats.map((f,i)=>{
+    const col=i%2, row=Math.floor(i/2);
+    const fx=34+col*featW+(col?4:0), fy=featY+row*26;
+    return `<rect x="${fx}" y="${fy}" width="${featW-4}" height="21" rx="6" fill="#ffffff" fill-opacity=".04" stroke="${c.frame}" stroke-opacity=".22"/>
+      <text x="${fx+(featW-4)/2}" y="${fy+14}" text-anchor="middle" direction="${hdrDir}" font-size="10.5" font-weight="700" fill="#f3f4f6" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(f)}</text>`;
+  }).join('');
+
+  let paletteSvg='';
+  const palY=featY+62;
+  if(S.qr.showPalette){
+    const swatches=[c.bg,c.plate,c.dark,c.accent,c.frame];
+    const mod=getQrPresets().find(x=>x.id===S.qr.preset);
+    const modLabel=mod?t(mod.nameKey):t('qrModCustom');
+    const swW=76, startX=(W-swatches.length*swW)/2;
+    paletteSvg=`<text x="${W/2}" y="${palY}" text-anchor="middle" direction="${hdrDir}" font-size="10" fill="${c.frame}" font-family="Tajawal,Arial,Tahoma,sans-serif">${esc(t('qrPaletteTag'))}: ${esc(modLabel)}</text>`+
+      swatches.map((hx,i)=>{
+        const sx=startX+i*swW+4;
+        return `<rect x="${sx}" y="${palY+7}" width="${swW-8}" height="18" rx="5" fill="${hx}" stroke="#ffffff" stroke-opacity=".28"/>
+          <text x="${sx+(swW-8)/2}" y="${palY+36}" text-anchor="middle" font-size="9" fill="#cbd5e1" font-family="monospace">${hx.toUpperCase()}</text>`;
+      }).join('');
+  }
+  let cleanUrl=url.replace(/^https?:\/\//,'');
+  if(cleanUrl.length>48) cleanUrl=cleanUrl.slice(0,45)+'…';
+
+  qrPosterSvgStr=`<svg id="qrPreviewSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">
+    <defs>
+      <linearGradient id="qrBgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgLt}"/><stop offset="55%" stop-color="${c.bg}"/><stop offset="100%" stop-color="${bgDk}"/></linearGradient>
+      ${rawPart.defs}
+    </defs>
+    <rect width="${W}" height="${H}" rx="24" fill="url(#qrBgGrad)"/>
+    ${guilloche}${moneyBg}
+    <rect x="12" y="12" width="${W-24}" height="${H-24}" rx="18" fill="none" stroke="${c.frame}" stroke-opacity=".85" stroke-width="1.8"/>
+    <rect x="19" y="19" width="${W-38}" height="${H-38}" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 4"/>
+    <path d="M26 36L36 26M${W-26} 36L${W-36} 26M26 ${H-36}L36 ${H-26}M${W-26} ${H-36}L${W-36} ${H-26}" stroke="${c.frame}" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="${logoCx}" cy="48" r="21" fill="${c.frame}" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="${logoCx}" cy="48" r="17.5" fill="${c.bg}" stroke="#fff6d6" stroke-opacity=".55" stroke-width="1"/>
+    <text x="${logoCx}" y="49.5" text-anchor="middle" font-size="13" font-weight="800" fill="${c.frame}" font-family="Arial,sans-serif">MD</text>
+    <circle cx="${logoCx}" cy="60.5" r="5" fill="${c.frame}"/>
+    <text x="${logoCx}" y="63" text-anchor="middle" font-size="7.5" font-weight="800" fill="#120e03" font-family="Arial,sans-serif">$</text>
+    <text x="${hdrTx}" y="45" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="18" font-weight="800" fill="${c.frame}" font-family="Tajawal,Arial,sans-serif">${esc(title)}</text>
+    <text x="${hdrTx}" y="62" text-anchor="${hdrAnchor}" direction="${hdrDir}" font-size="10.5" fill="#cbd5e1" font-family="Tajawal,Arial,sans-serif">${esc(t('qrScanCallout'))}</text>
+
+    ${pairHeader}
+
+    <g transform="translate(${qrX},${qrY})">
+      <rect x="-7" y="-7" width="${qrSize+14}" height="${qrSize+14}" rx="22" fill="none" stroke="${c.frame}" stroke-opacity=".7" stroke-width="1.6"/>
+      ${rawPart.inner}
+    </g>
+
+    ${descSvg}
+    ${featSvg}
+    ${paletteSvg}
+
+    <text x="${W/2}" y="${H-22}" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="monospace" direction="ltr">${esc(cleanUrl)}</text>
+  </svg>`;
+
+  $('qrStage').innerHTML=qrPosterSvgStr;
+  if($('homeQrStage')){
+    $('homeQrStage').innerHTML=qrPosterSvgStr
+      .replace(/id="qrPreviewSvg"/,'id="homeQrPreviewSvg"')
+      .replace(/id="qr(Bg|Main)Grad"/g,'id="homeQr$1Grad"')
+      .replace(/url\(#qr(Bg|Main)Grad\)/g,'url(#homeQr$1Grad)');
+  }
+}
+async function fetchQrMatrix(text){
+  const key='H:'+text;
+  if(qrMatrixCache[key]) return qrMatrixCache[key];
+  const r=await fetch('/api/qr?ecl=H&text='+encodeURIComponent(text));
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  qrMatrixCache[key]=j;
+  return j;
+}
+let qrDebounce;
+function renderQrPreviewSoon(){
+  clearTimeout(qrDebounce);
+  qrDebounce=setTimeout(renderQrPreview,160);
+}
+async function renderQrPreview(){
+  const stage=$('qrStage'); if(!stage) return;
+  const url=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+  const tok=++qrReqTok;
+  try{
+    const matrix=await fetchQrMatrix(url);
+    if(tok!==qrReqTok) return;
+    buildPosterSvg(matrix);
+  }catch(e){
+    if(tok===qrReqTok) stage.innerHTML=`<div class="warn">${t('eUnexpected')}</div>`;
+  }
+}
+function renderQrTab(){
+  ensureQrState();
+  if($('qrUrl')&&!$('qrUrl').value) $('qrUrl').value=defaultAppUrl();
+  if($('qrCardDesc')&&!qrDescEdited&&!$('qrCardDesc').value) $('qrCardDesc').value=t('qrDefaultDesc');
+  if(S.qr.preset==='currency-pair'){
+    const fc=CUR[S.from], tc=CUR[S.to];
+    S.qr.colors={bg:'#0a0d12',plate:'#ffffff',dark:mix(fc.color,'#07070a',0.52),accent:mix(tc.color,'#07070a',0.32),frame:fc.color};
+  }
+  renderQrPresets();
+  syncQrInputs();
+  renderQrSpecs();
+  renderQrPreview();
+}
+function svgToPngDownload(svgStr,w,h,filename){
+  const blob=new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=()=>{
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    const ctx=cv.getContext('2d');
+    ctx.drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    cv.toBlob(png=>{
+      if(!png) return;
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(png);
+      a.download=filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+    },'image/png');
+  };
+  img.onerror=()=>URL.revokeObjectURL(url);
+  img.src=url;
+}
 
 function init(){
   if(PLAT){$('platPill').hidden=false;$('platName').textContent=PLAT;document.title='MD Currency Exchange — '+PLAT;}
@@ -1291,8 +1863,66 @@ function init(){
     const st=e.target.closest('[data-star]'); if(st){toggleFav(st.dataset.star);renderPicker(true);return;}
     const row=e.target.closest('.prow'); if(row&&pickCb){const cb=pickCb;closePicker();cb(row.dataset.code);}
   });
+  // استوديو كيو آر التطبيق
+  $('qrQuickBtn').onclick=()=>showTab('qr');
+  $('homeQrDl').onclick=()=>{if(qrPosterSvgStr)svgToPngDownload(qrPosterSvgStr,1200,1575,'MD-Currency-Exchange-QR.png');};
+  $('homeQrEdit').onclick=()=>showTab('qr');
+  $('homeQrCopy').onclick=()=>{
+    const u=($('qrUrl')&&$('qrUrl').value.trim())||defaultAppUrl();
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(()=>toast(t('qrCopied'))).catch(()=>toast(u));
+    else toast(u);
+  };
+  $('qrUseAppUrl').onclick=()=>{$('qrUrl').value=defaultAppUrl();renderQrPreview();};
+  $('qrUsePairUrl').onclick=()=>{$('qrUrl').value=pairAppUrl();renderQrPreview();};
+  $('qrCopyUrl').onclick=()=>{
+    const u=$('qrUrl').value.trim()||defaultAppUrl();
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(()=>toast(t('qrCopied'))).catch(()=>toast(u));
+    else toast(u);
+  };
+  $('qrUrl').addEventListener('input',renderQrPreviewSoon);
+  $('qrCardTitle').addEventListener('input',renderQrPreviewSoon);
+  $('qrCardDesc').addEventListener('input',()=>{qrDescEdited=true;renderQrPreviewSoon();});
+  $('qrPresets').addEventListener('click',e=>{const b=e.target.closest('[data-qrmod]');if(!b)return;applyQrPreset(b.dataset.qrmod);save();renderQrPresets();renderQrSpecs();});
+  [['qrColBg','bg'],['qrColPlate','plate'],['qrColDark','dark'],['qrColAccent','accent'],['qrColFrame','frame']].forEach(([id,key])=>{
+    $(id).addEventListener('input',e=>{
+      ensureQrState();
+      S.qr.preset='custom';
+      S.qr.colors[key]=e.target.value;
+      save();syncQrInputs();renderQrPresets();renderQrSpecs();renderQrPreviewSoon();
+    });
+  });
+  $('qrShape').addEventListener('change',e=>{ensureQrState();S.qr.shape=e.target.value;save();renderQrPreview();});
+  $('qrEyeStyle').addEventListener('change',e=>{ensureQrState();S.qr.eye=e.target.value;save();renderQrPreview();});
+  $('qrShowEmblem').addEventListener('change',e=>{ensureQrState();S.qr.emblem=e.target.checked;save();renderQrPreview();});
+  $('qrShowPair').addEventListener('change',e=>{ensureQrState();S.qr.showPair=e.target.checked;save();renderQrPreview();});
+  $('qrShowPalette').addEventListener('change',e=>{ensureQrState();S.qr.showPalette=e.target.checked;save();renderQrPreview();});
+  $('qrDownloadPng').onclick=()=>{if(qrPosterSvgStr)svgToPngDownload(qrPosterSvgStr,1200,1575,'MD-Currency-Exchange-QR.png');};
+  $('qrDownloadRawPng').onclick=()=>{if(qrRawSvgStr)svgToPngDownload(qrRawSvgStr,1024,1024,'MD-Currency-QR-Only.png');};
+  $('qrDownloadSvg').onclick=()=>{
+    if(!qrPosterSvgStr) return;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([qrPosterSvgStr],{type:'image/svg+xml;charset=utf-8'}));
+    a.download='MD-Currency-Exchange-QR.svg';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  };
+  $('qrPrintBtn').onclick=()=>{
+    if(!qrPosterSvgStr) return;
+    const pa=$('printArea');
+    pa.className='qr-print';
+    pa.innerHTML=qrPosterSvgStr;
+    setTimeout(()=>{window.print();pa.className='';},100);
+  };
+
+  // تطبيق معاملات الرابط إن وُجدت (مثل مسح كيو آر لزوج محدد)
+  const qFrom=(QS.get('from')||'').toUpperCase(), qTo=(QS.get('to')||'').toUpperCase(), qTab=QS.get('tab');
+  if(CUR[qFrom]) S.from=qFrom;
+  if(CUR[qTo]&&qTo!==S.from) S.to=qTo;
+  if(S.from===S.to) S.to=S.from==='USD'?'EUR':'USD';
+
   applyLang();
   pnlAutoRates(false);
+  if(qTab&&document.getElementById('tab-'+qTab)) showTab(qTab);
   if(!S.rates) showBanner(t('stNone'),true);
   const age=S.meta?Date.now()-S.meta.fetched:Infinity;
   if(age>=30*6e4) fetchRates(true);
