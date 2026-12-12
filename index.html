@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MD Currency Exchange</title>
-<meta name="description" content="MD Currency Exchange — Fast 3-Step Currency Converter">
+<title>MD7 AVTAR — Currency</title>
+<meta name="description" content="MD7 AVTAR — Currency & Crypto Converter with Live Stock-Style FX Charts">
 <meta name="theme-color" content="#C8873F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MD7 AVTAR">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" href="/pwa-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* ٩ درجات متولدة من البني والنحاسي من الأغمق للأفتح */
+  /* ٩ درجات من البني والنحاسي + لون البورصة الزمردي والأحمر المرجاني */
   --s1:#1A1208;
   --s2:#2A1D0F;
   --s3:#3D2A16;
@@ -26,6 +27,8 @@
   --s7:#C8873F;
   --s8:#E0A75C;
   --s9:#F0C171;
+  --bull:#2EE59D;
+  --bear:#FF5C5C;
   --hero:#FFFFFF;
   --line:rgba(160,111,51,.36);
   --ivory:#F6E8D2;
@@ -40,17 +43,17 @@ html,body{
   overflow:hidden;
   background:
     radial-gradient(880px 500px at 85% -12%,rgba(200,135,63,.16),transparent 62%),
-    radial-gradient(720px 460px at 10% 106%,rgba(90,62,32,.26),transparent 60%),
+    radial-gradient(720px 460px at 10% 106%,rgba(46,229,157,.07),transparent 58%),
     linear-gradient(165deg,#120C05 0%,var(--s1) 55%,#0F0A04 100%);
   color:var(--ivory);
   font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;
 }
-/* خلفية هادئة بتتحرك على طول: نجوم وعملات باهتة + دايرة نحاسي بتلف */
+/* خلفية هادئة بتتحرك على طول: شموع بورصة وأسهم صعود وهبوط واضحة باحترافية */
 .bg-stars{
-  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='24' cy='30' r='1.6' fill='%23F0C171' fill-opacity='.22'/%3E%3Ccircle cx='106' cy='46' r='1.2' fill='%23C8873F' fill-opacity='.2'/%3E%3Ccircle cx='58' cy='112' r='1.4' fill='%23E0A75C' fill-opacity='.15'/%3E%3Ctext x='86' y='110' font-size='18' font-weight='800' fill='%23C8873F' fill-opacity='.07' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3Ccircle cx='34' cy='82' r='14' fill='none' stroke='%23A06F33' stroke-opacity='.06' stroke-dasharray='3 4'/%3E%3C/svg%3E");
-  background-size:140px 140px;
-  animation:bgDrift 38s linear infinite;
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M0 40h160M0 120h160M40 0v160M120 0v160' stroke='%23C8873F' stroke-opacity='.06' stroke-width='1'/%3E%3Cline x1='26' y1='18' x2='26' y2='54' stroke='%232EE59D' stroke-opacity='.26' stroke-width='1.4'/%3E%3Crect x='22' y='27' width='8' height='18' rx='1.5' fill='%232EE59D' fill-opacity='.2'/%3E%3Cline x1='118' y1='86' x2='118' y2='126' stroke='%23C8873F' stroke-opacity='.24' stroke-width='1.4'/%3E%3Crect x='114' y='96' width='8' height='20' rx='1.5' fill='%23C8873F' fill-opacity='.18'/%3E%3Cpath d='M58 134l18-18h-8m8 0v8' fill='none' stroke='%232EE59D' stroke-opacity='.28' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M92 24l16 16h-7m7 0v-7' fill='none' stroke='%23FF5C5C' stroke-opacity='.22' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='134' y='40' font-size='15' font-weight='800' fill='%23F0C171' fill-opacity='.09' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3C/svg%3E");
+  background-size:160px 160px;
+  animation:bgDrift 42s linear infinite;
 }
 .bg-orbit{
   position:fixed;
@@ -84,7 +87,7 @@ html,body{
   -webkit-background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 .8px rgba(240,193,113,.42)) drop-shadow(0 1px 2px rgba(0,0,0,.85));
+  filter:drop-shadow(0 0 1.3px rgba(246,232,210,.56)) drop-shadow(0 1px 2px rgba(0,0,0,.95));
 }
 .code-wrap{
   display:inline-flex;
@@ -133,8 +136,8 @@ html,body{
 }
 .flag-usd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='36' fill='%23fff'/%3E%3Cpath d='M0 0h60v3H0zm0 6h60v3H0zm0 6h60v3H0zm0 6h60v3H0zm0 6h60v3H0zm0 6h60v3H0zm0 6h60v3H0z' fill='%23B22234'/%3E%3Crect width='26' height='19' fill='%233C3B6E'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='5' cy='4' r='1.3'/%3E%3Ccircle cx='13' cy='4' r='1.3'/%3E%3Ccircle cx='21' cy='4' r='1.3'/%3E%3Ccircle cx='9' cy='9.5' r='1.3'/%3E%3Ccircle cx='17' cy='9.5' r='1.3'/%3E%3Ccircle cx='5' cy='15' r='1.3'/%3E%3Ccircle cx='13' cy='15' r='1.3'/%3E%3Ccircle cx='21' cy='15' r='1.3'/%3E%3C/g%3E%3C/svg%3E")}
 .flag-eur{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='36' fill='%23003399'/%3E%3Cg fill='%23FFCC00'%3E%3Ccircle cx='30' cy='7' r='1.9'/%3E%3Ccircle cx='35.5' cy='8.5' r='1.9'/%3E%3Ccircle cx='39.5' cy='12.5' r='1.9'/%3E%3Ccircle cx='41' cy='18' r='1.9'/%3E%3Ccircle cx='39.5' cy='23.5' r='1.9'/%3E%3Ccircle cx='35.5' cy='27.5' r='1.9'/%3E%3Ccircle cx='30' cy='29' r='1.9'/%3E%3Ccircle cx='24.5' cy='27.5' r='1.9'/%3E%3Ccircle cx='20.5' cy='23.5' r='1.9'/%3E%3Ccircle cx='19' cy='18' r='1.9'/%3E%3Ccircle cx='20.5' cy='12.5' r='1.9'/%3E%3Ccircle cx='24.5' cy='8.5' r='1.9'/%3E%3C/g%3E%3C/svg%3E")}
-.flag-lyd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='9' fill='%23E70013'/%3E%3Crect y='9' width='60' height='18' fill='%23111111'/%3E%3Crect y='27' width='60' height='9' fill='%23239E46'/%3E%3Ccircle cx='28.5' cy='18' r='5.4' fill='%23fff'/%3E%3Ccircle cx='30.3' cy='18' r='4.4' fill='%23111111'/%3E%3Cpolygon points='35,14.5 36.1,17.2 39,17.2 36.7,18.9 37.5,21.6 35,20 32.5,21.6 33.3,18.9 31,17.2 33.9,17.2' fill='%23fff'/%3E%3C/svg%3E")}
-.flag-egp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='12' fill='%23CE1126'/%3E%3Crect y='12' width='60' height='12' fill='%23FFFFFF'/%3E%3Crect y='24' width='60' height='12' fill='%23111111'/%3E%3Cpath d='M27 14h6l-1 8h-4z' fill='%23C09300'/%3E%3Ccircle cx='30' cy='13.5' r='1.6' fill='%23C09300'/%3E%3C/svg%3E")}
+.flag-lyd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='9' fill='%23E70013'/%3E%3Crect y='9' width='60' height='18' fill='%232B2927'/%3E%3Crect y='27' width='60' height='9' fill='%23239E46'/%3E%3Ccircle cx='28.5' cy='18' r='5.4' fill='%23fff'/%3E%3Ccircle cx='30.3' cy='18' r='4.4' fill='%232B2927'/%3E%3Cpolygon points='35,14.5 36.1,17.2 39,17.2 36.7,18.9 37.5,21.6 35,20 32.5,21.6 33.3,18.9 31,17.2 33.9,17.2' fill='%23fff'/%3E%3C/svg%3E")}
+.flag-egp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='12' fill='%23CE1126'/%3E%3Crect y='12' width='60' height='12' fill='%23FFFFFF'/%3E%3Crect y='24' width='60' height='12' fill='%232B2927'/%3E%3Cpath d='M27 14h6l-1 8h-4z' fill='%23C09300'/%3E%3Ccircle cx='30' cy='13.5' r='1.6' fill='%23C09300'/%3E%3C/svg%3E")}
 .flag-gbp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='36' fill='%23012169'/%3E%3Cpath d='M0 0L60 36M60 0L0 36' stroke='%23fff' stroke-width='6.5'/%3E%3Cpath d='M0 0L60 36M60 0L0 36' stroke='%23C8102E' stroke-width='3'/%3E%3Cpath d='M30 0v36M0 18h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v36M0 18h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}
 .flag-sar{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36' preserveAspectRatio='none'%3E%3Crect width='60' height='36' fill='%23006C35'/%3E%3Crect x='14' y='11' width='32' height='5' rx='2.5' fill='%23fff'/%3E%3Crect x='14' y='23' width='32' height='2.6' rx='1.3' fill='%23fff'/%3E%3Cpolygon points='45,21.5 49,24.3 45,27' fill='%23fff'/%3E%3C/svg%3E")}
 
@@ -172,37 +175,56 @@ button:active,button.is-pressed{
   overflow:hidden;
 }
 
-/* الرأس المختصر مع شعار النسر النحاسي MD1 */
-header{display:flex;align-items:center;gap:10px;min-height:44px}
+/* الرأس المختصر مع شعار MD7 AVTAR المطابق للصورة */
+header{display:flex;align-items:center;gap:9px;min-height:44px}
 .coin{
-  width:42px;height:42px;border-radius:12px;flex:0 0 42px;padding:1.5px;
+  width:42px;height:42px;border-radius:50%;flex:0 0 42px;padding:1.5px;
   background:linear-gradient(145deg,var(--s9),var(--s6),var(--s3));
-  box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 14px rgba(200,135,63,.28);
+  box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 14px rgba(200,135,63,.3);
   overflow:hidden;
 }
 .coin img{
-  width:100%;height:100%;display:block;border-radius:10px;
-  object-fit:cover;object-position:center 48%;
+  width:100%;height:100%;display:block;border-radius:50%;
+  object-fit:cover;object-position:center;
 }
 .title{
-  margin:0;font-size:17px;font-weight:800;letter-spacing:.2px;
+  margin:0;display:inline-flex;align-items:center;gap:5px;
+  font-size:18px;font-weight:900;letter-spacing:.4px;
   background:linear-gradient(90deg,var(--s9),var(--s7),var(--s8));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hdr-right{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+.title-mark{
+  width:22px;height:22px;border-radius:50%;
+  display:inline-grid;place-items:center;
+  font-size:13px;font-weight:900;line-height:1;
+  background:linear-gradient(145deg,var(--s9),var(--s7));
+  color:var(--s1);-webkit-text-fill-color:var(--s1);
+  border:1px solid var(--s9);
+  box-shadow:0 0 10px rgba(240,193,113,.35);
+}
+.hdr-right{margin-inline-start:auto;display:flex;gap:5px;align-items:center}
 .chip-btn{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:6px 10px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 9px;border-radius:12px;
   border:1px solid var(--s5);
   background:linear-gradient(160deg,var(--s3),var(--s2));
   color:var(--ivory);
-  font-size:12.5px;font-weight:700;white-space:nowrap;
+  font-size:12px;font-weight:700;white-space:nowrap;
 }
 .chip-btn:hover{border-color:var(--s7)}
 .chip-btn.is-on{
   border-color:var(--s8);
   background:linear-gradient(145deg,var(--s8),var(--s7));
   color:var(--s1);
+}
+.chip-btn.install-cta{
+  border-color:rgba(46,229,157,.45);
+  color:var(--bull);
+}
+.chip-btn.voice-chip{
+  border-color:rgba(240,193,113,.55);
+  color:var(--s9);
+  padding:6px 8px;
 }
 
 /* شريط الخطوات الثلاث */
@@ -240,7 +262,7 @@ header{display:flex;align-items:center;gap:10px;min-height:44px}
 .stage.all-mode{
   display:grid;
   grid-template-rows:auto auto 1fr;
-  gap:8px;
+  gap:7px;
 }
 .stage.all-mode .step{
   display:flex!important;
@@ -248,44 +270,53 @@ header{display:flex;align-items:center;gap:10px;min-height:44px}
   animation:slideFromRight .34s cubic-bezier(.22,1,.36,1) both;
 }
 .stage.all-mode .step-nav{display:none!important}
-.stage.all-mode .amt-box{padding:8px 12px}
-.stage.all-mode .amt-main{font-size:clamp(24px,6vw,32px)}
-.stage.all-mode .keypad{gap:5px}
-.stage.all-mode .key{padding:8px 4px;font-size:17px;border-radius:12px}
-.stage.all-mode .cur-card{padding:8px;min-height:66px;max-height:76px;gap:4px}
-.stage.all-mode .cur-code{font-size:18px}
+.stage.all-mode .amt-box{padding:6px 10px;min-height:0}
+.stage.all-mode .amt-box .res-top,.stage.all-mode .amt-box .res-range,.stage.all-mode .amt-tag{display:none}
+.stage.all-mode .amt-main{font-size:clamp(22px,5.6vw,30px)}
+.stage.all-mode .keypad{gap:4px}
+.stage.all-mode .key{padding:6px 4px;min-height:34px;font-size:16px;border-radius:11px}
+.stage.all-mode .cur-card{padding:7px;min-height:58px;max-height:68px;gap:3px}
+.stage.all-mode .cur-code{font-size:17px}
 .stage.all-mode .sym-badge{width:20px;height:20px;flex-basis:20px}
 .stage.all-mode .sym-badge .sym-glyph{font-size:10px}
-.stage.all-mode .swap-btn{width:44px;height:44px;font-size:19px}
-.stage.all-mode .res-card{padding:10px 12px;gap:4px}
-.stage.all-mode .res-num{font-size:clamp(28px,7.2vw,38px)}
+.stage.all-mode .swap-btn{width:40px;height:40px;font-size:18px}
+.stage.all-mode .res-card{padding:8px 10px}
+.stage.all-mode .res-num{font-size:clamp(26px,6.8vw,36px)}
+.stage.all-mode .res-range,.stage.all-mode .res-src{display:none}
 
-/* خطوة 1: المبلغ ولوحة الأرقام الكبيرة */
+/* خطوة 1: المبلغ مع خلفية البورصة والأسهم وتحليل السعر ٢٤س/أسبوع/شهر */
 .amt-box{
-  border:1.5px solid var(--s5);
+  position:relative;overflow:hidden;
+  border:1.5px solid var(--s6);
   border-radius:20px;
-  background:linear-gradient(155deg,var(--s2),var(--s1));
-  padding:13px 16px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  box-shadow:0 12px 28px rgba(0,0,0,.48),inset 0 1px 0 rgba(240,193,113,.1);
+  background:linear-gradient(160deg,#24190C 0%,var(--s2) 48%,#130D06 100%);
+  padding:9px 12px;
+  min-height:140px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;
+  box-shadow:0 12px 28px rgba(0,0,0,.52),inset 0 1px 0 rgba(240,193,113,.12);
+}
+.amt-mid{
+  position:relative;z-index:2;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
 }
 .amt-tag{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:13px;font-weight:700;color:var(--s8);
+  font-size:12px;font-weight:700;color:var(--s8);
 }
 .amt-row{display:flex;align-items:center;justify-content:center;gap:9px;max-width:100%;flex-wrap:wrap}
 .num-iso{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .amt-main{
-  font-size:clamp(34px,9vw,46px);
-  font-weight:800;line-height:1.1;color:var(--ivory);
+  font-size:clamp(30px,8vw,42px);
+  font-weight:900;line-height:1.05;color:var(--hero);
+  text-shadow:0 0 20px rgba(240,193,113,.38),0 2px 10px rgba(0,0,0,.85);
   word-break:break-all;text-align:center;
 }
 .amt-code{font-size:17px;letter-spacing:.6px}
-.amt-ar{font-size:14px;font-weight:700;color:var(--sand);min-height:20px}
+.amt-ar{font-size:13px;font-weight:700;color:var(--s9);min-height:18px;opacity:.92}
 
 .keypad{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:8px;flex:1;min-height:0;align-content:stretch;
+  gap:7px;flex:1;min-height:0;align-content:stretch;
 }
 .key{
   border:1px solid var(--s4);
@@ -307,16 +338,22 @@ header{display:flex;align-items:center;gap:10px;min-height:44px}
 
 /* أزرار التنقل: الأساسي غامق والتأكيد فاتح */
 .step-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.step1-nav{grid-template-columns:auto 1fr 1fr}
 .act-btn{
   border:1px solid var(--s5);
   border-radius:16px;
   background:linear-gradient(160deg,var(--s3),var(--s2));
   color:var(--ivory);
-  padding:12px 14px;
-  font-size:15px;font-weight:800;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 12px;
+  font-size:14.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
 }
 .act-btn:hover{border-color:var(--s7)}
+.act-btn.voice-btn{
+  border-color:rgba(46,229,157,.48);
+  background:linear-gradient(160deg,#152A1F,var(--s2));
+  color:var(--bull);
+}
 .act-btn.copper{
   border-color:var(--s9);
   background:linear-gradient(135deg,var(--s9),var(--s7) 68%,var(--s6));
@@ -354,27 +391,73 @@ header{display:flex;align-items:center;gap:10px;min-height:44px}
   box-shadow:0 0 20px rgba(200,135,63,.35);
 }
 
-/* خطوة 3: الرقم الكبير هو البطل والأفتح على الشاشة كلها */
+/* خطوة 3: واجهة بورصة احترافية مع شارت ٢٤ ساعة / أسبوع / شهر + البطل الساطع */
 .res-card{
+  position:relative;overflow:hidden;
   flex:1;min-height:0;
   border:1.5px solid var(--s6);
   border-radius:24px;
-  background:radial-gradient(circle at 50% 24%,rgba(224,167,92,.14),transparent 62%),linear-gradient(160deg,var(--s2),var(--s1));
-  padding:18px 16px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(165deg,#1E150A 0%,#120C05 60%,#0D0904 100%);
+  padding:12px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
   text-align:center;
-  box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(240,193,113,.1);
+  box-shadow:0 16px 36px rgba(0,0,0,.58),inset 0 1px 0 rgba(240,193,113,.12);
 }
 .res-card.win-flash{animation:winFlash .55s ease-out 1}
-.res-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--s8)}
+.fx-chart{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:1;
+}
+.res-scrim{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 50% 48%,rgba(20,14,6,.64) 12%,rgba(20,14,6,.22) 68%,rgba(13,9,4,.5) 100%);
+}
+.res-top{
+  position:relative;z-index:2;width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+}
+.trend-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:800;
+  border:1px solid var(--s5);
+  background:rgba(26,18,8,.86);
+  color:var(--s8);
+}
+.trend-pill.up{border-color:rgba(46,229,157,.45);color:var(--bull);background:rgba(14,42,30,.72)}
+.trend-pill.down{border-color:rgba(255,92,92,.45);color:var(--bear);background:rgba(48,18,18,.72)}
+.tf-bar{
+  display:inline-flex;gap:4px;
+  padding:3px;border-radius:12px;
+  border:1px solid var(--s4);
+  background:rgba(26,18,8,.88);
+}
+.tf-btn{
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:var(--sand);
+  padding:4px 9px;
+  font-size:11.5px;font-weight:800;
+}
+.tf-btn.active{
+  border-color:var(--s9);
+  background:linear-gradient(135deg,var(--s8),var(--s7));
+  color:var(--s1);
+}
+.res-mid{
+  position:relative;z-index:2;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  margin:auto 0;
+}
 .res-num{
-  font-size:clamp(38px,11vw,58px);
-  font-weight:900;line-height:1.06;
+  font-size:clamp(36px,10.5vw,56px);
+  font-weight:900;line-height:1.05;
   color:var(--hero);
-  text-shadow:0 0 26px rgba(240,193,113,.45),0 2px 10px rgba(0,0,0,.65);
+  text-shadow:0 0 28px rgba(240,193,113,.48),0 2px 12px rgba(0,0,0,.85);
   word-break:break-all;
 }
-.res-cur{font-size:19px;letter-spacing:.7px}
+.res-cur{font-size:18px;letter-spacing:.7px}
 .speak-btn{
   width:34px;height:34px;border-radius:50%;padding:0;
   border:1px solid var(--s5);
@@ -390,17 +473,34 @@ header{display:flex;align-items:center;gap:10px;min-height:44px}
   color:var(--s1);
   box-shadow:0 0 14px rgba(240,193,113,.42);
 }
-.res-ar{font-size:16px;font-weight:700;color:var(--s9);opacity:.92;min-height:22px}
+.res-ar{font-size:15px;font-weight:700;color:var(--s9);opacity:.95;min-height:20px}
+.res-bot{
+  position:relative;z-index:2;width:100%;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.res-range{
+  font-size:11px;font-weight:700;color:var(--sand);
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  max-width:100%;text-align:center;line-height:1.35;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(26,18,8,.82);border:1px solid rgba(160,111,51,.3);
+}
+.amt-box .res-range{font-size:10.5px;padding:3px 9px}
+.voice-cmp{
+  font-size:11.5px;font-weight:800;color:var(--bull);
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  max-width:100%;padding:3px 10px;border-radius:999px;
+  background:rgba(14,42,30,.78);border:1px solid rgba(46,229,157,.38);
+}
 .res-meta{
-  margin-top:4px;
-  padding:6px 12px;border-radius:999px;
-  border:1px solid var(--s4);background:var(--s1);
-  font-size:12px;color:var(--sand);
+  padding:5px 11px;border-radius:999px;
+  border:1px solid var(--s4);background:rgba(26,18,8,.9);
+  font-size:11.5px;color:var(--sand);
   display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
   max-width:100%;
 }
 .res-meta.offline{border-color:rgba(224,108,108,.45);color:#f3b5b5}
-.res-src{font-size:11px;color:var(--sand);opacity:.82}
+.res-src{font-size:10.5px;color:var(--sand);opacity:.8}
 
 /* الفوتر */
 footer{
@@ -410,7 +510,7 @@ footer{
 }
 footer a{color:var(--s8);text-decoration:none}
 
-/* نافذة اختيار العملة */
+/* نافذة اختيار العملة (أو الرقمية) */
 .modal{
   position:fixed;inset:0;z-index:50;
   background:rgba(12,8,3,.84);backdrop-filter:blur(5px);
@@ -430,6 +530,17 @@ footer a{color:var(--s8);text-decoration:none}
   border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;outline:none;
 }
 .sheet-h input:focus{border-color:var(--s8)}
+.pk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pk-tab{
+  border:1px solid var(--s4);border-radius:11px;padding:6px 8px;
+  background:linear-gradient(160deg,var(--s2),var(--s1));
+  color:var(--sand);font-size:12.5px;font-weight:700;
+}
+.pk-tab.active{
+  border-color:var(--s9);
+  background:linear-gradient(135deg,var(--s8),var(--s7));
+  color:var(--s1);
+}
 .plist{flex:1;overflow-y:auto;display:grid;gap:6px;align-content:start}
 .prow{
   width:100%;text-align:start;
@@ -448,10 +559,122 @@ footer a{color:var(--s8);text-decoration:none}
 }
 .prow .psym .sym-glyph{font-size:12px;line-height:1.15}
 .prow .psym .sym-glyph.is-ar{font-family:'Tajawal',sans-serif;font-size:10.5px;font-weight:800}
-.prow .pcode{font-size:15px;min-width:44px;letter-spacing:.6px}
+.prow .pcode{font-size:15px;min-width:48px;letter-spacing:.5px}
 .prow .pname{font-size:13.5px;color:var(--ivory);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .ptag{
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;
+  border:1px solid rgba(46,229,157,.38);color:var(--bull);background:rgba(46,229,157,.1);
+}
 
-@keyframes bgDrift{0%{background-position:0 0}100%{background-position:140px 140px}}
+/* معاينة الأيقونة على شاشة التليفون قبل النشر + التثبيت */
+.phone-sheet{
+  width:100%;max-width:420px;
+  background:var(--s1);border:1.5px solid var(--s7);
+  border-radius:24px;padding:16px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  margin:auto 12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.78);
+}
+.phone-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.phone-head h2{margin:0;font-size:15px;font-weight:800;color:var(--s9)}
+.phone-mock{
+  width:240px;
+  border-radius:30px;
+  border:2px solid var(--s6);
+  background:
+    radial-gradient(circle at 50% 25%,rgba(200,135,63,.22),transparent 60%),
+    linear-gradient(170deg,#0E0B07 0%,#050403 100%);
+  padding:10px 14px 18px;
+  box-shadow:0 16px 38px rgba(0,0,0,.75),inset 0 0 0 3px #090604;
+  display:flex;flex-direction:column;gap:16px;
+}
+.phone-status{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;font-weight:700;color:var(--sand);opacity:.9;
+}
+.phone-notch{width:54px;height:8px;border-radius:999px;background:#000;border:1px solid var(--s4)}
+.phone-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  align-items:start;justify-items:center;padding:8px 0;
+}
+.ghost-app{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(145deg,rgba(61,42,22,.45),rgba(26,18,8,.7));
+  border:1px solid rgba(160,111,51,.2);
+  display:grid;place-items:center;font-size:18px;opacity:.45;
+}
+.hero-app{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.hero-app-icon{
+  width:58px;height:58px;border-radius:14px;overflow:hidden;
+  background:#000;
+  border:1.5px solid var(--s8);
+  box-shadow:0 6px 18px rgba(0,0,0,.7),0 0 14px rgba(200,135,63,.35);
+}
+.hero-app-icon img{width:100%;height:100%;display:block;object-fit:cover}
+.hero-app-lbl{
+  font-size:10.5px;font-weight:800;color:#fff;white-space:nowrap;
+  text-shadow:0 1px 4px #000;
+}
+.install-hint{
+  font-size:12px;color:var(--sand);text-align:center;line-height:1.5;margin:0;
+}
+
+/* نافذة البحث الصوتي والحاسبة التلقائية */
+.voice-sheet{
+  width:100%;max-width:440px;
+  background:var(--s1);border:1.5px solid var(--s7);
+  border-radius:24px;padding:16px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  margin:auto 12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.8);
+}
+.mic-orb{
+  width:74px;height:74px;border-radius:50%;
+  border:2px solid var(--s7);
+  background:linear-gradient(155deg,var(--s3),var(--s1));
+  color:var(--s9);font-size:30px;
+  display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 18px rgba(200,135,63,.24);
+}
+.mic-orb.listening{
+  border-color:var(--bull);
+  background:linear-gradient(155deg,#133526,var(--s2));
+  color:var(--bull);
+  animation:micPulse 1.25s ease-in-out infinite;
+}
+.voice-status{font-size:13px;font-weight:700;color:var(--sand);text-align:center;min-height:19px}
+.voice-status.is-err{color:#f3b5b5}
+.voice-input-row{width:100%;display:flex;gap:7px;align-items:center}
+.voice-input-row input{
+  flex:1;min-width:0;
+  background:var(--s2);border:1.5px solid var(--s5);color:var(--ivory);
+  border-radius:14px;padding:10px 12px;font-size:14.5px;font-family:inherit;outline:none;
+}
+.voice-input-row input:focus{border-color:var(--s8)}
+.voice-parsed{
+  width:100%;padding:7px 10px;border-radius:12px;
+  background:rgba(26,18,8,.86);border:1px solid var(--s4);
+  font-size:12.5px;font-weight:700;color:var(--s9);
+  text-align:center;min-height:33px;
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+}
+.voice-chips{
+  width:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+}
+.v-chip{
+  border:1px solid var(--s5);border-radius:12px;
+  background:linear-gradient(160deg,var(--s3),var(--s2));
+  color:var(--ivory);padding:6px 10px;font-size:11.5px;font-weight:700;
+}
+.v-chip:hover{border-color:var(--s8)}
+@keyframes micPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,229,157,.45)}
+  50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(46,229,157,0)}
+}
+
+@keyframes bgDrift{0%{background-position:0 0}100%{background-position:160px 160px}}
 @keyframes spinOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes flagWave{
   0%,100%{transform:translateY(0) skewY(-2.5deg) rotate(-1.5deg);background-position:0% 50%}
@@ -462,9 +685,9 @@ footer a{color:var(--s8);text-decoration:none}
   to{opacity:1;transform:translateX(0)}
 }
 @keyframes winFlash{
-  0%{box-shadow:0 14px 34px rgba(0,0,0,.52)}
-  35%{box-shadow:0 0 42px rgba(240,193,113,.65),inset 0 0 28px rgba(240,193,113,.24);border-color:var(--hero)}
-  100%{box-shadow:0 14px 34px rgba(0,0,0,.52)}
+  0%{box-shadow:0 16px 36px rgba(0,0,0,.58)}
+  35%{box-shadow:0 0 42px rgba(240,193,113,.65),inset 0 0 28px rgba(46,229,157,.22);border-color:var(--hero)}
+  100%{box-shadow:0 16px 36px rgba(0,0,0,.58)}
 }
 @media(prefers-reduced-motion:reduce){
   .bg-stars,.bg-orbit,.flag-sym,.step.active,.res-card.win-flash{animation:none!important}
@@ -488,10 +711,12 @@ footer a{color:var(--s8);text-decoration:none}
 <div class="app">
   <header>
     <div class="coin">
-      <img src="/src/assets/images/md1_copper_eagle_1797036155197.jpg" alt="MD1" referrerpolicy="no-referrer">
+      <img src="/assets/aistudio/IMG-20261213-WA8207_a5d87c33.jpg" alt="MD7 AVTAR">
     </div>
-    <h1 class="title">MD Currency</h1>
+    <h1 class="title" dir="ltr"><span>MD</span><span class="title-mark">$</span></h1>
     <div class="hdr-right">
+      <button type="button" class="chip-btn voice-chip" id="voiceHdrBtn" title="🎙" aria-label="Voice Search">🎙</button>
+      <button type="button" class="chip-btn install-cta" id="installBtn">📲 <span data-i18n="installNav"></span></button>
       <button type="button" class="chip-btn" id="modeBtn">◫ <span id="modeLbl"></span></button>
       <button type="button" class="chip-btn" id="langBtn">🌐 <span>EN</span></button>
     </div>
@@ -500,22 +725,40 @@ footer a{color:var(--s8);text-decoration:none}
   <nav class="steps-bar" id="stepsBar">
     <button type="button" class="step-pill active" data-step="1">💵 <span data-i18n="sAmt"></span></button>
     <button type="button" class="step-pill" data-step="2">💱 <span data-i18n="sPair"></span></button>
-    <button type="button" class="step-pill" data-step="3">✨ <span data-i18n="sRes"></span></button>
+    <button type="button" class="step-pill" data-step="3">📈 <span data-i18n="sRes"></span></button>
   </nav>
 
   <main class="stage" id="stage">
     <!-- ١. المبلغ -->
     <section class="step active" id="step-1">
       <div class="amt-box">
-        <div class="amt-tag">💵 <span data-i18n="sAmt"></span></div>
-        <div class="amt-row">
-          <span class="amt-main num-iso" id="amtEn">200</span>
-          <span class="code-wrap">
-            <span class="amt-code flag-code" id="amtFromCode">LYD</span>
-            <span class="sym-badge"><span class="sym-glyph flag-code" id="amtSym">ل.د</span></span>
-          </span>
+        <svg class="fx-chart" id="amtChart" viewBox="0 0 400 155" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="res-scrim" aria-hidden="true"></div>
+
+        <div class="res-top">
+          <span class="trend-pill num-iso" id="amtTrendPill">▲ —</span>
+          <div class="tf-bar" id="amtTfBar">
+            <button type="button" class="tf-btn active" data-tf="24h" data-i18n="tf24">24 ساعة</button>
+            <button type="button" class="tf-btn" data-tf="1w" data-i18n="tf1w">أسبوع</button>
+            <button type="button" class="tf-btn" data-tf="1m" data-i18n="tf1m">شهر</button>
+          </div>
         </div>
-        <div class="amt-ar num-iso" id="amtAr">٢٠٠</div>
+
+        <div class="amt-mid">
+          <div class="amt-tag">💵 <span data-i18n="sAmt"></span></div>
+          <div class="amt-row">
+            <span class="amt-main num-iso" id="amtEn">200</span>
+            <span class="code-wrap">
+              <span class="amt-code flag-code" id="amtFromCode">LYD</span>
+              <span class="sym-badge"><span class="sym-glyph flag-code" id="amtSym">ل.د</span></span>
+            </span>
+          </div>
+          <div class="amt-ar num-iso" id="amtAr">٢٠٠</div>
+        </div>
+
+        <div class="res-bot">
+          <div class="res-range num-iso" id="amtRangeLine">—</div>
+        </div>
       </div>
 
       <div class="keypad" id="keypad">
@@ -533,8 +776,9 @@ footer a{color:var(--s8);text-decoration:none}
         <button type="button" class="key fn" data-k="back">⌫</button>
       </div>
 
-      <div class="step-nav">
+      <div class="step-nav step1-nav">
         <button type="button" class="act-btn" id="clearBtn">🗑 <span data-i18n="clear"></span></button>
+        <button type="button" class="act-btn voice-btn" id="voiceBtn1">🎙 <span data-i18n="voiceNav"></span></button>
         <button type="button" class="act-btn copper" id="toStep2Btn"><span data-i18n="next"></span> <span id="nextArrow1">←</span></button>
       </div>
     </section>
@@ -567,30 +811,49 @@ footer a{color:var(--s8);text-decoration:none}
       </div>
     </section>
 
-    <!-- ٣. النتيجة -->
+    <!-- ٣. النتيجة مع خلفية البورصة والشارت ٢٤س / أسبوع / شهر -->
     <section class="step" id="step-3">
       <div class="res-card" id="resCard">
-        <div class="res-badge">✨ <span data-i18n="sRes"></span></div>
-        <div class="amt-row">
-          <span class="res-num num-iso" id="resEn">—</span>
-          <span class="code-wrap">
-            <span class="res-cur flag-code" id="resToCode">USD</span>
-            <span class="sym-badge"><span class="sym-glyph flag-code" id="resSym">$</span></span>
-          </span>
-          <button type="button" class="speak-btn" id="speakBtn" title="🔊" aria-label="Read result aloud" hidden>🔊</button>
+        <svg class="fx-chart" id="fxChart" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="res-scrim" aria-hidden="true"></div>
+
+        <div class="res-top">
+          <span class="trend-pill num-iso" id="trendPill">▲ —</span>
+          <div class="tf-bar" id="tfBar">
+            <button type="button" class="tf-btn active" data-tf="24h" data-i18n="tf24">24 ساعة</button>
+            <button type="button" class="tf-btn" data-tf="1w" data-i18n="tf1w">أسبوع</button>
+            <button type="button" class="tf-btn" data-tf="1m" data-i18n="tf1m">شهر</button>
+          </div>
         </div>
-        <div class="res-ar num-iso" id="resAr">—</div>
-        <div class="res-meta" id="resMeta">
-          <span class="num-iso" id="rateLine">—</span>
-          <span>·</span>
-          <span id="updLine">—</span>
+
+        <div class="res-mid">
+          <div class="amt-row">
+            <span class="res-num num-iso" id="resEn">—</span>
+            <span class="code-wrap">
+              <span class="res-cur flag-code" id="resToCode">USD</span>
+              <span class="sym-badge"><span class="sym-glyph flag-code" id="resSym">$</span></span>
+            </span>
+            <button type="button" class="speak-btn" id="speakBtn" title="🔊" aria-label="Read result aloud" hidden>🔊</button>
+          </div>
+          <div class="res-ar num-iso" id="resAr">—</div>
         </div>
-        <div class="res-src">Rates by ExchangeRate-API</div>
+
+        <div class="res-bot">
+          <div class="voice-cmp num-iso" id="voiceCmpLine" hidden></div>
+          <div class="res-range num-iso" id="rangeLine">—</div>
+          <div class="res-meta" id="resMeta">
+            <span class="num-iso" id="rateLine">—</span>
+            <span>·</span>
+            <span id="updLine">—</span>
+          </div>
+          <div class="res-src">Rates by ExchangeRate-API · FX/Crypto Charts</div>
+        </div>
       </div>
 
-      <div class="step-nav" style="grid-template-columns:1fr 1fr auto">
+      <div class="step-nav" style="grid-template-columns:1fr 1fr auto auto">
         <button type="button" class="act-btn" id="editAmtBtn">💵 <span data-i18n="sAmt"></span></button>
         <button type="button" class="act-btn" id="editPairBtn">💱 <span data-i18n="sPair"></span></button>
+        <button type="button" class="act-btn voice-btn" id="voiceBtn3" title="🎙" aria-label="Voice Search">🎙</button>
         <button type="button" class="act-btn copper" id="refreshBtn" title="↻">↻</button>
       </div>
     </section>
@@ -607,7 +870,62 @@ footer a{color:var(--s8);text-decoration:none}
       <input id="pkSearch" autocomplete="off">
       <button type="button" class="chip-btn" id="pkClose">✕</button>
     </div>
+    <div class="pk-tabs" id="pkTabs">
+      <button type="button" class="pk-tab active" data-cat="all" data-i18n="catAll"></button>
+      <button type="button" class="pk-tab" data-cat="fiat" data-i18n="catFiat"></button>
+      <button type="button" class="pk-tab" data-cat="crypto" data-i18n="catCrypto"></button>
+    </div>
     <div class="plist" id="pkList"></div>
+  </div>
+</div>
+
+<!-- معاينة أيقونة MD7 AVTAR على شاشة التليفون + التثبيت -->
+<div class="modal" id="installModal" hidden>
+  <div class="phone-sheet">
+    <div class="phone-head">
+      <h2>📱 <span data-i18n="phonePreviewTitle"></span></h2>
+      <button type="button" class="chip-btn" id="installClose">✕</button>
+    </div>
+    <div class="phone-mock">
+      <div class="phone-status">
+        <span>9:41</span>
+        <span class="phone-notch"></span>
+        <span>5G ▮▮▮</span>
+      </div>
+      <div class="phone-grid">
+        <div class="ghost-app">☎</div>
+        <div class="hero-app">
+          <div class="hero-app-icon">
+            <img src="/assets/aistudio/IMG-20261213-WA8207_a5d87c33.jpg" alt="MD7 AVTAR">
+          </div>
+          <span class="hero-app-lbl">MD7 AVTAR</span>
+        </div>
+        <div class="ghost-app">✉</div>
+        <div class="ghost-app">📷</div>
+        <div class="ghost-app">⚙</div>
+        <div class="ghost-app">🌐</div>
+      </div>
+    </div>
+    <p class="install-hint" id="installHint"></p>
+    <button type="button" class="act-btn copper" id="doInstallBtn" style="width:100%">📲 <span data-i18n="installNow"></span></button>
+  </div>
+</div>
+
+<!-- نافذة البحث الصوتي والكتابي الذكي -->
+<div class="modal" id="voiceModal" hidden>
+  <div class="voice-sheet">
+    <div class="phone-head">
+      <h2>🎙 <span data-i18n="voiceTitle"></span></h2>
+      <button type="button" class="chip-btn" id="voiceClose">✕</button>
+    </div>
+    <button type="button" class="mic-orb" id="micOrb" aria-label="Microphone">🎙</button>
+    <div class="voice-status" id="voiceStatus"></div>
+    <div class="voice-input-row">
+      <input id="voiceInput" autocomplete="off">
+      <button type="button" class="act-btn copper" id="voiceGoBtn" style="padding:10px 14px">⚡ <span data-i18n="calcNow"></span></button>
+    </div>
+    <div class="voice-parsed num-iso" id="voiceParsed"></div>
+    <div class="voice-chips" id="voiceExamples"></div>
   </div>
 </div>
 
@@ -742,14 +1060,27 @@ FJD|الدولار الفيجي|Fijian Dollar|FJ$|فيجي/Fiji|#2d9cdb|2
 PGK|الكينا الغينية|Papua New Guinean Kina|K|بابوا غينيا الجديدة/Papua New Guinea|#c0392b|2
 WST|التالا الساموي|Samoan Tala|T|ساموا/Samoa|#b83280|2
 TOP|البانغا التونغي|Tongan Paʻanga|T$|تونغا/Tonga|#d03050|2
-XPF|الفرنك الباسيفيكي|CFP Franc|₣|بولينيزيا/French Pacific|#5f6fd8|0
+BTC|بيتكوين|Bitcoin|₿|عملة رقمية/Crypto/Bitcoin|#F7931A|6|crypto
+ETH|إيثيريوم|Ethereum|Ξ|عملة رقمية/Crypto/Ethereum|#627EEA|6|crypto
+USDT|تيثر دولار|Tether USD|₮|عملة رقمية مستقرة/Crypto/Tether|#26A17B|2|crypto
+BNB|بينانس كوين|BNB|BNB|عملة رقمية/Crypto/Binance|#F3BA2F|4|crypto
+SOL|سولانا|Solana|◎|عملة رقمية/Crypto/Solana|#14F195|4|crypto
+XRP|ريبل|XRP|✕|عملة رقمية/Crypto/Ripple|#25A768|4|crypto
+ADA|كاردانو|Cardano|₳|عملة رقمية/Crypto/Cardano|#0033AD|4|crypto
+DOGE|دوجكوين|Dogecoin|Ð|عملة رقمية/Crypto/Dogecoin|#C2A633|4|crypto
+TRX|ترون|TRON|TRX|عملة رقمية/Crypto/Tron|#EB0029|4|crypto
+LTC|لايتكوين|Litecoin|Ł|عملة رقمية/Crypto/Litecoin|#345D9D|4|crypto
+AVAX|أفالانش|Avalanche|AVAX|عملة رقمية/Crypto/Avalanche|#E84142|4|crypto
+DOT|بولكادوت|Polkadot|●|عملة رقمية/Crypto/Polkadot|#E6007A|4|crypto
+LINK|تشين لينك|Chainlink|⬡|عملة رقمية/Crypto/Chainlink|#2A5ADA|4|crypto
+BCH|بيتكوين كاش|Bitcoin Cash|BCH|عملة رقمية/Crypto/Bitcoin Cash|#0AC18E|4|crypto
 `;
 
 const CUR={}, LIST=[];
 RAW.trim().split('\n').forEach(line=>{
   const p=line.split('|'); if(p.length<5) return;
   const code=p[0].trim();
-  const c={code,ar:p[1],en:p[2],sym:p[3],ctry:p[4],col:p[5]||'#C8873F',dec:p[6]!==undefined&&p[6]!==''?parseInt(p[6],10):2};
+  const c={code,ar:p[1],en:p[2],sym:p[3],ctry:p[4],col:p[5]||'#C8873F',dec:p[6]!==undefined&&p[6]!==''?parseInt(p[6],10):2,cat:p[7]==='crypto'?'crypto':'fiat'};
   CUR[code]=c; LIST.push(c);
 });
 
@@ -778,13 +1109,13 @@ function flagBody(code){
       for(let i=0;i<12;i++){const a=(i*30)*Math.PI/180;s+=star5(30+Math.cos(a)*11.5,18+Math.sin(a)*11.5,2.2,'#FFCC00');}
       return s;
     }
-    case 'LYD': return `<rect width="60" height="9" fill="#E70013"/><rect y="9" width="60" height="18" fill="#111"/><rect y="27" width="60" height="9" fill="#239E46"/><circle cx="28" cy="18" r="5.5" fill="#fff"/><circle cx="29.8" cy="18" r="4.4" fill="#111"/>${star5(35,18,3.2,'#fff')}`;
-    case 'EGP': return hBand('#CE1126','#fff','#111',`<path d="M27 14h6l-1 8h-4z" fill="#C09300"/><circle cx="30" cy="13.5" r="1.7" fill="#C09300"/>`);
+    case 'LYD': return `<rect width="60" height="9" fill="#E70013"/><rect y="9" width="60" height="18" fill="#2B2927"/><rect y="27" width="60" height="9" fill="#239E46"/><circle cx="28" cy="18" r="5.5" fill="#fff"/><circle cx="29.8" cy="18" r="4.4" fill="#2B2927"/>${star5(35,18,3.2,'#fff')}`;
+    case 'EGP': return hBand('#CE1126','#fff','#2B2927',`<path d="M27 14h6l-1 8h-4z" fill="#C09300"/><circle cx="30" cy="13.5" r="1.7" fill="#C09300"/>`);
     case 'GBP': return `<rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#C8102E" stroke-width="3.2"/><path d="M30 0v36M0 18h60" stroke="#fff" stroke-width="10.5"/><path d="M30 0v36M0 18h60" stroke="#C8102E" stroke-width="6"/>`;
     case 'SAR': return `<rect width="60" height="36" fill="#006C35"/><rect x="13" y="10" width="34" height="5" rx="2.5" fill="#fff"/><rect x="15" y="23" width="30" height="2.6" rx="1.3" fill="#fff"/><polygon points="44,21.5 49,24.3 44,27" fill="#fff"/>`;
-    case 'AED': return hBand('#00732F','#fff','#111',`<rect width="16" height="36" fill="#FF0000"/>`);
-    case 'KWD': return hBand('#007A3D','#fff','#CE1126',`<polygon points="0,0 16,12 16,24 0,36" fill="#111"/>`);
-    case 'JOD': return hBand('#111','#fff','#007A3D',`<polygon points="0,0 24,18 0,36" fill="#CE1126"/>${star5(8,18,3.1,'#fff')}`);
+    case 'AED': return hBand('#00732F','#fff','#2B2927',`<rect width="16" height="36" fill="#FF0000"/>`);
+    case 'KWD': return hBand('#007A3D','#fff','#CE1126',`<polygon points="0,0 16,12 16,24 0,36" fill="#2B2927"/>`);
+    case 'JOD': return hBand('#2B2927','#fff','#007A3D',`<polygon points="0,0 24,18 0,36" fill="#CE1126"/>${star5(8,18,3.1,'#fff')}`);
     case 'BHD': return `<rect width="60" height="36" fill="#CE1126"/><polygon points="0,0 18,0 24,3.6 18,7.2 24,10.8 18,14.4 24,18 18,21.6 24,25.2 18,28.8 24,32.4 18,36 0,36" fill="#fff"/>`;
     case 'QAR': return `<rect width="60" height="36" fill="#8D1B3D"/><polygon points="0,0 18,0 24,3.6 18,7.2 24,10.8 18,14.4 24,18 18,21.6 24,25.2 18,28.8 24,32.4 18,36 0,36" fill="#fff"/>`;
     case 'OMR': return hBand('#fff','#DB161B','#008000',`<rect width="16" height="36" fill="#DB161B"/>${star5(8,10,3,'#fff')}`);
@@ -793,10 +1124,10 @@ function flagBody(code){
     case 'TND': return `<rect width="60" height="36" fill="#E70013"/><circle cx="30" cy="18" r="9.5" fill="#fff"/><circle cx="31" cy="18" r="6.2" fill="#E70013"/><circle cx="32.5" cy="18" r="4.9" fill="#fff"/>${star5(34,18,2.9,'#E70013')}`;
     case 'MAD': return `<rect width="60" height="36" fill="#C1272D"/>${star5(30,18,8.5,'#006233')}`;
     case 'DZD': return `<rect width="30" height="36" fill="#006233"/><rect x="30" width="30" height="36" fill="#fff"/><circle cx="30" cy="18" r="8" fill="#D21034"/><circle cx="32.2" cy="18" r="6.3" fill="#fff"/>${star5(34.5,18,3.2,'#D21034')}`;
-    case 'SDG': return hBand('#D21034','#fff','#111',`<polygon points="0,0 22,18 0,36" fill="#007229"/>`);
-    case 'IQD': return hBand('#CE1126','#fff','#111',`<rect x="18" y="15" width="24" height="5" rx="2" fill="#007A3D"/>`);
-    case 'SYP': return hBand('#CE1126','#fff','#111',`${star5(21,18,3.4,'#007A3D')}${star5(39,18,3.4,'#007A3D')}`);
-    case 'YER': return hBand('#CE1126','#fff','#111');
+    case 'SDG': return hBand('#D21034','#fff','#2B2927',`<polygon points="0,0 22,18 0,36" fill="#007229"/>`);
+    case 'IQD': return hBand('#CE1126','#fff','#2B2927',`<rect x="18" y="15" width="24" height="5" rx="2" fill="#007A3D"/>`);
+    case 'SYP': return hBand('#CE1126','#fff','#2B2927',`${star5(21,18,3.4,'#007A3D')}${star5(39,18,3.4,'#007A3D')}`);
+    case 'YER': return hBand('#CE1126','#fff','#2B2927');
     case 'JPY': return `<rect width="60" height="36" fill="#fff"/><circle cx="30" cy="18" r="9.5" fill="#BC002D"/>`;
     case 'CNY': return `<rect width="60" height="36" fill="#DE2910"/>${star5(11,10,5,'#FFDE00')}${star5(20,5,1.8,'#FFDE00')}${star5(23,9,1.8,'#FFDE00')}${star5(23,14,1.8,'#FFDE00')}${star5(20,18,1.8,'#FFDE00')}`;
     case 'CHF': return `<rect width="60" height="36" fill="#DA291C"/><rect x="25" y="7" width="10" height="22" fill="#fff"/><rect x="19" y="13" width="22" height="10" fill="#fff"/>`;
@@ -806,8 +1137,8 @@ function flagBody(code){
     case 'PKR': return `<rect width="15" height="36" fill="#fff"/><rect x="15" width="45" height="36" fill="#01411C"/><circle cx="37" cy="18" r="8" fill="#fff"/><circle cx="39.5" cy="16.5" r="6.8" fill="#01411C"/>${star5(42.5,14,2.8,'#fff')}`;
     case 'BRL': return `<rect width="60" height="36" fill="#009C3B"/><polygon points="30,4 54,18 30,32 6,18" fill="#FFDF00"/><circle cx="30" cy="18" r="7.5" fill="#002776"/><rect x="22.8" y="17" width="14.4" height="2" fill="#fff"/>`;
     case 'RUB': return hBand('#fff','#0039A6','#D52B1E');
-    case 'ZAR': return `<rect width="60" height="14" fill="#DE3831"/><rect y="22" width="60" height="14" fill="#002395"/><rect y="14" width="60" height="8" fill="#fff"/><polygon points="0,0 24,18 0,36" fill="#111" stroke="#FFB612" stroke-width="3"/><path d="M0 0L24 18L60 18M0 36L24 18" stroke="#007A4D" stroke-width="6" fill="none"/>`;
-    case 'KRW': return `<rect width="60" height="36" fill="#fff"/><circle cx="30" cy="18" r="8.5" fill="#CD2E3A"/><path d="M21.5 18a8.5 8.5 0 0 0 17 0a4.25 4.25 0 0 1-8.5 0a4.25 4.25 0 0 0-8.5 0z" fill="#0047A0"/><path d="M10 8l5 5M45 13l5-5M10 28l5-5M45 23l5 5" stroke="#111" stroke-width="2.5"/>`;
+    case 'ZAR': return `<rect width="60" height="14" fill="#DE3831"/><rect y="22" width="60" height="14" fill="#002395"/><rect y="14" width="60" height="8" fill="#fff"/><polygon points="0,0 24,18 0,36" fill="#2B2927" stroke="#FFB612" stroke-width="3"/><path d="M0 0L24 18L60 18M0 36L24 18" stroke="#007A4D" stroke-width="6" fill="none"/>`;
+    case 'KRW': return `<rect width="60" height="36" fill="#fff"/><circle cx="30" cy="18" r="8.5" fill="#CD2E3A"/><path d="M21.5 18a8.5 8.5 0 0 0 17 0a4.25 4.25 0 0 1-8.5 0a4.25 4.25 0 0 0-8.5 0z" fill="#0047A0"/><path d="M10 8l5 5M45 13l5-5M10 28l5-5M45 23l5 5" stroke="#2B2927" stroke-width="2.5"/>`;
     case 'SEK': return `<rect width="60" height="36" fill="#006AA7"/><path d="M20 0v36M0 18h60" stroke="#FECC00" stroke-width="7"/>`;
     case 'NOK': return `<rect width="60" height="36" fill="#BA0C2F"/><path d="M20 0v36M0 18h60" stroke="#fff" stroke-width="8"/><path d="M20 0v36M0 18h60" stroke="#00205B" stroke-width="4.5"/>`;
     case 'DKK': return `<rect width="60" height="36" fill="#C60C30"/><path d="M20 0v36M0 18h60" stroke="#fff" stroke-width="6.5"/>`;
@@ -830,21 +1161,35 @@ function flagBody(code){
     case 'VND': return `<rect width="60" height="36" fill="#DA251D"/>${star5(30,18,9,'#FFFF00')}`;
     case 'BDT': return `<rect width="60" height="36" fill="#006A4E"/><circle cx="27" cy="18" r="9" fill="#F42A41"/>`;
     case 'ETB': return hBand('#078930','#FCDD09','#DA121A',`<circle cx="30" cy="18" r="6" fill="#0F47AF"/>${star5(30,18,3.6,'#FCDD09')}`);
-    case 'KES': return hBand('#111','#BB0000','#006600',`<rect y="10.5" width="60" height="2" fill="#fff"/><rect y="23.5" width="60" height="2" fill="#fff"/><ellipse cx="30" cy="18" rx="4.5" ry="8" fill="#BB0000" stroke="#fff" stroke-width="1.2"/>`);
+    case 'KES': return hBand('#2B2927','#BB0000','#006600',`<rect y="10.5" width="60" height="2" fill="#fff"/><rect y="23.5" width="60" height="2" fill="#fff"/><ellipse cx="30" cy="18" rx="4.5" ry="8" fill="#BB0000" stroke="#fff" stroke-width="1.2"/>`);
     case 'NGN': return vBand('#008751','#fff','#008751');
-    case 'GHS': return hBand('#CE1126','#FCD116','#006B3F',star5(30,18,4.2,'#111'));
+    case 'GHS': return hBand('#CE1126','#FCD116','#006B3F',star5(30,18,4.2,'#2B2927'));
     case 'ILS': return `<rect width="60" height="36" fill="#fff"/><rect y="4" width="60" height="5" fill="#0038B8"/><rect y="27" width="60" height="5" fill="#0038B8"/><polygon points="30,11 24,22 36,22" fill="none" stroke="#0038B8" stroke-width="1.8"/><polygon points="30,25 24,14 36,14" fill="none" stroke="#0038B8" stroke-width="1.8"/>`;
     case 'IRR': return hBand('#239F40','#fff','#DA0000',`<circle cx="30" cy="18" r="3.4" fill="#DA0000"/>`);
+    case 'BTC': return `<rect width="60" height="36" fill="#F7931A"/><path d="M0 0L60 36M60 0L0 36" stroke="#FFD166" stroke-width="3" opacity=".45"/><circle cx="30" cy="18" r="10" fill="#fff" opacity=".92"/><circle cx="30" cy="18" r="7" fill="#F7931A"/>`;
+    case 'ETH': return `<rect width="60" height="36" fill="#343A5A"/><polygon points="30,3 45,18 30,26 15,18" fill="#8C9EFF"/><polygon points="30,33 45,20 30,27 15,20" fill="#C5CAE9"/>`;
+    case 'USDT': return `<rect width="60" height="36" fill="#26A17B"/><rect y="14" width="60" height="8" fill="#fff" opacity=".28"/><rect x="18" y="8" width="24" height="5" fill="#fff"/><rect x="27" y="13" width="6" height="16" fill="#fff"/>`;
+    case 'BNB': return `<rect width="60" height="36" fill="#181A20"/><polygon points="30,5 44,18 30,31 16,18" fill="#F3BA2F"/><polygon points="30,12 37,18 30,24 23,18" fill="#181A20"/>`;
+    case 'SOL': return `<rect width="60" height="36" fill="#141824"/><rect y="5" width="60" height="7" fill="#00FFA3"/><rect y="15" width="60" height="7" fill="#03E1FF"/><rect y="25" width="60" height="7" fill="#DC1FFF"/>`;
+    case 'XRP': return `<rect width="60" height="36" fill="#11161C"/><path d="M8 6L30 20L52 6M8 30L30 16L52 30" stroke="#2EE59D" stroke-width="5" fill="none"/>`;
+    case 'ADA': return `<rect width="60" height="36" fill="#0033AD"/><circle cx="30" cy="18" r="5" fill="#fff"/>${star5(16,18,2.5,'#7CC6FF')}${star5(44,18,2.5,'#7CC6FF')}${star5(30,7,2.5,'#7CC6FF')}${star5(30,29,2.5,'#7CC6FF')}`;
+    case 'DOGE': return `<rect width="60" height="36" fill="#C2A633"/><rect y="14" width="60" height="8" fill="#F5D76E"/><circle cx="30" cy="18" r="8" fill="#fff" opacity=".88"/>`;
+    case 'TRX': return `<rect width="60" height="36" fill="#18090C"/><polygon points="10,6 50,12 30,32" fill="#EB0029" stroke="#fff" stroke-width="1.5"/>`;
+    case 'LTC': return `<rect width="60" height="36" fill="#345D9D"/><rect y="14" width="60" height="8" fill="#B8CCF0"/>`;
+    case 'AVAX': return `<rect width="60" height="36" fill="#E84142"/><polygon points="30,6 45,30 15,30" fill="#fff"/>`;
+    case 'DOT': return `<rect width="60" height="36" fill="#1B0A14"/><circle cx="30" cy="18" r="9" fill="#E6007A"/><circle cx="15" cy="9" r="3.5" fill="#fff"/><circle cx="45" cy="27" r="3.5" fill="#fff"/>`;
+    case 'LINK': return `<rect width="60" height="36" fill="#2A5ADA"/><polygon points="30,5 43,12 43,24 30,31 17,24 17,12" fill="none" stroke="#fff" stroke-width="4.5"/>`;
+    case 'BCH': return `<rect width="60" height="36" fill="#0AC18E"/><polygon points="0,12 60,4 60,24 0,32" fill="#fff" opacity=".32"/>`;
     default:{
       const base=(CUR[code]&&CUR[code].col)||'#C8873F';
       const cCode=code.charCodeAt(0)+code.charCodeAt(1)+code.charCodeAt(2);
       const stripe2=cCode%2===0?'#FFFFFF':'#F5D26B';
-      const stripe3=cCode%3===0?'#1B1B1B':cCode%3===1?'#1B4D89':'#0B6E4F';
+      const stripe3=cCode%3===0?'#2B2927':cCode%3===1?'#1B4D89':'#0B6E4F';
       if(cCode%3===0){
         return hBand(base,stripe2,stripe3,star5(30,18,4.2,base==='#FFFFFF'?'#C8873F':'#F5D26B'));
       }
       if(cCode%3===1){
-        return vBand(base,stripe2,stripe3,star5(30,18,4.2,'#111'));
+        return vBand(base,stripe2,stripe3,star5(30,18,4.2,'#2B2927'));
       }
       return hBand(base,stripe2,base,`<polygon points="0,0 22,18 0,36" fill="${stripe3}"/>${star5(8.5,18,3.2,'#fff')}`);
     }
@@ -869,25 +1214,64 @@ function applyFlagText(el,code,symText){
 }
 
 const $=id=>document.getElementById(id);
-const LS='mdx_currency_v1';
-let S={lang:'ar',from:'LYD',to:'USD',rates:null,meta:null};
-let amtStr='200', step=1, allMode=false, pickKey=null;
-let animRaf=0, lastResultNum=0, wasZeroTarget=false;
+const LS='mdx_currency_v2';
+const LS_HIST='mdx_hist_v1';
+let S={lang:'ar',from:'LYD',to:'USD',rates:null,meta:null,tf:'24h'};
+let amtStr='200', step=1, allMode=false, pickKey=null, pickCat='all';
+let animRaf=0, lastResultNum=0, deferredInstallPrompt=null;
+let HIST={};
+try{HIST=JSON.parse(localStorage.getItem(LS_HIST)||'{}')||{};}catch(e){HIST={};}
 
 const T={
   ar:{
-    sAmt:'المبلغ',sPair:'العملتين',sRes:'النتيجة',
+    sAmt:'المبلغ',sPair:'العملتين',sRes:'البورصة والنتيجة',
     clear:'مسح',next:'التالي',back:'رجوع',resultBtn:'النتيجة',
     allMode:'الكل',stepsMode:'خطوات',
     lastUpd:'آخر تحديث',lastKnown:'آخر سعر معروف',unavail:'غير متاح',
-    searchPh:'ابحث…'
+    searchPh:'ابحث عن عملة أو عملة رقمية…',
+    tf24:'24 ساعة',tf1w:'أسبوع',tf1m:'شهر',
+    high:'أعلى',low:'أدنى',
+    catAll:'الكل',catFiat:'العملات',catCrypto:'الرقمية',
+    installNav:'تثبيت',
+    voiceNav:'صوتي',
+    voiceTitle:'البحث الصوتي والحاسبة الذكية',
+    calcNow:'احسب',
+    voicePh:'اكتب أو انطق: 10 جنيه مصري مقابل 10 ريال سعودي',
+    voiceListen:'جاري الاستماع… انطق المبلغ والعملتين',
+    voiceReady:'اضغط الميكروفون أو اكتب سؤالك للتشغيل التلقائي',
+    voiceNoMic:'المتصفح لا يدعم المايك هنا — اكتب أو اختر مثالاً وسيحسب فوراً',
+    voiceDenied:'تم رفض إذن الميكروفون — يمكنك الكتابة في الخانة وسيحسب فوراً',
+    voiceNotUnderstood:'لم يتم التعرف على مبلغ أو عملة واضحة — جرّب مثالاً من الأسفل',
+    phonePreviewTitle:'أيقونة MD7 AVTAR على شاشة التليفون',
+    installNow:'تثبيت التطبيق على الشاشة الرئيسية',
+    hintPrompt:'الأيقونة جاهزة للتثبيت المباشر على شاشة هاتفك بنفس الجودة والمقاس.',
+    hintIOS:'في سفاري: اضغط على زر المشاركة (Share) ثم اختر «إضافة إلى الشاشة الرئيسية» لتثبيت أيقونة MD7 AVTAR.',
+    hintManual:'افتح قائمة المتصفح (⋮) واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'
   },
   en:{
-    sAmt:'Amount',sPair:'Currencies',sRes:'Result',
+    sAmt:'Amount',sPair:'Currencies',sRes:'Market & Result',
     clear:'Clear',next:'Next',back:'Back',resultBtn:'Result',
     allMode:'All',stepsMode:'Steps',
     lastUpd:'Updated',lastKnown:'Last known rate',unavail:'Unavailable',
-    searchPh:'Search…'
+    searchPh:'Search fiat or crypto…',
+    tf24:'24H',tf1w:'1W',tf1m:'1M',
+    high:'High',low:'Low',
+    catAll:'All',catFiat:'Fiat',catCrypto:'Crypto',
+    installNav:'Install',
+    voiceNav:'Voice',
+    voiceTitle:'Voice Search & Auto-Calc',
+    calcNow:'Calc',
+    voicePh:'Speak or type: 10 EGP to 10 SAR',
+    voiceListen:'Listening… speak amount and currencies',
+    voiceReady:'Tap mic or type your query to run automatically',
+    voiceNoMic:'Mic not supported here — type or tap an example below',
+    voiceDenied:'Mic permission blocked — type below and it will calculate automatically',
+    voiceNotUnderstood:'No clear amount or currency detected — try an example below',
+    phonePreviewTitle:'MD7 AVTAR Home Screen Icon',
+    installNow:'Install App to Home Screen',
+    hintPrompt:'Ready to install directly to your phone home screen with exact MD7 AVTAR artwork.',
+    hintIOS:'In Safari: tap Share then choose "Add to Home Screen" to install MD7 AVTAR.',
+    hintManual:'Open browser menu (⋮) and choose "Install app" or "Add to Home screen".'
   }
 };
 const t=k=>(T[S.lang]&&T[S.lang][k])||T.ar[k]||k;
@@ -925,15 +1309,15 @@ function cleanRates(obj){
   if(!obj||typeof obj!=='object'||Array.isArray(obj)) return null;
   const out={}; let n=0;
   Object.keys(obj).forEach(k=>{
-    const v=obj[k];
-    if(/^[A-Z]{3}$/.test(k)&&typeof v==='number'&&isFinite(v)&&v>0){out[k]=v;n++;}
+    const uk=k.toUpperCase(), v=obj[k];
+    if(/^[A-Z0-9]{3,5}$/.test(uk)&&typeof v==='number'&&isFinite(v)&&v>0){out[uk]=v;n++;}
   });
   return n>=20&&out.USD?out:null;
 }
 function save(){
   try{
     const prev=JSON.parse(localStorage.getItem(LS)||'{}');
-    localStorage.setItem(LS,JSON.stringify(Object.assign(prev,{lang:S.lang,from:S.from,to:S.to,rates:S.rates,meta:S.meta})));
+    localStorage.setItem(LS,JSON.stringify(Object.assign(prev,{lang:S.lang,from:S.from,to:S.to,rates:S.rates,meta:S.meta,tf:S.tf})));
   }catch(e){}
 }
 function load(){
@@ -943,15 +1327,65 @@ function load(){
     if(d.lang==='ar'||d.lang==='en') S.lang=d.lang;
     if(CUR[d.from]) S.from=d.from;
     if(CUR[d.to]) S.to=d.to;
+    if(d.tf==='24h'||d.tf==='1w'||d.tf==='1m') S.tf=d.tf;
     if(S.from===S.to) S.to=S.from==='USD'?'EUR':'USD';
     const r=cleanRates(d.rates);
     if(r){S.rates=r;S.meta=d.meta||null;}
   }catch(e){}
 }
 
-function cross(a,b){
-  if(!S.rates||!S.rates[a]||!S.rates[b]) return null;
-  return S.rates[b]/S.rates[a];
+function cross(a,b,ratesMap){
+  const m=ratesMap||S.rates;
+  if(!m||!m[a]||!m[b]) return null;
+  return m[b]/m[a];
+}
+
+function pickSupportedRates(usdObj){
+  if(!usdObj||typeof usdObj!=='object') return null;
+  const out={USD:1};
+  Object.keys(CUR).forEach(code=>{
+    const v=usdObj[code.toLowerCase()];
+    if(typeof v==='number'&&isFinite(v)&&v>0) out[code]=v;
+  });
+  return Object.keys(out).length>=20?out:null;
+}
+function saveHist(){
+  try{
+    const keys=Object.keys(HIST).sort().slice(-16);
+    const trimmed={}; keys.forEach(k=>trimmed[k]=HIST[k]);
+    HIST=trimmed;
+    localStorage.setItem(LS_HIST,JSON.stringify(HIST));
+  }catch(e){}
+}
+function shiftDate(ymd,days){
+  const d=new Date(ymd+'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate()+days);
+  return d.toISOString().slice(0,10);
+}
+
+let histFetching=false;
+async function fetchHistory(anchorYmd){
+  if(histFetching||!anchorYmd||!navigator.onLine) return;
+  histFetching=true;
+  const offsets=[-30,-25,-20,-15,-10,-6,-5,-4,-3,-2,-1,0];
+  const dates=[...new Set(offsets.map(o=>shiftDate(anchorYmd,o)))];
+  const missing=dates.filter(d=>!HIST[d]);
+  try{
+    await Promise.all(missing.map(async d=>{
+      const ctrl=new AbortController(), to=setTimeout(()=>ctrl.abort(),7000);
+      try{
+        const res=await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${d}/v1/currencies/usd.json`,{signal:ctrl.signal});
+        if(!res.ok) return;
+        const j=await res.json();
+        const picked=pickSupportedRates(j&&j.usd);
+        if(picked) HIST[d]=picked;
+      }catch(e){}finally{clearTimeout(to);}
+    }));
+    saveHist();
+  }finally{
+    histFetching=false;
+    renderChart();
+  }
 }
 
 let fetching=false;
@@ -965,14 +1399,38 @@ async function fetchRates(){
     return;
   }
   const ctrl=new AbortController(), to=setTimeout(()=>ctrl.abort(),10000);
+  let anchorYmd=null;
   try{
-    const res=await fetch('https://open.er-api.com/v6/latest/USD',{signal:ctrl.signal,cache:'no-store'});
-    if(!res.ok) throw new Error('http');
-    const j=await res.json();
-    const rates=j&&j.result==='success'?cleanRates(j.rates):null;
-    if(!rates) throw new Error('rates');
-    S.rates=rates;
-    S.meta={updated:(j.time_last_update_unix||0)*1000||Date.now(),fetched:Date.now(),live:true};
+    const [erRes,crRes]=await Promise.allSettled([
+      fetch('https://open.er-api.com/v6/latest/USD',{signal:ctrl.signal,cache:'no-store'}),
+      fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',{signal:ctrl.signal,cache:'no-store'})
+    ]);
+    const merged={};
+    let updatedTs=Date.now();
+    if(crRes.status==='fulfilled'&&crRes.value.ok){
+      const cj=await crRes.value.json();
+      const picked=pickSupportedRates(cj&&cj.usd);
+      if(picked){
+        Object.assign(merged,picked);
+        if(cj.date&&/^\d{4}-\d{2}-\d{2}$/.test(cj.date)){
+          anchorYmd=cj.date;
+          HIST[cj.date]=picked;
+          saveHist();
+        }
+      }
+    }
+    if(erRes.status==='fulfilled'&&erRes.value.ok){
+      const ej=await erRes.value.json();
+      const er=ej&&ej.result==='success'?cleanRates(ej.rates):null;
+      if(er){
+        Object.assign(merged,er);
+        if(ej.time_last_update_unix) updatedTs=ej.time_last_update_unix*1000;
+      }
+    }
+    const finalRates=cleanRates(merged);
+    if(!finalRates) throw new Error('rates');
+    S.rates=finalRates;
+    S.meta={updated:updatedTs,fetched:Date.now(),live:true,anchor:anchorYmd||new Date().toISOString().slice(0,10)};
     save();
   }catch(e){
     if(S.meta) S.meta.live=false;
@@ -980,7 +1438,129 @@ async function fetchRates(){
     clearTimeout(to);
     fetching=false;
     renderResult(step===3||allMode);
+    fetchHistory((S.meta&&S.meta.anchor)||anchorYmd||new Date().toISOString().slice(0,10));
   }
+}
+
+function getSeries(tf){
+  const dates=Object.keys(HIST).sort();
+  const anchor=(S.meta&&S.meta.anchor)||dates[dates.length-1]||new Date().toISOString().slice(0,10);
+  let wanted;
+  if(tf==='24h') wanted=[shiftDate(anchor,-3),shiftDate(anchor,-2),shiftDate(anchor,-1),anchor];
+  else if(tf==='1w') wanted=[-6,-5,-4,-3,-2,-1,0].map(o=>shiftDate(anchor,o));
+  else wanted=[-30,-25,-20,-15,-10,-6,-3,0].map(o=>shiftDate(anchor,o));
+
+  const pts=[];
+  wanted.forEach(d=>{
+    const v=cross(S.from,S.to,HIST[d]);
+    if(v!==null) pts.push({date:d,val:v});
+  });
+  const live=cross(S.from,S.to);
+  if(live!==null){
+    if(!pts.length||Math.abs(pts[pts.length-1].val-live)/live>1e-7){
+      pts.push({date:'LIVE',val:live});
+    }
+  }
+  return pts;
+}
+
+function buildChartSvg(pts,W,H,gradId){
+  const padX=16, padTop=Math.round(H*0.17), padBot=Math.round(H*0.13);
+  const usableW=W-padX*2, usableH=H-padTop-padBot;
+  const vals=pts.map(p=>p.val);
+  const first=vals[0], last=vals[vals.length-1];
+  const min=Math.min(...vals), max=Math.max(...vals);
+  const pct=first>0?((last-first)/first)*100:0;
+  const isUp=pct>=0;
+  const flat=Math.abs(pct)<0.0005;
+  const span=(max-min)||Math.max(last*0.004,1e-9);
+  const yOf=v=>padTop+usableH*(1-(v-min)/span);
+  const coords=pts.map((p,i)=>({
+    x:pts.length===1?W/2:padX+(i/(pts.length-1))*usableW,
+    y:yOf(p.val),
+    v:p.val
+  }));
+
+  let out='';
+  for(let g=0;g<4;g++){
+    const gy=padTop+(usableH/3)*g;
+    out+=`<line x1="0" y1="${gy.toFixed(1)}" x2="${W}" y2="${gy.toFixed(1)}" stroke="rgba(200,135,63,0.16)" stroke-dasharray="3 5"/>`;
+  }
+  const lineCol=flat?'#E0A75C':isUp?'#2EE59D':'#FF5C5C';
+  out+=`<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${lineCol}" stop-opacity="0.32"/><stop offset="100%" stop-color="${lineCol}" stop-opacity="0.02"/></linearGradient></defs>`;
+
+  if(coords.length>=2){
+    const bw=Math.min(18,Math.max(7,usableW/(coords.length*2.1)));
+    const avgY=coords.reduce((s,c)=>s+c.y,0)/coords.length;
+    out+=`<line x1="${padX}" y1="${avgY.toFixed(1)}" x2="${W-padX}" y2="${avgY.toFixed(1)}" stroke="rgba(240,193,113,0.28)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+
+    coords.forEach((c,i)=>{
+      const prev=i>0?coords[i-1]:c;
+      const up=c.v>=prev.v;
+      const col=up?'rgba(46,229,157,0.56)':'rgba(255,92,92,0.52)';
+      const topY=Math.min(c.y,prev.y), botY=Math.max(c.y,prev.y);
+      const bh=Math.max(5,botY-topY);
+      const wickTop=Math.max(padTop-6,topY-9), wickBot=Math.min(H-padBot+6,botY+9);
+      out+=`<line x1="${c.x.toFixed(1)}" y1="${wickTop.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${wickBot.toFixed(1)}" stroke="${col}" stroke-width="1.7"/>`;
+      out+=`<rect x="${(c.x-bw/2).toFixed(1)}" y="${topY.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.8" fill="${col}"/>`;
+      if(i>0&&(i===1||i===Math.floor(coords.length/2))){
+        const ax=c.x, ay=up?wickTop-6:wickBot+10;
+        const aCol=up?'rgba(46,229,157,0.55)':'rgba(255,92,92,0.52)';
+        const tri=up?`${ax.toFixed(1)},${(ay-5).toFixed(1)} ${(ax-4).toFixed(1)},${(ay+2).toFixed(1)} ${(ax+4).toFixed(1)},${(ay+2).toFixed(1)}`
+          :`${ax.toFixed(1)},${(ay+5).toFixed(1)} ${(ax-4).toFixed(1)},${(ay-2).toFixed(1)} ${(ax+4).toFixed(1)},${(ay-2).toFixed(1)}`;
+        out+=`<polygon points="${tri}" fill="${aCol}"/>`;
+      }
+    });
+
+    const d=coords.map((c,i)=>(i===0?'M':'L')+`${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const area=`${d} L${coords[coords.length-1].x.toFixed(1)},${H} L${coords[0].x.toFixed(1)},${H} Z`;
+    out+=`<path d="${area}" fill="url(#${gradId})"/>`;
+    out+=`<path d="${d}" fill="none" stroke="${lineCol}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    const prev=coords[coords.length-2], endPt=coords[coords.length-1];
+    const ang=Math.atan2(endPt.y-prev.y,endPt.x-prev.x);
+    const a1=ang-2.55, a2=ang+2.55, al=12;
+    const x1=(endPt.x+Math.cos(a1)*al).toFixed(1), y1=(endPt.y+Math.sin(a1)*al).toFixed(1);
+    const x2=(endPt.x+Math.cos(a2)*al).toFixed(1), y2=(endPt.y+Math.sin(a2)*al).toFixed(1);
+    out+=`<polygon points="${endPt.x.toFixed(1)},${endPt.y.toFixed(1)} ${x1},${y1} ${x2},${y2}" fill="${lineCol}"/>`;
+  }
+  const end=coords[coords.length-1];
+  out+=`<circle cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="4.2" fill="${lineCol}"/>`;
+  out+=`<circle cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="10" fill="${lineCol}" fill-opacity="0.24"/>`;
+  return out;
+}
+
+function renderChart(){
+  const pts=getSeries(S.tf);
+  const live=cross(S.from,S.to);
+  const targets=[
+    {svg:$('amtChart'),trend:$('amtTrendPill'),rng:$('amtRangeLine'),w:400,h:155,gid:'fxFillAmt',withPair:true},
+    {svg:$('fxChart'),trend:$('trendPill'),rng:$('rangeLine'),w:400,h:220,gid:'fxFillRes',withPair:false}
+  ];
+  if(!pts.length){
+    targets.forEach(tg=>{
+      if(tg.svg) tg.svg.innerHTML='';
+      if(tg.trend){tg.trend.className='trend-pill num-iso';tg.trend.textContent='—';}
+      if(tg.rng) tg.rng.textContent=live?`1 ${S.from} = ${fmtRate(live)} ${S.to}`:t('unavail');
+    });
+    return;
+  }
+  const vals=pts.map(p=>p.val);
+  const first=vals[0], last=vals[vals.length-1];
+  const min=Math.min(...vals), max=Math.max(...vals);
+  const pct=first>0?((last-first)/first)*100:0;
+  const isUp=pct>=0;
+  const flat=Math.abs(pct)<0.0005;
+  const trendCls='trend-pill num-iso '+(flat?'':isUp?'up':'down');
+  const trendTxt=(flat?'▬ ':isUp?'▲ +':'▼ ')+pct.toFixed(2)+'%';
+  const hiLo=`${t('high')}: ${fmtRate(max)}  ·  ${t('low')}: ${fmtRate(min)}`;
+  const pairPrefix=live?`1 ${S.from} = ${fmtRate(live)} ${S.to}  ·  `:'';
+
+  targets.forEach(tg=>{
+    if(tg.svg) tg.svg.innerHTML=buildChartSvg(pts,tg.w,tg.h,tg.gid);
+    if(tg.trend){tg.trend.className=trendCls;tg.trend.textContent=trendTxt;}
+    if(tg.rng) tg.rng.textContent=(tg.withPair?pairPrefix:'')+hiLo;
+  });
 }
 
 function renderAmount(){
@@ -1012,8 +1592,15 @@ function triggerWinFlash(){
   card.classList.add('win-flash');
 }
 
+function effectiveDec(target,baseDec){
+  if(!isFinite(target)||target===0) return baseDec;
+  if(target<0.01) return Math.max(baseDec,6);
+  if(target<1) return Math.max(baseDec,4);
+  return baseDec;
+}
+
 function renderResult(animate){
-  const tc=CUR[S.to], dec=tc.dec;
+  const tc=CUR[S.to];
   const r=cross(S.from,S.to);
   applyFlagText($('resToCode'),tc.code);
   applyFlagText($('resSym'),tc.code,tc.sym);
@@ -1026,6 +1613,7 @@ function renderResult(animate){
     $('resEn').textContent='—';
     $('resAr').textContent='—';
     $('speakBtn').hidden=true;
+    renderChart();
     return;
   }
   $('speakBtn').hidden=false;
@@ -1041,8 +1629,23 @@ function renderResult(animate){
     $('updLine').textContent=`📡 ${t('lastKnown')}${ts?' · '+fmtTime(ts):''}`;
   }
 
+  const cmpEl=$('voiceCmpLine');
+  if(cmpEl){
+    if(voiceCmp&&voiceCmp.from&&voiceCmp.to&&voiceCmp.amt>0){
+      const revRate=cross(voiceCmp.from,voiceCmp.to);
+      if(revRate){
+        const revVal=voiceCmp.amt*revRate;
+        const rDec=effectiveDec(revVal,CUR[voiceCmp.to].dec);
+        cmpEl.textContent=`⚖ ${fmtNum(voiceCmp.amt,0)} ${voiceCmp.from} = ${fmtNum(revVal,rDec)} ${voiceCmp.to}`;
+        cmpEl.hidden=false;
+      }else cmpEl.hidden=true;
+    }else cmpEl.hidden=true;
+  }
+
   const amt=parseNum(amtStr);
   const target=isFinite(amt)?amt*r:0;
+  const dec=effectiveDec(target,tc.dec);
+  renderChart();
   cancelAnimationFrame(animRaf);
 
   if(!animate||target===0){
@@ -1103,12 +1706,16 @@ function applyLang(){
   $('backArrow2').textContent=ar?'→':'←';
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   $('pkSearch').placeholder=t('searchPh');
+  if($('voiceInput')) $('voiceInput').placeholder=t('voicePh');
+  renderVoiceExamples();
+  updateInstallHint();
   renderAmount();
   renderPair();
   renderResult(false);
 }
 
 function pushDigit(k){
+  voiceCmp=null;
   if(k==='back'){
     amtStr=amtStr.length>1?amtStr.slice(0,-1):'0';
   }else if(k==='.'){
@@ -1133,15 +1740,20 @@ function openPicker(key){
 }
 function renderPicker(){
   const q=$('pkSearch').value.trim().toLowerCase();
-  const list=LIST.filter(c=>!q||c.code.toLowerCase().includes(q)||c.ar.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.ctry.toLowerCase().includes(q));
+  const list=LIST.filter(c=>{
+    if(pickCat!=='all'&&c.cat!==pickCat) return false;
+    return !q||c.code.toLowerCase().includes(q)||c.ar.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.ctry.toLowerCase().includes(q);
+  });
   $('pkList').innerHTML=list.map(c=>{
     const fUrl=flagSvgUrl(c.code).replace(/"/g,"'");
     const arCls=/[\u0600-\u06FF]/.test(c.sym)?' is-ar':'';
+    const tag=c.cat==='crypto'?`<span class="ptag">CRYPTO</span>`:'';
     return `
     <button type="button" class="prow" data-code="${esc(c.code)}">
       <span class="psym"><span class="sym-glyph flag-code${arCls}" style="background-image:${fUrl}">${esc(c.sym)}</span></span>
       <span class="pcode flag-code" style="background-image:${fUrl}">${esc(c.code)}</span>
       <span class="pname">${esc(cname(c))}</span>
+      ${tag}
     </button>`;
   }).join('');
 }
@@ -1212,17 +1824,417 @@ document.addEventListener('pointerdown',e=>{
   setTimeout(()=>btn.classList.remove('is-pressed'),85);
 });
 
+function updateInstallHint(){
+  const isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  $('installHint').textContent=deferredInstallPrompt?t('hintPrompt'):isIOS?t('hintIOS'):t('hintManual');
+  $('doInstallBtn').hidden=!deferredInstallPrompt;
+}
+function openInstallModal(){
+  updateInstallHint();
+  $('installModal').hidden=false;
+}
+
+let voiceCmp=null, voiceRec=null, voiceListening=false;
+
+function normVoice(s){
+  return String(s||'')
+    .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/٫/g,'.').replace(/[٬،]/g,'')
+    .replace(/[\u064B-\u065F\u0670]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .toLowerCase().trim();
+}
+
+const AR_NUM_TOKENS={
+  'صفر':0,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'اثنان':2,'تلاته':3,'ثلاثه':3,'ثلاث':3,'تلات':3,
+  'اربعه':4,'اربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'تمانيه':8,'ثمانيه':8,'ثماني':8,
+  'تسعه':9,'تسع':9,'عشره':10,'عشر':10,'حداشر':11,'احد عشر':11,'اتناشر':12,'اثنا عشر':12,'اثني عشر':12,
+  'تلاتاشر':13,'ثلاثه عشر':13,'اربعتاشر':14,'اربعه عشر':14,'خمستاشر':15,'خمسه عشر':15,
+  'ستاشر':16,'سته عشر':16,'سبعتاشر':17,'سبعه عشر':17,'تمنتاشر':18,'ثمانيه عشر':18,'تسعتاشر':19,'تسعه عشر':19,
+  'عشرين':20,'عشرون':20,'تلاتين':30,'ثلاثين':30,'ثلاثون':30,'اربعين':40,'اربعون':40,
+  'خمسين':50,'خمسون':50,'ستين':60,'ستون':60,'سبعين':70,'سبعون':70,'تمانين':80,'ثمانين':80,'ثمانون':80,
+  'تسعين':90,'تسعون':90,'ميه':100,'مئه':100,'مائه':100,'ميتين':200,'مئتين':200,'مائتين':200,
+  'تلتميه':300,'ثلاثمئه':300,'ثلاثمائه':300,'ربعميه':400,'اربعمئه':400,'اربعمائه':400,
+  'خمسميه':500,'خمسمئه':500,'خمسمائه':500,'ستميه':600,'ستمئه':600,'ستمائه':600,
+  'سبعميه':700,'سبعمئه':700,'سبعمائه':700,'تمنميه':800,'ثمانمئه':800,'ثمانمائه':800,
+  'تسعميه':900,'تسعمئه':900,'تسعمائه':900,'الف':1000,'الفين':2000,'الاف':1000,'تلاف':1000,
+  'مليون':1000000,'مليونين':2000000,'ملايين':1000000,'نص':0.5,'نصف':0.5,'ربع':0.25,
+  'zero':0,'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,
+  'eleven':11,'twelve':12,'thirteen':13,'fourteen':14,'fifteen':15,'sixteen':16,'seventeen':17,'eighteen':18,'nineteen':19,
+  'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90,
+  'hundred':100,'thousand':1000,'million':1000000,'half':0.5,'quarter':0.25
+};
+
+function wordsToDigits(text){
+  let s=' '+normVoice(text)+' ';
+  const multiNum=[['احد عشر',11],['اثنا عشر',12],['اثني عشر',12],['ثلاثه عشر',13],['اربعه عشر',14],['خمسه عشر',15],['سته عشر',16],['سبعه عشر',17],['ثمانيه عشر',18],['تسعه عشر',19]];
+  multiNum.forEach(([w,v])=>{s=s.replace(new RegExp(`(^|\\s)${w}(?=\\s|$)`,'g'),`$1${v}`);});
+  const tokens=s.trim().split(/\s+/);
+  const out=[];
+  let acc=null, cur=0;
+  const flush=()=>{if(acc!==null){out.push(String(acc+cur));acc=null;cur=0;}};
+  for(let i=0;i<tokens.length;i++){
+    let tok=tokens[i];
+    let hasW=false;
+    if(tok.startsWith('و')&&tok.length>1&&AR_NUM_TOKENS[tok.slice(1)]!==undefined){
+      tok=tok.slice(1); hasW=true;
+    }
+    const val=AR_NUM_TOKENS[tok];
+    if(val!==undefined){
+      if(acc===null){acc=0;cur=0;}
+      if(val===1000||val===1000000){
+        cur=(cur||1)*val;
+        acc+=cur; cur=0;
+      }else if(val===100&&cur>0&&cur<10){
+        cur*=100;
+      }else{
+        cur+=val;
+      }
+      continue;
+    }
+    if(tok==='و'&&acc!==null&&i+1<tokens.length){
+      const nxt=tokens[i+1];
+      if(AR_NUM_TOKENS[nxt]!==undefined||/^\d+(\.\d+)?$/.test(nxt)){
+        if(/^\d+(\.\d+)?$/.test(nxt)){cur+=parseFloat(nxt);i++;}
+        continue;
+      }
+    }
+    if(!hasW&&/^\d+(\.\d+)?$/.test(tok)&&acc!==null){
+      cur+=parseFloat(tok); continue;
+    }
+    flush();
+    out.push(tokens[i]);
+  }
+  flush();
+  return out.join(' ');
+}
+
+function safeCalcExpr(exprStr){
+  const tokens=(exprStr.match(/\d+(?:\.\d+)?|[+\-*/()]/g)||[]);
+  if(!tokens.length) return NaN;
+  let pos=0;
+  const peek=()=>tokens[pos], next=()=>tokens[pos++];
+  function parseFactor(){
+    const tk=peek();
+    if(tk==='('){next();const v=parseExpr();if(peek()===')')next();return v;}
+    if(tk==='-'){next();return -parseFactor();}
+    if(tk==='+'){next();return parseFactor();}
+    if(tk!==undefined&&/^\d/.test(tk)){next();return parseFloat(tk);}
+    return NaN;
+  }
+  function parseTerm(){
+    let v=parseFactor();
+    while(peek()==='*'||peek()==='/'){
+      const op=next(), r=parseFactor();
+      if(!isFinite(r)) return NaN;
+      v=op==='*'?v*r:(r===0?NaN:v/r);
+    }
+    return v;
+  }
+  function parseExpr(){
+    let v=parseTerm();
+    while(peek()==='+'||peek()==='-'){
+      const op=next(), r=parseTerm();
+      if(!isFinite(r)) return NaN;
+      v=op==='+'?v+r:v-r;
+    }
+    return v;
+  }
+  const res=parseExpr();
+  return pos===tokens.length&&isFinite(res)&&res>=0?res:NaN;
+}
+
+function extractMathFromSegment(seg){
+  let s=wordsToDigits(seg)
+    .replace(/(\d+(?:\.\d+)?)\s*(?:زائد|جمع|\+)\s*(\d+(?:\.\d+)?)/g,'$1 + $2')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:ناقص|طرح|-)\s*(\d+(?:\.\d+)?)/g,'$1 - $2')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:في|ضرب|\*|×)\s*(\d+(?:\.\d+)?)/g,'$1 * $2')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:علي|قسمه|\/|÷)\s*(\d+(?:\.\d+)?)/g,'$1 / $2');
+  const exprMatch=s.match(/\d+(?:\.\d+)?(?:\s*[+\-*/]\s*\d+(?:\.\d+)?)*/g);
+  if(!exprMatch) return null;
+  if(exprMatch.length>1){
+    const sum=exprMatch.reduce((tot,e)=>{const v=safeCalcExpr(e);return isFinite(v)?tot+v:tot;},0);
+    return isFinite(sum)?sum:null;
+  }
+  const v=safeCalcExpr(exprMatch[0]);
+  return isFinite(v)?v:null;
+}
+
+const VOICE_ALIASES=(()=>{
+  const pairs=[
+    ['جنيه مصري','EGP'],['جنيهات مصريه','EGP'],['جنيه','EGP'],['مصري','EGP'],['ج م','EGP'],['egyptian pound','EGP'],
+    ['ريال سعودي','SAR'],['ريالات سعوديه','SAR'],['سعودي','SAR'],['ريال','SAR'],['saudi riyal','SAR'],
+    ['دينار ليبي','LYD'],['دنانير ليبيه','LYD'],['ليبي','LYD'],['دينار','LYD'],['libyan dinar','LYD'],
+    ['دولار امريكي','USD'],['دولارات امريكيه','USD'],['دولار','USD'],['دولارات','USD'],['امريكي','USD'],['dollar','USD'],['dollars','USD'],
+    ['يورو','EUR'],['اورو','EUR'],['euro','EUR'],['euros','EUR'],
+    ['جنيه استرليني','GBP'],['استرليني','GBP'],['باوند','GBP'],['pound sterling','GBP'],['british pound','GBP'],['pound','GBP'],
+    ['درهم اماراتي','AED'],['اماراتي','AED'],['درهم','AED'],['dirham','AED'],
+    ['دينار كويتي','KWD'],['كويتي','KWD'],
+    ['دينار اردني','JOD'],['اردني','JOD'],
+    ['دينار بحريني','BHD'],['بحريني','BHD'],
+    ['ريال قطري','QAR'],['قطري','QAR'],
+    ['ريال عماني','OMR'],['عماني','OMR'],
+    ['دينار تونسي','TND'],['تونسي','TND'],
+    ['درهم مغربي','MAD'],['مغربي','MAD'],
+    ['دينار جزائري','DZD'],['جزائري','DZD'],
+    ['دينار عراقي','IQD'],['عراقي','IQD'],
+    ['ليره تركيه','TRY'],['ليره تركي','TRY'],['تركي','TRY'],['ليره','TRY'],['turkish lira','TRY'],
+    ['ليره لبنانيه','LBP'],['لبناني','LBP'],
+    ['ليره سوريه','SYP'],['سوري','SYP'],
+    ['جنيه سوداني','SDG'],['سوداني','SDG'],
+    ['ريال يمني','YER'],['يمني','YER'],
+    ['فرنك سويسري','CHF'],['سويسري','CHF'],
+    ['دولار كندي','CAD'],['كندي','CAD'],
+    ['دولار استرالي','AUD'],['استرالي','AUD'],
+    ['ين ياباني','JPY'],['ياباني','JPY'],['ين','JPY'],['yen','JPY'],
+    ['يوان صيني','CNY'],['صيني','CNY'],['يوان','CNY'],['yuan','CNY'],
+    ['روبل روسي','RUB'],['روبل','RUB'],['ruble','RUB'],
+    ['روبيه هنديه','INR'],['روبيه','INR'],['rupee','INR'],
+    ['بيتكوين كاش','BCH'],['bitcoin cash','BCH'],
+    ['بيتكوين','BTC'],['بتكوين','BTC'],['bitcoin','BTC'],
+    ['ايثيريوم','ETH'],['اثريوم','ETH'],['ethereum','ETH'],
+    ['تيثر','USDT'],['تذر','USDT'],['دولار رقمي','USDT'],['tether','USDT'],
+    ['بينانس','BNB'],['binance','BNB'],
+    ['سولانا','SOL'],['solana','SOL'],
+    ['ريبل','XRP'],['ripple','XRP'],
+    ['كاردانو','ADA'],['cardano','ADA'],
+    ['دوجكوين','DOGE'],['دوج','DOGE'],['dogecoin','DOGE'],
+    ['ترون','TRX'],['tron','TRX'],
+    ['لايتكوين','LTC'],['litecoin','LTC'],
+    ['افالانش','AVAX'],['avalanche','AVAX'],
+    ['بولكادوت','DOT'],['polkadot','DOT'],
+    ['تشين لينك','LINK'],['chainlink','LINK']
+  ];
+  LIST.forEach(c=>{
+    pairs.push([normVoice(c.ar),c.code]);
+    pairs.push([normVoice(c.en),c.code]);
+    pairs.push([c.code.toLowerCase(),c.code]);
+  });
+  const seen=new Set(), dedup=[];
+  pairs.sort((a,b)=>b[0].length-a[0].length).forEach(([p,code])=>{
+    if(p&&p.length>=2&&!seen.has(p)){seen.add(p);dedup.push([p,code]);}
+  });
+  return dedup;
+})();
+
+function findCurrenciesInSeg(seg){
+  const norm=' '+normVoice(seg)+' ';
+  const hits=[];
+  let masked=norm;
+  VOICE_ALIASES.forEach(([phrase,code])=>{
+    const escP=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re=new RegExp(`(^|[\\s\\d.,])${escP}(?=$|[\\s\\d.,])`,'g');
+    let m;
+    while((m=re.exec(masked))!==null){
+      hits.push({pos:m.index,code});
+      masked=masked.slice(0,m.index+m[1].length)+' '.repeat(phrase.length)+masked.slice(m.index+m[1].length+phrase.length);
+    }
+  });
+  hits.sort((a,b)=>a.pos-b.pos);
+  const uniq=[];
+  hits.forEach(h=>{if(!uniq.includes(h.code))uniq.push(h.code);});
+  return uniq;
+}
+
+function parseVoiceQuery(raw){
+  const norm=normVoice(raw);
+  if(!norm) return null;
+  const connRe=/\s+(?:مقابل|قدام|الي|الى|بكم|بكام|قداش|يساوي|تساوي|vs|against|into|to|in|=)\s+|\s+ل(?=[ا-ي])/i;
+  const parts=norm.split(connRe);
+  let fromCur=null, toCur=null, leftAmt=null, rightAmt=null;
+
+  if(parts.length>=2){
+    const leftSeg=parts[0], rightSeg=parts.slice(1).join(' ');
+    const lc=findCurrenciesInSeg(leftSeg), rc=findCurrenciesInSeg(rightSeg);
+    fromCur=lc[0]||null;
+    toCur=rc[0]||(lc[1]||null);
+    leftAmt=extractMathFromSegment(leftSeg);
+    rightAmt=extractMathFromSegment(rightSeg);
+    if(leftAmt===null&&rightAmt!==null&&!toCur){leftAmt=rightAmt;rightAmt=null;}
+  }else{
+    const cs=findCurrenciesInSeg(norm);
+    fromCur=cs[0]||null;
+    toCur=cs[1]||null;
+    leftAmt=extractMathFromSegment(norm);
+  }
+
+  if(!fromCur&&!toCur&&leftAmt===null) return null;
+  const finalFrom=fromCur||S.from;
+  let finalTo=toCur||(fromCur?(S.to!==fromCur?S.to:(fromCur==='USD'?'LYD':'USD')):S.to);
+  if(finalFrom===finalTo) finalTo=finalFrom==='USD'?'LYD':'USD';
+  const finalAmt=leftAmt!==null?leftAmt:(fromCur&&toCur?1:parseNum(amtStr)||1);
+  const cmp=(rightAmt!==null&&rightAmt>0&&toCur&&fromCur&&fromCur!==toCur)?{amt:rightAmt,from:finalTo,to:finalFrom}:null;
+  return {amt:finalAmt,from:finalFrom,to:finalTo,cmp,hasCurrency:Boolean(fromCur||toCur)};
+}
+
+function formatParsedPreview(res){
+  if(!res) return t('voiceNotUnderstood');
+  const aTxt=fmtNum(res.amt,Number.isInteger(res.amt)?0:2);
+  let s=`✓ ${aTxt} ${res.from} → ${res.to}`;
+  if(res.cmp) s+=`  ·  ⚖ ${fmtNum(res.cmp.amt,Number.isInteger(res.cmp.amt)?0:2)} ${res.cmp.from}`;
+  return s;
+}
+
+function runVoiceQuery(raw,closeAfter){
+  const res=parseVoiceQuery(raw);
+  const pv=$('voiceParsed');
+  if(!res){
+    if(pv) pv.textContent=t('voiceNotUnderstood');
+    return false;
+  }
+  if(pv) pv.textContent=formatParsedPreview(res);
+  const cleanAmt=Number.isInteger(res.amt)?String(res.amt):String(Number(res.amt.toFixed(4)));
+  amtStr=cleanAmt;
+  S.from=res.from;
+  S.to=res.to;
+  voiceCmp=res.cmp||null;
+  save();
+  renderAmount();
+  renderPair();
+  if(closeAfter){
+    stopListening();
+    setTimeout(()=>{
+      $('voiceModal').hidden=true;
+      if(!allMode&&res.hasCurrency) setStep(3);
+      else renderResult(true);
+    },260);
+  }
+  return true;
+}
+
+function stopListening(){
+  voiceListening=false;
+  if($('micOrb')) $('micOrb').classList.remove('listening');
+  if(voiceRec){
+    try{voiceRec.onresult=null;voiceRec.onerror=null;voiceRec.onend=null;voiceRec.abort();}catch(e){}
+    voiceRec=null;
+  }
+}
+
+function startListening(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const st=$('voiceStatus');
+  if(!SR){
+    if(st){st.className='voice-status';st.textContent=t('voiceNoMic');}
+    return;
+  }
+  stopListening();
+  try{
+    const rec=new SR();
+    voiceRec=rec;
+    voiceListening=true;
+    rec.lang=S.lang==='ar'?'ar-EG':'en-US';
+    rec.interimResults=true;
+    rec.continuous=false;
+    rec.maxAlternatives=1;
+    if($('micOrb')) $('micOrb').classList.add('listening');
+    if(st){st.className='voice-status';st.textContent=t('voiceListen');}
+    rec.onresult=e=>{
+      let transcript='';
+      let isFinal=false;
+      for(let i=0;i<e.results.length;i++){
+        transcript+=e.results[i][0].transcript;
+        if(e.results[i].isFinal) isFinal=true;
+      }
+      $('voiceInput').value=transcript;
+      const preview=parseVoiceQuery(transcript);
+      $('voiceParsed').textContent=formatParsedPreview(preview);
+      if(isFinal&&transcript.trim()){
+        runVoiceQuery(transcript,true);
+      }
+    };
+    rec.onerror=e=>{
+      voiceListening=false;
+      if($('micOrb')) $('micOrb').classList.remove('listening');
+      if(st){
+        st.className='voice-status is-err';
+        st.textContent=e&&e.error==='not-allowed'?t('voiceDenied'):t('voiceNoMic');
+      }
+    };
+    rec.onend=()=>{
+      voiceListening=false;
+      if($('micOrb')) $('micOrb').classList.remove('listening');
+    };
+    rec.start();
+  }catch(e){
+    voiceListening=false;
+    if($('micOrb')) $('micOrb').classList.remove('listening');
+    if(st){st.className='voice-status';st.textContent=t('voiceNoMic');}
+  }
+}
+
+function renderVoiceExamples(){
+  const box=$('voiceExamples');
+  if(!box) return;
+  const ex=S.lang==='ar'
+    ?['10 جنيه مصري مقابل 10 ريال سعودي','100 دولار إلى دينار ليبي','50 + 25 يورو مقابل دولار','1 بيتكوين مقابل دولار']
+    :['10 EGP vs 10 SAR','100 USD to LYD','50 + 25 EUR to USD','1 BTC to USD'];
+  box.innerHTML=ex.map(x=>`<button type="button" class="v-chip" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
+}
+
+function openVoiceModal(){
+  renderVoiceExamples();
+  $('voiceInput').value='';
+  $('voiceParsed').textContent='—';
+  $('voiceStatus').className='voice-status';
+  $('voiceStatus').textContent=t('voiceReady');
+  $('voiceModal').hidden=false;
+  startListening();
+}
+
 function init(){
   load();
   if('speechSynthesis' in window&&window.speechSynthesis.getVoices){
     try{window.speechSynthesis.getVoices();}catch(e){}
   }
 
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(isStandalone) $('installBtn').hidden=true;
+
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstallPrompt=e;
+    updateInstallHint();
+  });
+  window.addEventListener('appinstalled',()=>{
+    deferredInstallPrompt=null;
+    $('installBtn').hidden=true;
+    $('installModal').hidden=true;
+  });
+
+  $('installBtn').onclick=openInstallModal;
+  $('installClose').onclick=()=>{$('installModal').hidden=true;};
+  $('installModal').addEventListener('click',e=>{if(e.target.id==='installModal')$('installModal').hidden=true;});
+  $('doInstallBtn').onclick=async()=>{
+    if(!deferredInstallPrompt) return;
+    await deferredInstallPrompt.prompt();
+    const choice=await deferredInstallPrompt.userChoice;
+    if(choice&&choice.outcome==='accepted') $('installModal').hidden=true;
+    deferredInstallPrompt=null;
+    updateInstallHint();
+  };
+
+  $('voiceHdrBtn').onclick=openVoiceModal;
+  $('voiceBtn1').onclick=openVoiceModal;
+  $('voiceBtn3').onclick=openVoiceModal;
+  $('voiceClose').onclick=()=>{stopListening();$('voiceModal').hidden=true;};
+  $('voiceModal').addEventListener('click',e=>{if(e.target.id==='voiceModal'){stopListening();$('voiceModal').hidden=true;}});
+  $('micOrb').onclick=()=>{if(voiceListening)stopListening();else startListening();};
+  $('voiceInput').addEventListener('input',()=>{$('voiceParsed').textContent=formatParsedPreview(parseVoiceQuery($('voiceInput').value));});
+  $('voiceInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runVoiceQuery($('voiceInput').value,true);}});
+  $('voiceGoBtn').onclick=()=>runVoiceQuery($('voiceInput').value,true);
+  $('voiceExamples').addEventListener('click',e=>{
+    const b=e.target.closest('[data-ex]');
+    if(!b) return;
+    $('voiceInput').value=b.dataset.ex;
+    runVoiceQuery(b.dataset.ex,true);
+  });
+
   $('keypad').addEventListener('click',e=>{
     const b=e.target.closest('[data-k]');
     if(b) pushDigit(b.dataset.k);
   });
-  $('clearBtn').onclick=()=>{amtStr='0';renderAmount();if(allMode||step===3)renderResult(false);};
+  $('clearBtn').onclick=()=>{voiceCmp=null;amtStr='0';renderAmount();if(allMode||step===3)renderResult(false);};
   $('toStep2Btn').onclick=()=>setStep(2);
   $('backTo1Btn').onclick=()=>setStep(1);
   $('toStep3Btn').onclick=()=>setStep(3);
@@ -1235,9 +2247,22 @@ function init(){
     if(b) setStep(Number(b.dataset.step));
   });
 
+  document.querySelectorAll('.tf-bar .tf-btn').forEach(b=>b.classList.toggle('active',b.dataset.tf===S.tf));
+  document.querySelectorAll('.tf-bar').forEach(bar=>{
+    bar.addEventListener('click',e=>{
+      const b=e.target.closest('[data-tf]');
+      if(!b) return;
+      S.tf=b.dataset.tf;
+      save();
+      document.querySelectorAll('.tf-bar .tf-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.tf===S.tf));
+      renderChart();
+    });
+  });
+
   $('fromBtn').onclick=()=>openPicker('from');
   $('toBtn').onclick=()=>openPicker('to');
   $('swapBtn').onclick=()=>{
+    voiceCmp=null;
     [S.from,S.to]=[S.to,S.from];
     save();
     renderAmount();
@@ -1246,11 +2271,19 @@ function init(){
   };
 
   $('pkSearch').addEventListener('input',renderPicker);
+  $('pkTabs').addEventListener('click',e=>{
+    const b=e.target.closest('[data-cat]');
+    if(!b) return;
+    pickCat=b.dataset.cat;
+    $('pkTabs').querySelectorAll('.pk-tab').forEach(tbtn=>tbtn.classList.toggle('active',tbtn.dataset.cat===pickCat));
+    renderPicker();
+  });
   $('pkClose').onclick=()=>{$('pickerModal').hidden=true;};
   $('pickerModal').addEventListener('click',e=>{if(e.target.id==='pickerModal')$('pickerModal').hidden=true;});
   $('pkList').addEventListener('click',e=>{
     const row=e.target.closest('[data-code]');
     if(!row||!pickKey) return;
+    voiceCmp=null;
     const code=row.dataset.code;
     const other=pickKey==='from'?'to':'from';
     if(code===S[other]) S[other]=S[pickKey];
@@ -1266,6 +2299,14 @@ function init(){
   $('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';save();applyLang();};
 
   document.addEventListener('keydown',e=>{
+    if(!$('voiceModal').hidden){
+      if(e.key==='Escape'){stopListening();$('voiceModal').hidden=true;}
+      return;
+    }
+    if(!$('installModal').hidden){
+      if(e.key==='Escape') $('installModal').hidden=true;
+      return;
+    }
     if(!$('pickerModal').hidden){
       if(e.key==='Escape') $('pickerModal').hidden=true;
       return;
@@ -1283,7 +2324,9 @@ function init(){
 
   applyLang();
   const age=S.meta?Date.now()-S.meta.fetched:Infinity;
-  if(!S.rates||age>=30*6e4) fetchRates();
+  const hasCrypto=S.rates&&S.rates.BTC&&S.rates.ETH;
+  if(!S.rates||!hasCrypto||age>=30*6e4) fetchRates();
+  else fetchHistory((S.meta&&S.meta.anchor)||new Date().toISOString().slice(0,10));
   window.addEventListener('online',fetchRates);
   window.addEventListener('offline',()=>{if(S.meta)S.meta.live=false;renderResult(false);});
 }

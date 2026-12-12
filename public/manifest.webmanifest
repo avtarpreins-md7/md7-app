@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "MD Currency Exchange",
-  "short_name": "MD Currency",
-  "description": "Smart Currency Converter, Profit & Loss Calculator, Transfer Comparison & Live Market Board",
+  "name": "MD7 AVTAR — Currency Exchange",
+  "short_name": "MD7 AVTAR",
+  "description": "MD7 AVTAR Currency Converter with Live Stock-Style FX Charts",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07070a",
-  "theme_color": "#d4af37",
+  "background_color": "#000000",
+  "theme_color": "#C8873F",
   "icons": [
     {
       "src": "/pwa-192x192.png",
@@ -20,6 +20,12 @@
       "src": "/pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/md7-icon-1600.jpg",
+      "sizes": "1600x1600",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {

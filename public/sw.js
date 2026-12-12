@@ -1,11 +1,12 @@
-const CACHE_NAME = 'md-currency-v2';
+const CACHE_NAME = 'md7-avtar-v3';
 const PRECACHE = [
   '/',
   '/manifest.webmanifest',
-  '/icon.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
-  '/apple-touch-icon.png'
+  '/pwa-maskable-512x512.png',
+  '/apple-touch-icon.png',
+  '/md7-icon-1600.jpg'
 ];
 
 self.addEventListener('install', (event) => {
